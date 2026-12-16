@@ -4,6 +4,8 @@ A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseud
 
 **Status.** The library proves parts of the arguments in Sections 2–4 and combines them into conditional results for Theorems 1.1–1.3 and Corollary 4.3. Instantiating the hypotheses on complex manifolds is still open. In particular, the results here do not certify the entire paper. The paper's TeX and private review notes are outside this repository.
 
+The optional [ANNS, Oka and Ueda integrations](Bridges/README.md) extend the core with holomorphic jet sheaves, local metric and curvature calculations, tubular neighborhoods and Stokes theorems. See [Assembly.obstruction](Bridges/Assembly.lean) for the remaining geometric hypotheses in the finite-order argument. This build requires separate source snapshots and adds 32 declarations to the audit.
+
 ## Build and inspect
 
 With Elan installed, run the following commands from the repository root.
@@ -16,7 +18,7 @@ lake env lean Audit.lean
 
 The project pins Lean and mathlib to `v4.37.0-rc1`. The [manifest](lake-manifest.json) records the dependency revisions. [Audit.lean](Audit.lean) displays five theorem statements, prints the axiom dependencies of 23 declarations and checks three examples. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis appears in the statement of a theorem, so reading the types is essential even when the axiom check is clean.
 
-Import `DivisorNeighborhoods` for the full library. All declarations below live under that namespace.
+Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below live under that namespace.
 
 ## Guide to the arguments
 
@@ -33,7 +35,7 @@ Import `DivisorNeighborhoods` for the full library. All declarations below live 
 | Theorem 1.3(1), Corollary 4.3 | [Growth](DivisorNeighborhoods/Growth.lean) · `finite_type`, `rank_bound`, `tangential_zero` | Mass zero forces ambient rank at most one. A separate boundary Stokes identity and a positive trace factor force all tangential eigenvalues to vanish. |
 | Theorem 1.3(2) | [Order](DivisorNeighborhoods/Order.lean), [Obstruction](DivisorNeighborhoods/Obstruction.lean) · `coverType_eq_infimum` | Transfer across comparable distances, the intermediate exponent argument, and the infimum formula for the first failed extension, including the empty set in infinite type. |
 
-## Reading the hypotheses
+## Reading the hypotheses of the core
 
 **Section 2.** `Trace.SmoothExhaustion` records local variational solutions, the smooth Stokes identity, the sign of the Levi term and the identified weak and strong limits. The Sobolev spaces and exhaustions on the manifold, elliptic regularity, the geometric derivation of (2.9) and the Poisson trace equation remain inputs. The subspace `D` in the equality statement models Hessians of smooth real functions with square-integrable Hessian. Converting curvature cancellation into unitary flat frames and realizing the regular levels as Levi-flat boundaries are geometric steps still to supply.
 
