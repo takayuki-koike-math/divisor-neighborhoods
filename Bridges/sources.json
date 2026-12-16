@@ -1,0 +1,22 @@
+{
+  "ANNS": {
+    "modules": 183,
+    "sha256": "269b50efdafbcfe0159778df64af2ac625074c6f19918f7aaf119e54fb6df2ce"
+  },
+  "Oka": {
+    "modules": 49,
+    "sha256": "2a0cc480182997d5349380bb07e59de98f7b76ad3df1f462e9dc1fa2c449a72b"
+  },
+  "UedaTypeLinearization": {
+    "modules": 177,
+    "sha256": "748fb156fd9042f0699ef28de8c5770d5315ca3e8f0b30896f1044d4213a77e5"
+  },
+  "SiegelMajorant": {
+    "modules": 31,
+    "sha256": "95b6772d590127d12212f38630240ffa5eca04dc4f439fe52f4bc50f73ca37ad"
+  },
+  "ANNS.ChapterIII": {
+    "modules": 20,
+    "sha256": "1794fc8b0429f0866d6f92ee1b6382b157e0e3aacef55e863a77eb30cb146308"
+  }
+}
