@@ -4,7 +4,7 @@ A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseud
 
 **Status.** The library proves parts of the arguments in Sections 2–4 and combines them into conditional results for Theorems 1.1–1.3 and Corollary 4.3. Instantiating the hypotheses on complex manifolds is still open. In particular, the results here do not certify the entire paper. The paper's TeX and private review notes are outside this repository.
 
-The optional [ANNS, Oka and Ueda integrations](Bridges/README.md) extend the core with holomorphic jet sheaves, local metric and curvature calculations, tubular neighborhoods and Stokes theorems. See [Assembly.obstruction](Bridges/Assembly.lean) for the remaining geometric hypotheses in the finite-order argument. This build requires separate source snapshots and adds 32 declarations to the audit.
+The optional [ANNS, Oka and Ueda integrations](Bridges/README.md) extend the core with holomorphic jet sheaves, local metric and curvature calculations, tubular neighborhoods and Stokes theorems. See [Lemma 4.1](Bridges/MetricLemma.lean) for the construction and estimates of the metric and [Reduction.finite_type](Bridges/Reduction.lean) for the remaining geometric hypotheses in Theorem 1.3(1). This build requires separate source snapshots and adds 69 declarations to the audit.
 
 ## Build and inspect
 
