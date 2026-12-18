@@ -4,6 +4,9 @@ import Bridges.ProofV7Statement
 import Bridges.TraceMetricV7
 import Bridges.GammaV7
 import Bridges.GrowthV7
+import Bridges.TraceEqualityV7
+import Bridges.GammaStabilityV7
+import Bridges.CurveChartsV7
 import Bridges.LectureFirstTransfer
 import Bridges.LectureTraceIntegral
 
@@ -11,6 +14,56 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.LocalDirichlet.representative
+#check Trace.local_representatives
+#check Trace.HessianPartition.sum_squares
+#check Trace.lemma_2_2_v7
+#check Trace.basis_of_local_dirichlet
+#check Trace.trace_projection
+#check Trace.trace_strong_of_exhaustion
+#check Trace.approx_rhs_of_exhaustion
+#check Trace.LocalDirichlet.of_exhaustion
+#check Trace.holomorphic_weight
+#check Trace.local_unit_frame
+#check Trace.unitary_frames
+#check Trace.UnitaryFrames.curvature_zero
+#check Trace.unitary_iff_flat_metric
+#check Trace.metric_ratio
+#check Trace.initial_metric
+#check Trace.theorem_1_1_v7
+#check Gamma.ContinuousLeviData.persist
+#check Gamma.strongBoundary_persists
+#check Gamma.SmoothFiberCharts.toFiberCharts
+#check Gamma.theorem_1_2_of_smooth_motion
+#check Equations.distanceCharts_of_smoothReduced
+#check Equations.chartDistance_of_riemannian
+#check VersionSeven.theorem_1_3_2_smooth_v7
+
+#print axioms Trace.LocalDirichlet.representative
+#print axioms Trace.local_representatives
+#print axioms Trace.HessianPartition.sum_squares
+#print axioms Trace.lemma_2_2_v7
+#print axioms Trace.basis_of_local_dirichlet
+#print axioms Trace.trace_projection
+#print axioms Trace.trace_strong_of_exhaustion
+#print axioms Trace.approx_rhs_of_exhaustion
+#print axioms Trace.LocalDirichlet.of_exhaustion
+#print axioms Trace.holomorphic_weight
+#print axioms Trace.local_unit_frame
+#print axioms Trace.unitary_frames
+#print axioms Trace.UnitaryFrames.curvature_zero
+#print axioms Trace.unitary_iff_flat_metric
+#print axioms Trace.metric_ratio
+#print axioms Trace.initial_metric
+#print axioms Trace.theorem_1_1_v7
+#print axioms Gamma.ContinuousLeviData.persist
+#print axioms Gamma.strongBoundary_persists
+#print axioms Gamma.SmoothFiberCharts.toFiberCharts
+#print axioms Gamma.theorem_1_2_of_smooth_motion
+#print axioms Equations.distanceCharts_of_smoothReduced
+#print axioms Equations.chartDistance_of_riemannian
+#print axioms VersionSeven.theorem_1_3_2_smooth_v7
 
 #check Trace.levi_flat_basis
 #check Trace.corrected_curvature
