@@ -2,9 +2,14 @@
 
 A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory* by Takayuki Koike and Masakazu Takakura.
 
-**Status.** The library proves parts of the arguments in Sections 2–4 and combines them into conditional results for Theorems 1.1–1.3 and Corollary 4.3. Instantiating the hypotheses on complex manifolds is still open. In particular, the results here do not certify the entire paper. The paper's TeX and private review notes are outside this repository.
+The optional [ANNS, Oka and Ueda build](Bridges/README.md) now proves **Theorem 1.3(1)** on a Kähler neighborhood presented by holomorphic divisor equations. It also proves the mass vanishing in Lemma 4.2 and the compact Levi-flat level assertion of Corollary 4.3. The form calculus, volume, Stokes identities and coefficient estimates that appear in the earlier `Reduction.LocalForms` interface are constructed in this build.
 
-The optional [ANNS, Oka and Ueda integrations](Bridges/README.md) extend the core with holomorphic jet sheaves, local metric and curvature calculations, tubular neighborhoods and Stokes theorems. See [Lemma 4.1](Bridges/MetricLemma.lean) for the construction and estimates of the metric and [Reduction.finite_type](Bridges/Reduction.lean) for the remaining geometric hypotheses in Theorem 1.3(1). This build requires separate source snapshots and adds 69 declarations to the audit.
+- [VersionSeven.theorem_1_3_1](Bridges/VersionSeven.lean) excludes an extension of the prescribed generator at some positive order. The same file constructs a comparison cover from the given flat structure.
+- [VersionSeven.first_obstruction](Bridges/UniformOrder.lean) gives a uniform upper bound for the first failure on every such refinement. [JetOrder](Bridges/JetOrder.lean) uses actual sections of the Ueda jet sheaf.
+- [TangentWedge](Bridges/TangentWedge.lean) proves the top-degree identities on the tangent space. [Calibration](Bridges/Calibration.lean) verifies the factor $n!$ for the standard quadratic potential.
+- [VersionSeven.lemma_4_2](Bridges/Lemma42.lean), [equation_4_3](Bridges/Equation43.lean), [equation_4_17](Bridges/Equation417.lean) and [corollary_4_3](Bridges/Corollary43.lean) use the smooth manifold forms and integrals.
+
+The **mathlib-only core** below proves parts of Sections 2–4, with geometric inputs in the theorem statements. Separate source snapshots are needed to run the manifold proofs. The paper as a whole remains partially formalized. Its TeX and private review notes are outside this repository.
 
 ## Build and inspect
 
@@ -41,9 +46,9 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 **Section 3.** The surface family, the embedded elliptic curves, the holonomy interpretation, local transport of domains and the Ueda and Koike–Ogawa results are inputs. The final deduction uses Koike–Ogawa 1.2(iii) and 1.5 as in v7. The collar proof assumes a polar normal form. It supplies the connectedness argument separately. The hypothesis `hUeda` in `Gamma` still includes existence of the required domains with connected boundary.
 
-**Section 4.** A cover models chart rings, overlap maps and lifts of generating sections. Different orders may use different refinements. The sheaf interpretation, the construction of the small-curvature metric in Lemma 4.1, the realization of the calculus and volume on a manifold, compact supports and the pointwise coefficient bounds remain open. `Growth.MetricInput.of_forms` constructs the integral data from the abstract calculus and these bounds. `Growth.TruncatedSurface` records the geometric information on the modified potential. The finite-type branch also requires Ueda's two growth theorems and comparison of the reference norm with distance.
+**Section 4.** The core uses chart rings, transition maps, lifts and an abstract integration calculus. The [optional build](Bridges/README.md) realizes these steps for Theorem 1.3(1) using local Cartier equations, the reference metric in frames, a unitary flat comparison bundle, a Kähler form and the original smooth plurisubharmonic function. The proof constructs the small-curvature metric from one finite-order extension and derives the required rank estimate on a punctured neighborhood. Theorem 1.3(2) still uses Ueda's two growth theorems and comparison with distance as external hypotheses.
 
-For a single integer $μ>b+1$, `Growth.obstruction_at_order` rules out a lift at order $m_{max}(2μ+1)-1$ under the stated hypotheses. This gives an upper bound for the first failed order. The argument needs only one point of rank at least two for the modified potential. It does not assume compatibility of lifts across orders.
+For a single integer $\mu>b+1$, an upper bound on the first failed order is $m(2\mu+1)-1$, where $m$ bounds the branch multiplicities. [Equations.uniform_obstruction](Bridges/UniformOrder.lean) chooses the same $m$ before the potential, reference metric and comparison refinement are specified. The lift at each order can be chosen independently.
 
 ---
 
