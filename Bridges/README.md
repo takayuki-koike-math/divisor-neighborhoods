@@ -4,23 +4,23 @@ This optional build extends the [mathlib core](../README.md) using ANNS, Oka and
 
 ## Where to start
 
-The declarations live in `DivisorNeighborhoods`. After the [verification build](#reproduce-the-optional-build), start with [VersionSeven.theorem_1_3_1_v7](LectureCriterion.lean). Its conclusion concerns the actual global section fixed at order zero.
+The declarations live in `DivisorNeighborhoods`. After the [verification build](#reproduce-the-optional-build), start with [VersionSeven.theorem_1_3_1_over](EdgeOverPicard.lean). Its hypotheses use the canonical section of the Cartier bundle, a smooth Hermitian metric near the support and plurisubharmonicity on holomorphic discs. Its conclusion addresses both Picard classes and the prescribed generator at order zero.
 
 | Question | Lean entry point |
 | --- | --- |
 | What is the analytic input? | [Lecture.Plurisubharmonic](LectureDisc.lean) tests the original function on holomorphic discs by ANNS I.9. [Lecture.lines_in_charts](LectureLines.lean) and `disc_iff` give the line and Levi criteria. |
-| Which lift is obstructed? | [VersionSeven.theorem_1_3_1_sheaf](LectureSheaf.lean) writes the restriction of the generating section explicitly. [Lecture.Line.extensionEquiv](LineLift.lean) is the bijection with the earlier jet formulation. |
-| Does the bound depend on the flat structure? | [VersionSeven.theorem_1_3_1_Pic](LecturePicard.lean) excludes an isomorphism of the two invertible modules for every ambient unitary flat bundle. The bound uses the [maximum Weil multiplicity](WeilMultiplicity.lean). |
-| Can the rank hypothesis be weakened? | [VersionSeven.obstruction_by_forms](LectureCriterion.lean) only needs a nonzero square with its Kähler factor arbitrarily close to the support. [VersionSeven.first_obstruction_sheaf](LectureSheaf.lean) takes the corresponding rank hypothesis. |
-| Which integral vanishes? | [VersionSeven.lemma_4_2_ANNS](LectureMass.lean) proves integrability and vanishing for the unique Kähler measure. [VersionSeven.lemma_4_2_charts](LectureVanishing.lean) also gives sums in ordinary real coordinates. |
+| Which lift is obstructed? | [VersionSeven.finite_type_near](OpenTheorem.lean) states failure of prolongation on an infinitesimal neighborhood. [VersionSeven.theorem_1_3_1_over](EdgeOverPicard.lean) gives the unique first failed order for each prescribed generator. [Lecture.Line.extensionEquiv](LineLift.lean) compares this to jets. |
+| Does the bound depend on the flat structure? | [VersionSeven.theorem_1_3_1_endpoint](EdgeTheorem.lean) excludes every unitary flat class from the specified order onwards. [VersionSeven.first_nonflat_cartier](TwistTheorem.lean) handles the first failure when the flat structure may vary. |
+| Can the rank hypothesis be weakened? | [VersionSeven.obstruction_above](EdgePicard.lean) only tests arbitrarily high points in each punctured neighborhood. [VersionSeven.obstruction_radial](EdgeRadialPicard.lean) also accepts a nonzero radial wedge at those points. |
+| Which integral vanishes? | [VersionSeven.lemma_4_2_over](EdgeOverMass.lean) proves integrability and vanishing for the unique Kähler measure, using local metrics. [VersionSeven.lemma_4_2_charts](LectureVanishing.lean) gives coordinate integrals. |
 | What identifies the boundary integral? | [VersionSeven.equation_4_3_ANNS](LectureBoundary.lean) treats each positive regular level. [VersionSeven.common_limit_ANNS and equation_4_17_ANNS](LectureLimit.lean) give the limit and its vanishing. |
-| What happens without the rank hypothesis? | [VersionSeven.corollary_4_3_at_order](LectureCriterion.lean) proves the rank bound, high regular level assertion and a neighborhood basis. [VersionSeven.corollary_4_3_sheaf](LectureSheaf.lean) uses infinite type as in the paper. |
+| What happens without the rank hypothesis? | [VersionSeven.corollary_4_3_local](OpenCriterion.lean) proves the rank bound, high regular level assertion and a neighborhood basis. [VersionSeven.corollary_4_3_sheaf](LectureSheaf.lean) uses infinite type as in the paper. |
 
 ### Geometric hypotheses
 
-We work on the Kähler neighborhood after the initial shrinking in §4. The most direct statements take a Hausdorff second-countable space with a pure-dimensional ANNS complex atlas and an ANNS positive form satisfying the Kähler condition. The support of the effective Weil divisor is compact. For the main statement the divisor is nonzero, and the rank hypothesis implies dimension at least two. No connectedness of the support is needed.
+Let $X$ be Hausdorff and second countable with a pure-dimensional ANNS complex atlas. A nonzero effective Weil divisor $D$ has compact support $Y$, possibly singular or disconnected. [HasKahlerNeighborhood](OpenKahler.lean) asks for an ANNS Kähler form on **some** open neighborhood of $Y$. In the theorem the rank condition implies dimension at least two. The flat extension and the initial identification are parameters of the comparison problem. Neither uniqueness of this extension nor a compatible system of lifts is assumed.
 
-The potential is smooth on $U\setminus Y$, plurisubharmonic there and tends to $+\infty$ along $Y$. Only the upper estimate $\Phi\le C r_D^{-b}$ is used. [WeilPower](LectureGrowth.lean) expresses it locally with a choice of local equation and constant at each point. `WeilFrames.power_iff` proves equivalence to the uniform bound for every smooth reference metric. [LocalPower](LocalPower.lean) and [SmoothReference](SmoothReference.lean) prove invariance and construct such a metric. The chosen values of $\Phi$ off its domain are immaterial.
+In the theorem as stated in v7 the potential is smooth on $U\setminus Y$, plurisubharmonic there and tends to $+\infty$ along $Y$. Only the upper estimate $\Phi\le C r_D^{-b}$ is used. [WeilPower](LectureGrowth.lean) expresses it locally with a choice of local equation and constant at each point. `WeilFrames.power_iff` proves equivalence to the uniform bound for every smooth reference metric. [LocalPower](LocalPower.lean) and [SmoothReference](SmoothReference.lean) prove invariance and construct such a metric. [WeilFrames.power_over](EdgeOverBound.lean) permits a metric defined just near $Y$, on a different open set from the Kähler form. The chosen values of $\Phi$ off its domain are immaterial.
 
 ### From the divisor to the comparison module
 
@@ -29,8 +29,15 @@ The potential is smooth on $U\setminus Y$, plurisubharmonic there and tends to $
 3. [LineDescent](LineDescent.lean), [LineGenerator](LineGenerator.lean) and [LineCoordinates](LineCoordinates.lean) give the invertible module and the criterion for generating it. [LineRestriction](LineRestriction.lean) and [LinePull](LinePull.lean) work over the quotient rings themselves. [LineDivisor](LineDivisor.lean) transports lifts through $(j+1)D$ and proves the equivalence of the two infinite-type tests.
 4. [LectureJetSections](LectureJetSections.lean) and [LectureTruncation](LectureTruncation.lean) identify sections on ambient open sets with sections of the Ueda jet sheaf, compatibly with truncation. [JetUnit](JetUnit.lean) and [LineLift](LineLift.lean) show that any lift of the given generator automatically generates. [LineObstruction](LineObstruction.lean) tracks the first failed order with no compatibility imposed on the choices at positive orders.
 5. [LinePicard](LinePicard.lean), [LineRatio](LineRatio.lean) and [LineComparison](LineComparison.lean) compute the difference of the two Picard classes by Čech descent on a common refinement. [LineClass](LineClass.lean) obtains $\mathcal P_D|_{Y_k}\simeq [D]|_{Y_k}\otimes\widetilde N_D^{-1}|_{Y_k}$ and proves that the order-zero condition agrees with the unitary flat structure on the support. `FlatNear` at order $k$ means that the module is isomorphic to the restriction of a unitary flat line defined near the support.
+6. [TwistEquations](TwistEquations.lean) identifies the canonical meromorphic frame and the canonical section for the ANNS Cartier twist. [TwistPullback](TwistPullback.lean) treats closed subspaces, including nilpotents. [TwistRestriction](TwistRestriction.lean) computes the pullback class, its quotient by a flat class and the equivalence `classOn_mem_iff`. The set of admissible classes uses unitary flat bundles **defined near** the support.
 
-For $\mu>b+1$ integral, put $K=m_{\max}(2\mu+1)-1$. One may take $\mu=\lfloor b\rfloor+2$. The comparison cannot have a generator on $Y_k$ for $k\ge K$, even if the flat extension and the reduced generator can vary. The order in (4.6) is sharp for the **ideal inclusion**. For the first obstruction we prove an upper bound. [VersionSeven.first_nonflat](LecturePicard.lean) determines the existence of a first failure even when the flat structure can vary, assuming it exists at order zero. This cutoff is kept distinct from the first failure for a fixed $\tau_0$.
+One order suffices. Put
+
+$$
+\mu_*=\lceil b+1\rceil,\qquad K_*=m_{\max}(2\mu_*+1)-1.
+$$
+
+For $k\ge K_*$ the divisor class on $Y_k$ does not lie in this set, so no generator exists even if the flat structure and the reduced generator can vary. For a fixed flat structure and generator $\tau_0$ there is a unique $\ell$ between $1$ and $K_*$ such that a lift exists exactly for $k<\ell$. [OpenTheorem](OpenTheorem.lean) also gives the version using the strict gap of v7. [EdgeOrder](EdgeOrder.lean) compares these bounds. The saving is $2m_{\max}$ for positive integral $b$, and zero otherwise. The ideal exponent in (4.6) is sharp. These bounds on the first failed order need not be sharp.
 
 ### Local-equation formulation
 
@@ -43,6 +50,22 @@ The earlier local-equation theorems allow a Hausdorff, σ-compact complex manifo
 - [Equations.uniform_obstruction](UniformOrder.lean) obtains one multiplicity bound before choosing the comparison cover, the metric or the potential. It suffices to have rank at least two arbitrarily close to $Y$. The order bound need not be sharp. Identification with the classical Ueda type of a smooth curve and the cited growth theorems in Theorem 1.3(2) remain separate.
 
 ## From the Kähler form to the coefficient identities
+
+Write $\omega=p(A)$ with $A$ positive definite and $p(B)=i\sum B_{j\bar k}dz_j\wedge d\bar z_k$ as in ANNS (95). For $\alpha=p(B)$ and $\gamma=p(C)$ put $P=A^{-1}B$ and $Q=A^{-1}C$. The following identities hold even for complex forms of type $(1,1)$.
+
+$$
+\begin{aligned}
+ \frac{\alpha^k}{k!}\wedge\frac{\omega^{n-k}}{(n-k)!}
+ &= [t^k]\det(I+tP)\,dV_\omega,\\
+ \alpha\wedge\omega^{n-1} &=(n-1)!\operatorname{tr}(P)\,dV_\omega,\\
+ \alpha\wedge\gamma\wedge\omega^{n-2}
+ &= (n-2)!\big(\operatorname{tr}(P)\operatorname{tr}(Q)-\operatorname{tr}(PQ)\big)dV_\omega.
+\end{aligned}
+$$
+
+The first formula holds for $0\le k\le n$. The next two require $n\ge1$ and $n\ge2$, respectively. [LecturePencil](LecturePencil.lean) proves commutation in the exterior algebra and compares polynomial coefficients after applying arbitrary linear functionals. [LectureDeterminant](LectureDeterminant.lean) starts from ANNS III.1.25 applied to $A(I+tP)$. In the trace identity, varying $A$ also varies the inserted form, which contributes the subtraction of $\operatorname{tr}(PQ)$. [LectureMatrix](LectureMatrix.lean) recovers the divided products. [EdgeRadialTop](EdgeRadialTop.lean) restores the factorials for the real densities used in the integrals.
+
+[LectureMinors](LectureMinors.lean) shows how to read every $k$-row, $k$-column minor of $B$ from $\alpha^k/k!$. [LecturePower](LecturePower.lean) combines this with the rank criterion from Oka to prove $\alpha^k=0$ exactly when $\operatorname{rank} B<k$. The single top coefficient tests the **square** when the matrix is semipositive. [LectureSquareTest](LectureSquareTest.lean) checks the cancellation for $\operatorname{diag}(1,1,-1/2)$ with the identity metric in dimension three. Its square is nonzero although the top coefficient vanishes.
 
 Use $d^c u(v)=-du(iv)/(4\pi)$ and $dV_\omega=\omega^n/n!$. For a real $(1,1)$-form $\alpha$, take a unitary frame diagonalizing it, with eigenvalues $\lambda_i$. Write $b_j=\beta(e_j,ie_j)$ for the diagonal of another real $(1,1)$-form in this same frame. Then
 
@@ -63,12 +86,28 @@ The sum is over ordered pairs. No simultaneous diagonalization is required. [Tot
 The following imports in the prepared workspace expose the theorem, the normalized coefficients and the boundary argument.
 
 ```lean
+import Bridges.EdgeRigidity
 import Bridges.LectureCriterion
 import Bridges.LectureLimit
 import Bridges.LectureIdentity
 
 open DivisorNeighborhoods
 
+#check VersionSeven.theorem_1_3_1_over
+#check VersionSeven.finite_type_near
+#check VersionSeven.obstruction_radial
+#check VersionSeven.corollary_4_3_local
+#check VersionSeven.lemma_4_1_over
+#check VersionSeven.lemma_4_2_over
+#check VersionSeven.localForms_near
+#check VersionSeven.localForms_over
+#check VersionSeven.rigidity_over
+#check Lecture.divided_powers
+#check Lecture.matrix_mixed
+#check Lecture.real_mixed_form
+#check Lecture.form_power_iff
+#check Lecture.radial_test_iff
+#check Lecture.constraint_iff_truncations
 #check VersionSeven.theorem_1_3_1_v7
 #check VersionSeven.theorem_1_3_1_Pic
 #check VersionSeven.theorem_1_3_1_sheaf
@@ -97,12 +136,12 @@ open DivisorNeighborhoods
 
 [DiscLevi](DiscLevi.lean) and [DiscTest](DiscTest.lean) give the holomorphic chain rule and the line criterion. For a disc $\gamma$ with $\gamma(0)=x$ and velocity $v$ in a holomorphic chart, the limit
 
-$
+$$
 \lim_{r\downarrow0}\frac{M_r(f\circ\gamma)-f(x)}{r^2}
 =\frac14\Delta(f\circ\gamma)(0)
 =\operatorname{Re}\mathcal L_f(x;v,v)
 =\pi\,dd^c f_x(v,iv)
-$
+$$
 
 uses the ANNS convention for the Levi pairing. [LectureMeans](LectureMeans.lean) takes circular means on a single diagonalizing frame. Dividing the above defects by $\pi$ gives the trace, mixed and square formulas in the limit, including the actual relative coefficient of Lemma 4.2 in every admitted chart.
 
@@ -130,7 +169,15 @@ $$
 
 ## How the proof obtains the former LocalForms inputs
 
-[Reduction.LocalForms](Reduction.lean) is retained as an intermediate interface. [Kahler.Model.localForms](Geometric.lean) and `localForms_of_vanish` construct it. [Kahler.Domain.model](Realization.lean) constructs the model in turn. The statements in [VersionSeven](VersionSeven.lean) require neither of these inputs.
+[Reduction.LocalForms](Reduction.lean) is an intermediate structure. The following theorems construct it, with each geometric choice made in the proof. The main implication in [EdgeOverPicard](EdgeOverPicard.lean) uses [EdgeAbove](EdgeAbove.lean), [EdgeTail](EdgeTail.lean) and [EdgeOpenMass](EdgeOpenMass.lean). It evaluates the uniform band estimates built from those same top coefficients.
+
+| Given | Proved |
+| --- | --- |
+| An ANNS Kähler form, a relatively compact domain, a continuous bundle section defining the support, a smooth potential on the puncture with Levi form supported away from the outside | [Lecture.geometric_localForms](EdgeGeneral.lean) gives the unique volume and the data for every continuous metric with smooth log weight off the zero set. |
+| A smooth potential vanishing near the outside and the effective divisor | [VersionSeven.localForms_over](EdgeOverData.lean) uses the actual pullback of the ANNS Cartier twist, its canonical section and **all** smooth Hermitian metrics on this open set. Regularity of the logarithmic weight is automatic. |
+| A smooth potential on a punctured neighborhood, before a domain or outer collar is specified | [VersionSeven.localForms_near](EdgeTail.lean) finds one relatively compact neighborhood and works for every sufficiently high smooth lower truncation, every ambient metric and every smooth admissible cutoff. |
+
+The exact witness is [HasLocalForms](BandRealization.lean). It includes the oriented real charts, exterior calculus, measure, a level with its pointwise evaluations and the witnesses for the length and eigenvalue conditions. The auxiliary sets `d.U y` can all equal the entire ambient space, with the original chart source condition retained. [BandLevels](BandLevels.lean) and [BandLocal](BandLocal.lean) prove the spectral and coordinate identities for the same level. [LectureModelMatrices](LectureModelMatrices.lean) supplies the four matrices in the point chart. Here is how the other constructions fit together.
 
 | Former input | Construction |
 | --- | --- |
@@ -140,6 +187,33 @@ $$
 | Weight, truncation and support | [FunctionForms](FunctionForms.lean), [TruncatedLevi](TruncatedLevi.lean), [Supports](Supports.lean), [OuterSupport](OuterSupport.lean) and [Levels](Levels.lean) construct the level forms and the compact sets needed by the cutoff argument. Vanishing near the outer boundary suffices. |
 | Length, diagonal frames and moving-band estimates | [KahlerMetric](KahlerMetric.lean), [Pointwise](Pointwise.lean) and [SmallMetric](SmallMetric.lean) give the unit-vector bounds and the two separate choices of eigenframe. [MetricMass](MetricMass.lean) derives the integrated estimates. |
 | Continuity, positivity and rank | [Geometric](Geometric.lean), [LeviRank](LeviRank.lean), [WedgeMass](WedgeMass.lean) and [FluxIntegral](FluxIntegral.lean) obtain continuity from the smooth top coefficient, so the eigenvectors need no continuous selection. The proof first uses a nonnegative integral, allowing infinite mass before applying the estimates. |
+
+### Local metrics and integration by parts
+
+[EdgeWeil](EdgeWeil.lean), [EdgePullLine](EdgePullLine.lean) and [EdgeOverSection](EdgeOverSection.lean) use the canonical section of the genuine twist. [EdgeFiber](EdgeFiber.lean) and [EdgeLocalNorm](EdgeLocalNorm.lean) construct the compatible normed fibers. In passing from the ANNS convention to the mathlib inner product, the two arguments are interchanged. [EdgeChern](EdgeChern.lean) and [EdgeCharts](EdgeCharts.lean) identify normalized curvature in holomorphic frames. [EdgeOverBound](EdgeOverBound.lean) proves that the curvature bound on complex lines suffices for all three estimates in (4.5). It uses smoothness of the reference metric, compactness and [polarization](EdgePolar.lean). In particular it uses no lower bound for the derivative of a defining equation. [Lemma 4.1](EdgeOverPicard.lean) only requires a Hermitian background for these estimates. It gives zero curvature on the support and an explicit real de Rham primitive for the difference of curvatures.
+
+[LectureLevelMatrices](LectureLevelMatrices.lean) expresses all eight coefficients in terms of the metric, the Hessians of $u$ and $\psi$, and the matrix of $d\psi\wedge d^c\psi$. [LectureMatrixStokes](LectureMatrixStokes.lean) and [LectureIntegrations](LectureIntegrations.lean) prove the three signed integral identities and integrability of the terms before applying positivity or a growth bound. [LectureFirstTransfer](LectureFirstTransfer.lean) allows the limiting mass in (4.9) to be infinite at this stage.
+
+[BandInequalities](BandInequalities.lean) keeps $\nu(A_s)$, the volume of the moving band, in the estimates. With $M(s)=1+\sup_{A_s}u$ on nonempty bands and $M(s)=1$ on empty bands,
+
+$$
+G_\mu(s)\le 2C^2 M(s)^2 e^{-(\mu-1)s}\nu(A_s)
+\le 2C^2 B^2 e^{(b+1-\mu)s}\nu(A_s).
+$$
+
+The finite volume and escape of the bands imply $\nu(A_s)\to0$, so [BandZero](BandZero.lean) gives zero mass for $\mu\ge b+1$. [EdgeUpper](EdgeUpper.lean) handles a one-sided power bound even when $u$ has no lower bound near $Y$. At any fixed point, choose a lower truncation that is affine there and near the outer boundary. This latter step requires $u$ to be pluriharmonic and bounded below near the outside. The zero collar of v7 suffices. [EdgeOverMass](EdgeOverMass.lean) proves the mass, rank and higher-power conclusions on the domain, including every admitted chart.
+
+### Varying the truncation
+
+Write $H=dd^cu$ and $R=du\wedge d^cu$. [EdgeChain](EdgeChain.lean) proves the identity
+
+$$
+ (dd^c(f\circ u))^2=(f'(u))^2 H^2+2 f'(u) f''(u) R\wedge H.
+$$
+
+At a fixed point, vanishing of this square for every translated lower truncation is equivalent to $H^2=R\wedge H=0$. [EdgeConstraint](EdgeConstraint.lean) also proves equivalence to rank at most one for every smooth real reparametrization. With the zero collar of Lemma 4.2, [EdgeRigidity](EdgeRigidity.lean) gives both equations throughout the punctured domain.
+
+In the semipositive case [EdgeRadialTrace](EdgeRadialTrace.lean) and [EdgeRadialTop](EdgeRadialTop.lean) test the radial wedge by one top coefficient. At a regular point this gives $H=\lambda R$ for a unique $\lambda\ge0$ by [EdgeNormal](EdgeNormal.lean). At a critical point $R=0$ automatically and the square test remains essential. [EdgeRadialHigh](EdgeRadialHigh.lean) obtains the two equations at high points from a single finite-order flatness assumption. For the [resulting obstruction](EdgeRadialPicard.lean), in each punctured neighborhood and above each threshold it suffices to find a point where at least one equation fails. No divergence along the whole support is needed.
 
 ### The boundary argument of Corollary 4.3
 
@@ -178,8 +252,10 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Both input trees 
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS v0.57.0](https://github.com/takayuki-koike-math/anns-lean/tree/edf3c31f61e1a49cb22970c746db82ac55ab1f6c), including `ANNS/ChapterIII` and [Oka](https://github.com/takayuki-koike-math/anns-lean/tree/edf3c31f61e1a49cb22970c746db82ac55ab1f6c/Oka) | 500 + 648 from Chapter III + 974 from Oka |
+| `--anns` | [ANNS v0.60.0](https://github.com/takayuki-koike-math/anns-lean/tree/c6c6ddde3e0459504fa86a7c6a89aad15d188898), including `ANNS/ChapterIII` and [Oka](https://github.com/takayuki-koike-math/anns-lean/tree/c6c6ddde3e0459504fa86a7c6a89aad15d188898/Oka) | 633 + 868 from Chapter III + 974 from Oka |
 | `--ueda` | [Ueda round 84](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/0409621b26163ebdd4a39d6f710a0d99fa247510), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
+
+The same 2475 ANNS and Oka source files also match [ANNS v0.59.0](https://github.com/takayuki-koike-math/anns-lean/tree/74277f08f926008b2a9e01b71826a7764e7a5c32). Other parts of the source trees may differ.
 
 Run from the repository root. Replace the two example input paths with the directories containing the exact revisions linked above. Choose an unused destination outside every input tree.
 
@@ -197,6 +273,6 @@ lake env lean Bridges/Audit.lean
 
 [prepare.py](prepare.py) follows imports, checks the five groups against [sources.json](sources.json) and stages copies in the new workspace. It never runs Lake in an input tree. The optional flags `--third` and `--oka` select separate roots for Chapter III and Oka, respectively. The imported modules must still match the verified sources. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
-The [core audit](../Audit.lean) inspects 23 declarations. The [additional audit](Audit.lean) displays 154 types and inspects the axiom dependencies of 786 more declarations. The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Check the hypotheses in the types as well. Lake may replay linter warnings in upstream dependencies.
+The [core audit](../Audit.lean) inspects 38 declarations. The [additional audit](Audit.lean) displays 263 types and inspects the axiom dependencies of 1,172 more declarations. The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Check the hypotheses in the types as well. Lake may replay linter warnings in upstream dependencies.
 
 For an additional kernel check, run `lake env leanchecker -v --fresh Bridges.Audit` in the same verification workspace after the build. This replays the declarations including the imported dependencies. Allow considerably more time than for the two axiom audits.

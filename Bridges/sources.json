@@ -1,7 +1,7 @@
 {
   "ANNS": {
-    "modules": 500,
-    "sha256": "042d57219b3f29ccbbac9dca77b88a9410ea9c029130567125a11f96d8b2e048"
+    "modules": 633,
+    "sha256": "b8d5eb1fad0fad9ba102ac5830dd46b5728a17affbea6361ddf318b141f57d45"
   },
   "Oka": {
     "modules": 974,
@@ -16,7 +16,7 @@
     "sha256": "95b6772d590127d12212f38630240ffa5eca04dc4f439fe52f4bc50f73ca37ad"
   },
   "ANNS.ChapterIII": {
-    "modules": 648,
-    "sha256": "6767a8583bb1fc9a7d062a21b2e72f5427e90766eb44677ca8a54f3278330f5c"
+    "modules": 868,
+    "sha256": "775bb408e9a344e81bf137c254ad17a222532c439461e67da7997fae36c5b626"
   }
 }
