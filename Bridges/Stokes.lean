@@ -40,7 +40,8 @@ variable {B : Type*} [Ring B] {D : Forms.Calculus B} {C : OrientedCover c}
 
 /-- Read the total form algebra in ANNS coordinates. For dᶜ the primitive is
 the complex-structure transform in degree 2m-1 with its normalization included.
-Only the behavior of the functional on compact supports is prescribed. -/
+The functional is prescribed on compact supports. Coordinates only
+need to agree on chart targets, as in the ANNS integral. -/
 structure Representation (D : Forms.Calculus B) (C : OrientedCover c) where
   support : B → Set M
   closed : ∀ a, IsClosed (support a)
@@ -52,9 +53,9 @@ structure Representation (D : Forms.Calculus B) (C : OrientedCover c) where
   on_compact : ∀ a (K : Compacts M), support a ⊆ K →
     functional a = (OrientedAtlasIntegral.integral c volume C K (coeff a)).re
   d_local : ∀ a (K : Compacts M), support a ⊆ K →
-    ∃ η : TestForm c K, ∀ i y, coeff (D.d a) i y = derivativeCoefficients c η.form i y
+    ∃ η : TestForm c K, ∀ i y, y ∈ (c i).target → coeff (D.d a) i y = derivativeCoefficients c η.form i y
   dc_local : ∀ a (K : Compacts M), support a ⊆ K →
-    ∃ η : TestForm c K, ∀ i y, coeff (D.dc a) i y = derivativeCoefficients c η.form i y
+    ∃ η : TestForm c K, ∀ i y, y ∈ (c i).target → coeff (D.dc a) i y = derivativeCoefficients c η.form i y
 
 namespace Representation
 variable (P : Representation D C)
@@ -62,10 +63,14 @@ variable (P : Representation D C)
 /-- One ANNS Stokes theorem suffices for both differentials. -/
 theorem zero_of_local_primitive {a : B} (h : P.support a ⊆ K)
     (η : TestForm c K)
-    (he : ∀ i y, P.coeff a i y = derivativeCoefficients c η.form i y) :
+    (he : ∀ i y, y ∈ (c i).target → P.coeff a i y = derivativeCoefficients c η.form i y) :
     P.functional a = 0 := by
-  rw [P.on_compact a K h, show P.coeff a = derivativeCoefficients c η.form from
-    funext (fun i => funext (he i)), manifold_compact_stokes c C K η.form η.smooth η.supported]
+  have heq := OrientedAtlasIntegral.integral_congr_ae c volume C K (P.coeff a)
+    (derivativeCoefficients c η.form) (by
+      intro i
+      filter_upwards [ae_restrict_mem (c i).open_target.measurableSet] with y hy
+      exact he i y hy)
+  rw [P.on_compact a K h, heq, manifold_compact_stokes c C K η.form η.smooth η.supported]
   rfl
 
 def integration : Forms.Integration D where

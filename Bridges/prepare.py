@@ -84,9 +84,15 @@ def fingerprint(src):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("anns", "third", "oka", "ueda", "dest"):
+    for name in ("anns", "ueda", "dest"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--third", type=Path, help="Chapter III source root (defaults to --anns)")
+    parser.add_argument("--oka", type=Path, help="Oka source root (defaults to --anns)")
     args = parser.parse_args()
+    if args.third is None:
+        args.third = args.anns
+    if args.oka is None:
+        args.oka = args.anns
     src = sources(args.anns, args.third, args.oka, args.ueda)
     actual = fingerprint(src)
     print(json.dumps(actual, indent=2))
