@@ -1,6 +1,9 @@
 module
 
 import Bridges.ProofV7Statement
+import Bridges.TraceMetricV7
+import Bridges.GammaV7
+import Bridges.GrowthV7
 import Bridges.LectureFirstTransfer
 import Bridges.LectureTraceIntegral
 
@@ -8,6 +11,33 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.levi_flat_basis
+#check Trace.corrected_curvature
+#check Trace.basis_of_dirichlet_exhaustions
+#check Gamma.UedaChart.regular
+#check Gamma.UedaChart.strictLevels
+#check Gamma.FiniteTypeData.of_strict_potential
+#check Gamma.theorem_1_2_v7
+#check VersionSeven.distance_comparison
+#check VersionSeven.comparisonType_eq_top
+#check VersionSeven.surface_criterion_v7
+#check VersionSeven.curveExponents_eq
+#check VersionSeven.curveExponents_empty
+#check VersionSeven.theorem_1_3_2_v7
+#print axioms Trace.levi_flat_basis
+#print axioms Trace.corrected_curvature
+#print axioms Trace.basis_of_dirichlet_exhaustions
+#print axioms Gamma.UedaChart.regular
+#print axioms Gamma.UedaChart.strictLevels
+#print axioms Gamma.FiniteTypeData.of_strict_potential
+#print axioms Gamma.theorem_1_2_v7
+#print axioms VersionSeven.distance_comparison
+#print axioms VersionSeven.comparisonType_eq_top
+#print axioms VersionSeven.surface_criterion_v7
+#print axioms VersionSeven.curveExponents_eq
+#print axioms VersionSeven.curveExponents_empty
+#print axioms VersionSeven.theorem_1_3_2_v7
 
 #check Kahler.Model.localForms_of_vanish
 #print axioms Kahler.Model.localForms_of_vanish
