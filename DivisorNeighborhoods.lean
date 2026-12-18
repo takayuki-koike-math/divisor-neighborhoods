@@ -14,3 +14,6 @@ public import DivisorNeighborhoods.Order
 public import DivisorNeighborhoods.Growth
 public import DivisorNeighborhoods.Transfer
 public import DivisorNeighborhoods.Obstruction
+
+public import DivisorNeighborhoods.BandVolume
+public import DivisorNeighborhoods.Endpoint
