@@ -2,12 +2,13 @@
 
 A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory* by Takayuki Koike and Masakazu Takakura.
 
-The optional [ANNS, Oka and Ueda build](Bridges/README.md) now proves **Theorem 1.3(1)** on a Kähler neighborhood presented by holomorphic divisor equations. It also proves the mass vanishing in Lemma 4.2 and the compact Levi-flat level assertion of Corollary 4.3. The form calculus, volume, Stokes identities and coefficient estimates that appear in the earlier `Reduction.LocalForms` interface are constructed in this build.
+The [ANNS, Oka and Ueda build](Bridges/README.md) proves **Theorem 1.3(1)** for a nonzero effective Weil divisor on a Kähler neighborhood. The support can be singular and the divisor may have multiplicities. The comparison is made on the closed complex spaces $Y_k=(Y,\mathcal O_X/\mathcal I_Y^{k+1})$.
 
-- [VersionSeven.theorem_1_3_1](Bridges/VersionSeven.lean) excludes an extension of the prescribed generator at some positive order. The same file constructs a comparison cover from the given flat structure.
-- [VersionSeven.first_obstruction](Bridges/UniformOrder.lean) gives a uniform upper bound for the first failure on every such refinement. [JetOrder](Bridges/JetOrder.lean) uses actual sections of the Ueda jet sheaf.
-- [TangentWedge](Bridges/TangentWedge.lean) proves the top-degree identities on the tangent space. [Calibration](Bridges/Calibration.lean) verifies the factor $n!$ for the standard quadratic potential.
-- [VersionSeven.lemma_4_2](Bridges/Lemma42.lean), [equation_4_3](Bridges/Equation43.lean), [equation_4_17](Bridges/Equation417.lean) and [corollary_4_3](Bridges/Corollary43.lean) use the smooth manifold forms and integrals.
+- [VersionSeven.theorem_1_3_1_v7](Bridges/LectureCriterion.lean) rules out prolonging the prescribed generator of the comparison module. Plurisubharmonicity is tested on holomorphic discs. [LectureDisc](Bridges/LectureDisc.lean) proves the equivalence with semipositivity of the complex Hessian.
+- [VersionSeven.theorem_1_3_1_Pic](Bridges/LecturePicard.lean) gives the same bound for **every** unitary flat bundle defined near the support. [LineClass](Bridges/LineClass.lean) identifies the comparison module with the tensor product by the inverse flat line.
+- [LectureWedge](Bridges/LectureWedge.lean) derives the trace, mixed and square coefficients relative to $\omega^n/n!$. [LectureIdentity](Bridges/LectureIdentity.lean) proves (2.2) for real $(1,1)$-forms. [LectureMeans](Bridges/LectureMeans.lean) recovers the coefficients from circular means.
+- [Lemma 4.1](Bridges/LectureSheaf.lean) constructs the metric from a single lift. [Lemma 4.2](Bridges/LectureMass.lean), [(4.3)](Bridges/LectureBoundary.lean) and [(4.17)](Bridges/LectureLimit.lean) use the Kähler volume and Stokes on the manifold. The proof constructs the former `Reduction.LocalForms` inputs.
+- [VersionSeven.corollary_4_3_at_order](Bridges/LectureCriterion.lean) obtains a neighborhood basis with smooth compact Levi-flat frontiers. An isomorphism with a unitary flat bundle at one specified order suffices.
 
 The **mathlib-only core** below proves parts of Sections 2–4, with geometric inputs in the theorem statements. Separate source snapshots are needed to run the manifold proofs. The paper as a whole remains partially formalized. Its TeX and private review notes are outside this repository.
 
@@ -46,9 +47,15 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 **Section 3.** The surface family, the embedded elliptic curves, the holonomy interpretation, local transport of domains and the Ueda and Koike–Ogawa results are inputs. The final deduction uses Koike–Ogawa 1.2(iii) and 1.5 as in v7. The collar proof assumes a polar normal form. It supplies the connectedness argument separately. The hypothesis `hUeda` in `Gamma` still includes existence of the required domains with connected boundary.
 
-**Section 4.** The core uses chart rings, transition maps, lifts and an abstract integration calculus. The [optional build](Bridges/README.md) realizes these steps for Theorem 1.3(1) using local Cartier equations, the reference metric in frames, a unitary flat comparison bundle, a Kähler form and the original smooth plurisubharmonic function. The proof constructs the small-curvature metric from one finite-order extension and derives the required rank estimate on a punctured neighborhood. Theorem 1.3(2) still uses Ueda's two growth theorems and comparison with distance as external hypotheses.
+**Section 4.** The core uses chart rings, transition maps, lifts and an abstract integration calculus. The [optional build](Bridges/README.md) constructs the equations, smooth reference metric, Kähler integration calculus and the modules on the infinitesimal neighborhoods. Theorem 1.3(2) still uses the smooth curve interpretation of Ueda type, the cited growth theorems and comparison with distance.
 
-For a single integer $\mu>b+1$, an upper bound on the first failed order is $m(2\mu+1)-1$, where $m$ bounds the branch multiplicities. [Equations.uniform_obstruction](Bridges/UniformOrder.lean) chooses the same $m$ before the potential, reference metric and comparison refinement are specified. The lift at each order can be chosen independently.
+Let $m_{\max}$ be the largest coefficient of $D$. For every integer $\mu>b+1$, no unitary flat bundle defined near $Y$ restricts to the divisor line on any $Y_k$ with
+
+$$
+k\ge m_{\max}(2\mu+1)-1.
+$$
+
+One can take $\mu=\lfloor b\rfloor+2$. The bound follows from the [exact exponent in (4.6)](Bridges/WeilCofinal.lean). It need not be the first failed order. [LineObstruction](Bridges/LineObstruction.lean) uses a fixed generator on $Y$ and allows an independent choice of lift at each order.
 
 ---
 
