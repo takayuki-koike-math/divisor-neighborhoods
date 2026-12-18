@@ -1,6 +1,20 @@
 # Manifold proofs for version 7
 
-All names below are relative to `DivisorNeighborhoods`. [Audit.lean](Audit.lean) imports the theorem and the calculations in the ANNS exterior algebra.
+All names below are relative to `DivisorNeighborhoods`. [Audit.lean](Audit.lean) imports the statements below and the calculations in the ANNS exterior algebra.
+
+## Theorem 1.1
+
+[Trace](../DivisorNeighborhoods/Trace.lean) models the local equations of Lemmas 2.2 and 2.3 on nested zero extensions. `Trace.DirichletExhaustion.toSmooth` uses Riesz representation, proves strong convergence in the Dirichlet space and of the traces in $L^2$, and extracts a weakly convergent subsequence of Hessians. It uses test pairings to identify the weighted limit. Only the right hand side needs to be approximable by the local trace spaces.
+
+[TraceMetricV7](TraceMetricV7.lean) constructs $h=e^f h_0$ and proves (2.10) on the whole domain, including the divisor. In the normalization $i\Theta/(2\pi)$ the correction subtracts $dd^c f$. `Trace.basis_of_dirichlet_exhaustions` proves $q\leq 0$, with equality exactly when this corrected metric has zero curvature. In that case [TraceV7](TraceV7.lean) uses regular sublevels of the squared length of the canonical section. It identifies the frontier of the chosen connected component locally with the level and proves smoothness and Levi flatness.
+
+The analytic inputs include the Hilbert spaces and their identification with geometric data, the local exhaustions, elliptic regularity, the Stokes identities with Levi sign, the test identities, the partition and the cancellation of its errors. The smooth Poisson solution with square-integrable Hessian, its trace equation and the integral identities in (2.9)–(2.11) are still required. The equivalence with unitary flat frames and the current and plurisubharmonicity statements across the divisor remain open in this formalization.
+
+## Theorem 1.2
+
+[Gamma](../DivisorNeighborhoods/Gamma.lean) proves `Gamma.lemma_3_1`. The normal expression for $\Phi$ identifies the full high level in the specified tubular neighborhood with the image of the unit circle bundle at one radius. The disk image and its closure give the required domains and compactness. In the moving fibers, local homeomorphisms transfer the topological conditions, and compactness controls the tube size.
+
+[GammaV7](GammaV7.lean) proves that $c-\Phi$ is a regular defining function and has negative Levi form on nonzero complex tangent vectors. `Gamma.theorem_1_2_v7` uses this calculation at finite type, then the open dense sets and the Baire argument. The chart input includes the normalized radial coordinates and differentiability along punctured rays. The suspension, the interpretation of its holonomy and geometric predicates, the potential and normal coordinates, nearby fiber identifications preserving strict pseudoconcavity and the cited Ueda and Koike–Ogawa implications remain inputs.
 
 ## Theorem 1.3(1)
 
@@ -10,12 +24,18 @@ The function $\Phi$ is smooth and plurisubharmonic on $U\setminus Y$, tends to i
 
 The conclusion is that for some $m\ge 1$ no generating section on $Y_m$ restricts to $\tau_0$. The comparison line and restriction map occur explicitly in [OpenCriterion.lean](OpenCriterion.lean). In the contradiction argument, infinite type supplies a lift at each order. Lifts at different orders need only restrict to the prescribed section on $Y$.
 
-## Proof in manuscript order
+### Proof in manuscript order
 
 - **Equation (4.6) and Lemma 4.1.** [WeilCofinal](WeilCofinal.lean) gives the inclusions of powers of ideals. In [OpenCriterion](OpenCriterion.lean), `VersionSeven.lemma_4_1_v7` takes $q=2\mu+1$ and restricts the chosen section to $qD$ via [LineDivisor](LineDivisor.lean). [ThickAdapted](ThickAdapted.lean) and [ThickMetric](ThickMetric.lean) pass to adapted frames and construct the corrected metric. The primitive identity holds near $Y$. The two bounds of (4.5) concern the same metric.
 - **Lemma 4.2.** [OpenVanishing](OpenVanishing.lean) applies [`VersionSeven.lemma_4_2`](Lemma42.lean) with $\mu>b+1$. The two truncations have distinct roles. The lower truncation makes the function zero near the outer boundary. The cutoff involving the logarithmic weight controls the integral near the divisor.
 - **Equations (4.3) and (4.17).** [Equation43](Equation43.lean) gives the boundary formula. [Equation417](Equation417.lean) uses the mass estimate to get zero. [LectureLimit](LectureLimit.lean) records the two limits in the ANNS formulation. Equality of the limits alone allows infinite mass.
 - **Rank and regular levels.** [OpenLevels](OpenLevels.lean) passes from the estimates to the rank bound and to the tangential Levi form on high regular levels. In [OpenCriterion](OpenCriterion.lean), `VersionSeven.rank_and_levels` chooses an integer $\mu>b+1$. [ProofV7Puncture](ProofV7Puncture.lean) transports the hypotheses from the punctured open submanifold. The rank bound contradicts the hypothesis of Theorem 1.3(1). The regular level conclusion is recorded as `VersionSeven.corollary_4_3_v7`.
+
+## Theorem 1.3(2)
+
+[GrowthV7](GrowthV7.lean) defines `comparisonType` by the first failed lift of the prescribed generator, using the restriction maps from part (1). Each potential in `curveExponents` lives on its own punctured open neighborhood. In the infinite case `curveExponents_empty` applies part (1) directly. It needs neither distance comparison nor Ueda's finite type estimates.
+
+[DistanceV7](DistanceV7.lean) compares $r_Y$ with the actual distance to $Y$ by coordinate projection, nearest points and compactness. It assumes adapted charts with the local equation as the second coordinate and local bi-Lipschitz bounds for the ambient distance. `VersionSeven.theorem_1_3_2_v7` combines this comparison with the intermediate exponent argument of [Order](../DivisorNeighborhoods/Order.lean). Its conclusion is the infimum formula for `comparisonType`. It retains the Kähler neighborhood, flat extension and generator from part (1), along with Ueda's existence and constancy results in the finite case. The interpretation of the first failed order as the usual Ueda type uses the identification cited in v7, lines 319–324.
 
 ## Coefficients and integrals
 

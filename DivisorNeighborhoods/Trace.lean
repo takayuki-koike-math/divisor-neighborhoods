@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
@@ -12,10 +13,12 @@ In the application, `E` consists of square-integrable real (1,1)-forms, `F`
 consists of square-integrable real functions, and `T` is contraction with ω.
 The normalization is that of (2.1), (2.2), and (2.8)–(2.11).
 
-Geometric inputs include the smooth Stokes identities, boundary Levi positivity,
-the local exhaustions and identification of their weak limits, and the
-intersection formulas (2.9). The flatness conclusion here is vanishing of
-a curvature representative. The bundle and the Levi-flat levels are not built.
+The smooth Stokes identities, boundary Levi positivity, geometric
+exhaustion data, identification by distributional tests and (2.9)
+remain inputs. The Dirichlet construction derives the convergence of the
+solutions, traces and a subsequence of Hessians. The equality conclusion
+here is vanishing of a curvature representative. Bridges.TraceV7 treats
+the Levi-flat boundary levels on the manifold.
 -/
 
 @[expose] public section
@@ -79,16 +82,18 @@ theorem weak_dirichlet [CompleteSpace V] (load : V →L[ℝ] ℝ) :
     ext v
     exact hw v
 
-/-- Equation (2.6). On nested subspaces with dense union, solutions of the
-restricted variational equations converge in the energy norm. -/
-theorem dirichlet_convergence (S : ℕ → Submodule ℝ V) (hS : Monotone S)
-    (hdense : Dense (⋃ k, (S k : Set V))) (u : V) (v : ℕ → V)
+/-- In Lemma 2.3 the zero extensions from the exhausting domains only
+need to approximate the given right-hand side, supported in the local
+open set. The ambient L² space can be that of the whole domain Ω. -/
+theorem dirichlet_convergence_of_mem_closure (S : ℕ → Submodule ℝ V) (hS : Monotone S)
+    (u : V) (hu : u ∈ closure (⋃ k, (S k : Set V))) (v : ℕ → V)
     (hmem : ∀ k, v k ∈ S k)
     (hweak : ∀ k, ∀ z ∈ S k, ⟪u, z⟫_ℝ = ⟪v k, z⟫_ℝ) :
     Tendsto v atTop (𝓝 u) := by
   apply Metric.tendsto_atTop.mpr
   intro ε hε
-  obtain ⟨w, hdist, hw⟩ := Metric.dense_iff.mp hdense u ε hε
+  obtain ⟨w, hdist, hw⟩ := mem_closure_iff.mp hu (Metric.ball u ε)
+    Metric.isOpen_ball (Metric.mem_ball_self hε)
   rw [Metric.mem_ball, dist_comm] at hdist
   obtain ⟨k, hwk⟩ := Set.mem_iUnion.mp hw
   refine ⟨k, fun n hn => ?_⟩
@@ -102,6 +107,15 @@ theorem dirichlet_convergence (S : ℕ → Submodule ℝ V) (hS : Monotone S)
   rw [dist_comm, dist_eq_norm]
   rw [dist_eq_norm] at hdist
   nlinarith [sq_nonneg ‖v n - w‖, norm_nonneg (u - w)]
+
+/-- Equation (2.6). On nested subspaces with dense union, solutions of the
+restricted variational equations converge in the energy norm. -/
+theorem dirichlet_convergence (S : ℕ → Submodule ℝ V) (hS : Monotone S)
+    (hdense : Dense (⋃ k, (S k : Set V))) (u : V) (v : ℕ → V)
+    (hmem : ∀ k, v k ∈ S k)
+    (hweak : ∀ k, ∀ z ∈ S k, ⟪u, z⟫_ℝ = ⟪v k, z⟫_ℝ) :
+    Tendsto v atTop (𝓝 u) :=
+  dirichlet_convergence_of_mem_closure S hS u (hdense u) v hmem hweak
 
 end Dirichlet
 
@@ -281,6 +295,30 @@ structure SmoothExhaustion (V : Type*) [NormedAddCommGroup V] [InnerProductSpace
   levi : ∀ k, 0 ≤ boundary k
   stokes : ∀ k, ‖t k‖ ^ 2 - ‖A k‖ ^ 2 = boundary k - error (v k)
 
+/-- Lemma 2.2 after the limits in the local exhaustion have been identified. -/
+theorem hessian_nonneg_of_local_exhaustions (T : E →ₗ[ℝ] F) (H : E)
+    (W : ι → E →ₗ[ℝ] E) (P : ι → F →ₗ[ℝ] F)
+    (hWs : ∀ j x y, ⟪W j x, y⟫_ℝ = ⟪x, W j y⟫_ℝ)
+    (hPs : ∀ j x y, ⟪P j x, y⟫_ℝ = ⟪x, P j y⟫_ℝ)
+    (hW : ∀ x, ∑ j, W j (W j x) = x)
+    (hP : ∀ x, ∑ j, P j (P j x) = x)
+    (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0)
+    (ex : ∀ j, SmoothExhaustion V (W j H) (P j (T H)) (R (δ j))) :
+    0 ≤ square T H := by
+  refine hessian_nonneg T H W P (partition_norm_sq W hWs hW)
+    (partition_norm_sq P hPs hP) δ R hδ (fun j => (ex j).A) (fun j => (ex j).t)
+    (fun j k => -(ex j).error ((ex j).v k)) (fun j => (ex j).weak_hessian)
+    (fun j => (ex j).strong_trace) ?_ ?_
+  · intro j
+    let e := ex j
+    have hv := dirichlet_convergence e.S e.nested e.dense e.u e.v e.mem e.weak
+    have hb := ((e.continuous_error.tendsto e.u).comp hv).neg
+    rw [e.error_at_u] at hb
+    exact hb
+  · intro j k
+    rw [(ex j).stokes]
+    linarith [(ex j).levi k]
+
 /-- Theorem 1.1, starting at the local exhaustion data and the geometric
 identities. The strong convergence of the Dirichlet solutions, the passage
 to the limit, cancellation of cutoff errors, and the energy comparison
@@ -299,19 +337,177 @@ theorem intersection_of_local_exhaustions (T : E →ₗ[ℝ] F) (A H : E) (q : �
     (ex : ∀ j, SmoothExhaustion V (W j H) (P j (T H)) (R (δ j))) :
     q ≤ 0 ∧ (q = 0 ↔ ∃ Z ∈ D, A - (2 * Real.pi) • Z = 0) := by
   apply intersection_and_flatness T A H q D hH hq hmixed hlap
-  refine hessian_nonneg T H W P (partition_norm_sq W hWs hW)
-    (partition_norm_sq P hPs hP) δ R hδ (fun j => (ex j).A) (fun j => (ex j).t)
-    (fun j k => -(ex j).error ((ex j).v k)) (fun j => (ex j).weak_hessian)
-    (fun j => (ex j).strong_trace) ?_ ?_
-  · intro j
-    let e := ex j
-    have hv := dirichlet_convergence e.S e.nested e.dense e.u e.v e.mem e.weak
-    have hb := ((e.continuous_error.tendsto e.u).comp hv).neg
-    rw [e.error_at_u] at hb
-    exact hb
-  · intro j k
-    rw [(ex j).stokes]
-    linarith [(ex j).levi k]
+  exact hessian_nonneg_of_local_exhaustions T H W P hWs hPs hW hP δ R hδ ex
+
+/-- The bounded sequence of extensions by zero in Lemma 2.3 admits a
+weakly convergent subsequence. The Dirichlet convergence identifies its
+distributional limit, using tests supported in the exhausting domains. -/
+theorem hessian_subsequence [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
+    {J : Type*} (test : J → E) (pairing : J → V →L[ℝ] ℝ)
+    {u : V} {v : ℕ → V} (hv : Tendsto v atTop (𝓝 u))
+    (A : ℕ → E) (R : ℝ) (hb : ∀ k, ‖A k‖ ≤ R)
+    (ht : ∀ j, ∀ᶠ k in atTop, ⟪A k, test j⟫_ℝ = pairing j (v k)) :
+    ∃ B : E, (∀ j, ⟪B, test j⟫_ℝ = pairing j u) ∧
+      ∃ φ : ℕ → ℕ, StrictMono φ ∧
+        ∀ z : E, Tendsto (fun k => ⟪A (φ k), z⟫_ℝ) atTop (𝓝 ⟪B, z⟫_ℝ) := by
+  let e := InnerProductSpace.toDual ℝ E
+  let a := fun k => StrongDual.toWeakDual (e (A k))
+  have ha (k : ℕ) : a k ∈ WeakDual.toStrongDual ⁻¹' Metric.closedBall (0 : StrongDual ℝ E) R := by
+    change e (A k) ∈ Metric.closedBall 0 R
+    rw [Metric.mem_closedBall,dist_zero_right,e.norm_map]
+    exact hb k
+  obtain ⟨b,_,φ,hφ,hb'⟩ := WeakDual.isSeqCompact_closedBall ℝ E 0 R ha
+  let B := e.symm (WeakDual.toStrongDual b)
+  have hlim (z : E) :
+      Tendsto (fun k => ⟪A (φ k), z⟫_ℝ) atTop (𝓝 ⟪B, z⟫_ℝ) := by
+    change Tendsto (fun k => e (A (φ k)) z) atTop (𝓝 (e (e.symm (WeakDual.toStrongDual b)) z))
+    rw [e.apply_symm_apply]
+    exact ((WeakDual.eval_continuous z).tendsto b).comp hb'
+  refine ⟨B,?_,φ,hφ,hlim⟩
+  intro j
+  apply tendsto_nhds_unique (hlim (test j))
+  exact (((pairing j).continuous.continuousAt.tendsto.comp hv).comp
+    hφ.tendsto_atTop).congr' ((hφ.tendsto_atTop.eventually (ht j)).mono fun _ h => h.symm)
+
+/-- Input on the smooth subdomains of Lemma 2.3. Here u is χf and rhs
+is Δu/(4π). The two subspaces are the zero extensions in the Dirichlet
+space and in L². Stokes is used on each subdomain both with and without
+the partition weight. The tests represent compactly supported smooth
+forms and pairing denotes the action of the distributional Hessian. -/
+structure DirichletExhaustion (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (T : E →ₗ[ℝ] F) (W : E →ₗ[ℝ] E) (P : F →ₗ[ℝ] F) (H : E) (B : ℝ) where
+  S : ℕ → Submodule ℝ V
+  nested : Monotone S
+  dense : Dense (⋃ k, (S k : Set V))
+  complete : ∀ k, CompleteSpace (S k)
+  u : V
+  load : V →L[ℝ] ℝ
+  equation : ∀ z, ⟪u,z⟫_ℝ = -load z
+  rhs : F
+  Q : ℕ → Submodule ℝ F
+  nestedQ : Monotone Q
+  approx_rhs : rhs ∈ closure (⋃ k, (Q k : Set F))
+  local_trace : P rhs = P (T H)
+  test : Set E
+  pairing : E → V →L[ℝ] ℝ
+  testsAt : ℕ → Set E
+  exhaust : ∀ j ∈ test, ∀ᶠ k in atTop, j ∈ testsAt k
+  identify : ∀ Z, (∀ j ∈ test, ⟪Z,j⟫_ℝ = pairing j u) → W Z = W H
+  error : V →L[ℝ] V →L[ℝ] ℝ
+  error_at_u : error u u = B
+  smooth : ∀ k (v : S k), (∀ z : S k, ⟪v,z⟫_ℝ = -load (z : V)) →
+    ∃ A : E, T A ∈ Q k ∧ (∀ z ∈ Q k, ⟪rhs,z⟫_ℝ = ⟪T A,z⟫_ℝ) ∧
+      0 ≤ square T A ∧
+      (∃ b : ℝ, 0 ≤ b ∧ ‖P (T A)‖ ^ 2 - ‖W A‖ ^ 2 = b - error v v) ∧
+      ∀ j ∈ test, j ∈ testsAt k → ⟪A,j⟫_ℝ = pairing j v
+
+
+/-- Apply the Riesz construction to the restricted loads. The L²
+projection represents multiplication by the characteristic function of
+the exhausting domain in the formula for the trace in Lemma 2.3. -/
+theorem DirichletExhaustion.toSmooth [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
+    {T : E →ₗ[ℝ] F} {W : E →ₗ[ℝ] E} {P : F →ₗ[ℝ] F} {H : E} {B : ℝ}
+    (d : DirichletExhaustion V T W P H B)
+    (hs : ∀ x y, ⟪W x,y⟫_ℝ = ⟪x,W y⟫_ℝ) (hp : Continuous P) :
+    Nonempty (SmoothExhaustion V (W H) (P (T H)) B) := by
+  have solve (k : ℕ) : ∃ w : d.S k, ∀ z : d.S k, ⟪w,z⟫_ℝ = -d.load z := by
+    let := d.complete k
+    exact (weak_dirichlet (d.load.comp (d.S k).subtypeL)).exists
+  choose w hw using solve
+  let v := fun k => (w k : V)
+  have hweak (k : ℕ) (z : V) (hz : z ∈ d.S k) : ⟪d.u,z⟫_ℝ = ⟪v k,z⟫_ℝ :=
+    (d.equation z).trans (hw k ⟨z,hz⟩).symm
+  have hv := dirichlet_convergence d.S d.nested d.dense d.u v (fun k => (w k).property) hweak
+  choose A hA using fun k => d.smooth k (w k) (hw k)
+  have ht := dirichlet_convergence_of_mem_closure d.Q d.nestedQ d.rhs d.approx_rhs
+    (fun k => T (A k))
+    (fun k => (hA k).1) (fun k => (hA k).2.1)
+  have hbound (k : ℕ) : ‖A k‖ ≤ ‖d.rhs‖ := by
+    have he := (hA k).2.1 _ (hA k).1
+    rw [real_inner_self_eq_norm_sq] at he
+    have hl := sq_nonneg ‖d.rhs - T (A k)‖
+    rw [norm_sub_sq_real,he] at hl
+    have hsq : 0 ≤ ‖T (A k)‖ ^ 2 - ‖A k‖ ^ 2 := (hA k).2.2.1
+    nlinarith [norm_nonneg d.rhs,norm_nonneg (A k)]
+  have htest (j : d.test) :
+      ∀ᶠ k in atTop, ⟪A k,(j : E)⟫_ℝ = d.pairing j (v k) := by
+    filter_upwards [d.exhaust j j.property] with k hk
+    exact (hA k).2.2.2.2 j j.property hk
+  obtain ⟨Z,hZ,φ,hφ,hlim⟩ := hessian_subsequence (fun j : d.test => j.val)
+    (fun j => d.pairing j) hv A _ hbound htest
+  have hloc := d.identify Z (fun j hj => hZ ⟨j,hj⟩)
+  choose b hb using fun k => (hA k).2.2.2.1
+  refine ⟨{
+    S := d.S ∘ φ
+    nested := d.nested.comp hφ.monotone
+    dense := ?_
+    u := d.u
+    v := v ∘ φ
+    mem := fun k => (w (φ k)).property
+    weak := fun k => hweak (φ k)
+    error := fun z => d.error z z
+    continuous_error := d.error.continuous.clm_apply continuous_id
+    error_at_u := d.error_at_u
+    A := fun k => W (A (φ k))
+    t := fun k => P (T (A (φ k)))
+    weak_hessian := ?_
+    strong_trace := ?_
+    boundary := b ∘ φ
+    levi := fun k => (hb (φ k)).1
+    stokes := fun k => (hb (φ k)).2 }⟩
+  · apply d.dense.mono
+    intro z hz
+    obtain ⟨k,hk⟩ := Set.mem_iUnion.mp hz
+    exact Set.mem_iUnion.mpr ⟨k,d.nested (hφ.id_le k) hk⟩
+  · intro z
+    rw [← hloc,hs]
+    simpa only [hs] using hlim (W z)
+  · rw [← d.local_trace]
+    exact ((hp.tendsto _).comp ht).comp hφ.tendsto_atTop
+
+/-- Lemma 2.2 using the smooth subdomains of Lemma 2.3. The limits
+of the solutions, traces and Hessians are derived in the proof. -/
+theorem hessian_nonneg_of_dirichlet_exhaustions
+    [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
+    (T : E →ₗ[ℝ] F) (H : E)
+    (W : ι → E →ₗ[ℝ] E) (P : ι → F →ₗ[ℝ] F)
+    (hWs : ∀ j x y, ⟪W j x, y⟫_ℝ = ⟪x, W j y⟫_ℝ)
+    (hPs : ∀ j x y, ⟪P j x, y⟫_ℝ = ⟪x, P j y⟫_ℝ)
+    (hW : ∀ x, ∑ j, W j (W j x) = x)
+    (hP : ∀ x, ∑ j, P j (P j x) = x)
+    (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0)
+    (ex : ∀ j, DirichletExhaustion V T (W j) (P j) H (R (δ j))) :
+    0 ≤ square T H := by
+  have hP' (j : ι) : Continuous (P j) := by
+    refine ((P j).mkContinuous 1 ?_).continuous
+    intro z
+    have he := Finset.single_le_sum (s := Finset.univ)
+      (f := fun i => ‖P i z‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ j)
+    rw [partition_norm_sq P hPs hP z] at he
+    rw [one_mul]
+    nlinarith [norm_nonneg z,norm_nonneg (P j z)]
+  exact hessian_nonneg_of_local_exhaustions T H W P hWs hPs hW hP δ R hδ
+    (fun j => ((ex j).toSmooth (hWs j) (hP' j)).some)
+
+/-- Theorem 1.1 in the curvature model using the Dirichlet data
+and the two identities (2.9). -/
+theorem intersection_of_dirichlet_exhaustions
+    [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
+    (T : E →ₗ[ℝ] F) (A H : E) (q : ℝ)
+    (D : Submodule ℝ E) (hH : H ∈ D)
+    (hq : square T A = (2 * Real.pi) ^ 2 * q)
+    (hmixed : ∀ Z ∈ D, mixed T A Z = 0)
+    (hlap : (4 * Real.pi) • T H = (2 : ℝ) • T A)
+    (W : ι → E →ₗ[ℝ] E) (P : ι → F →ₗ[ℝ] F)
+    (hWs : ∀ j x y, ⟪W j x, y⟫_ℝ = ⟪x, W j y⟫_ℝ)
+    (hPs : ∀ j x y, ⟪P j x, y⟫_ℝ = ⟪x, P j y⟫_ℝ)
+    (hW : ∀ x, ∑ j, W j (W j x) = x)
+    (hP : ∀ x, ∑ j, P j (P j x) = x)
+    (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0)
+    (ex : ∀ j, DirichletExhaustion V T (W j) (P j) H (R (δ j))) :
+    q ≤ 0 ∧ (q = 0 ↔ ∃ Z ∈ D, A - (2 * Real.pi) • Z = 0) := by
+  apply intersection_and_flatness T A H q D hH hq hmixed hlap
+  exact hessian_nonneg_of_dirichlet_exhaustions T H W P hWs hPs hW hP δ R hδ ex
 
 end Assembly
 
