@@ -4,11 +4,11 @@ A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseud
 
 The [ANNS, Oka and Ueda build](Bridges/README.md) proves **Theorem 1.3(1)** for a nonzero effective Weil divisor on a Kähler neighborhood. The support can be singular and the divisor may have multiplicities. The comparison is made on the closed complex spaces $Y_k=(Y,\mathcal O_X/\mathcal I_Y^{k+1})$.
 
-- [VersionSeven.theorem_1_3_1_v7](Bridges/LectureCriterion.lean) rules out prolonging the prescribed generator of the comparison module. Plurisubharmonicity is tested on holomorphic discs. [LectureDisc](Bridges/LectureDisc.lean) proves the equivalence with semipositivity of the complex Hessian.
-- [VersionSeven.theorem_1_3_1_Pic](Bridges/LecturePicard.lean) gives the same bound for **every** unitary flat bundle defined near the support. [LineClass](Bridges/LineClass.lean) identifies the comparison module with the tensor product by the inverse flat line.
-- [LectureWedge](Bridges/LectureWedge.lean) derives the trace, mixed and square coefficients relative to $\omega^n/n!$. [LectureIdentity](Bridges/LectureIdentity.lean) proves (2.2) for real $(1,1)$-forms. [LectureMeans](Bridges/LectureMeans.lean) recovers the coefficients from circular means.
-- [Lemma 4.1](Bridges/LectureSheaf.lean) constructs the metric from a single lift. [Lemma 4.2](Bridges/LectureMass.lean), [(4.3)](Bridges/LectureBoundary.lean) and [(4.17)](Bridges/LectureLimit.lean) use the Kähler volume and Stokes on the manifold. The proof constructs the former `Reduction.LocalForms` inputs.
-- [VersionSeven.corollary_4_3_at_order](Bridges/LectureCriterion.lean) obtains a neighborhood basis with smooth compact Levi-flat frontiers. An isomorphism with a unitary flat bundle at one specified order suffices.
+- [Theorem 1.3(1)](Bridges/EdgeOverPicard.lean) takes the growth bound for the norm of the canonical section in any smooth Hermitian metric near the support. It proves existence and uniqueness of the first failed order for each prescribed generator, with one bound for all choices of the flat extension. [OpenTheorem](Bridges/OpenTheorem.lean) uses the same radius bound in a system of local frames.
+- [LectureMatrix](Bridges/LectureMatrix.lean) derives the trace, mixed and square coefficients from the determinant in the ANNS exterior algebra. [LectureIdentity](Bridges/LectureIdentity.lean) proves (2.2). [LecturePower](Bridges/LecturePower.lean) reads off the rank from the actual exterior powers.
+- [Lemma 4.1](Bridges/EdgeOverPicard.lean) constructs a metric from the comparison at a single finite order. [Lemma 4.2](Bridges/EdgeOverMass.lean) proves integrability and zero mass for the Kähler volume by Stokes and the curvature bound. [EdgeOverData](Bridges/EdgeOverData.lean) constructs `Reduction.LocalForms` for every smooth metric on the local Cartier bundle and every admissible cutoff.
+- [Corollary 4.3](Bridges/OpenCriterion.lean) gives a neighborhood basis with smooth compact Levi-flat frontiers. See also the [boundary identity (4.3)](Bridges/LectureBoundary.lean) and the [mass limit (4.17)](Bridges/BandLimit.lean).
+- [EdgeRigidity](Bridges/EdgeRigidity.lean) proves two vanishing equations on the punctured domain under the zero collar assumption of Lemma 4.2. [EdgeRadialPicard](Bridges/EdgeRadialPicard.lean) uses them to weaken the hypotheses on high points.
 
 The **mathlib-only core** below proves parts of Sections 2–4, with geometric inputs in the theorem statements. Separate source snapshots are needed to run the manifold proofs. The paper as a whole remains partially formalized. Its TeX and private review notes are outside this repository.
 
@@ -22,7 +22,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-The project pins Lean and mathlib to `v4.37.0-rc1`. The [manifest](lake-manifest.json) records the dependency revisions. [Audit.lean](Audit.lean) displays five theorem statements, prints the axiom dependencies of 23 declarations and checks three examples. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis appears in the statement of a theorem, so reading the types is essential even when the axiom check is clean.
+The project pins Lean and mathlib to `v4.37.0-rc1`. The [manifest](lake-manifest.json) records the dependency revisions. [Audit.lean](Audit.lean) displays eight theorem statements, prints the axiom dependencies of 38 declarations and checks three examples. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis appears in the statement of a theorem, so reading the types is essential even when the axiom check is clean.
 
 Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below live under that namespace.
 
@@ -38,6 +38,7 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 | §4, (4.1), (4.6) | [Cutoff](DivisorNeighborhoods/Cutoff.lean), [Ideals](DivisorNeighborhoods/Ideals.lean), [Frames](DivisorNeighborhoods/Frames.lean) | Construction of the smooth convex truncation, both inclusions of ideal powers and restriction of compatible lifted units with prescribed reduction. |
 | (4.10)–(4.15) | [Forms](DivisorNeighborhoods/Forms.lean) · `Calculus.band_identity`, [Transfer](DivisorNeighborhoods/Transfer.lean) · `Level.toBandData` | Signs in the two cutoff rules, cancellation by alternation, transfer of $dd^c$ by Stokes and the three signed integral identities. |
 | Lemma 4.2, (4.7)–(4.17) | [MassIntegrals](DivisorNeighborhoods/MassIntegrals.lean), [Mass](DivisorNeighborhoods/Mass.lean) | Uniform integral bounds from pointwise bounds on moving bands, exponential decay and monotone convergence. `regular_tendsto` gives the common limit. `regular_zero` uses the mass estimate to prove vanishing. |
+| (4.16)–(4.17), endpoint | [BandVolume](DivisorNeighborhoods/BandVolume.lean) · `Mass.BandData.key_on_band`, [Endpoint](DivisorNeighborhoods/Endpoint.lean) · `Mass.mass_zero_at_endpoint` | Keep the volume of the moving band to obtain vanishing even for $\mu=b+1$. |
 | Theorem 1.3(1), Corollary 4.3 | [Growth](DivisorNeighborhoods/Growth.lean) · `finite_type`, `rank_bound`, `tangential_zero` | Mass zero forces ambient rank at most one. A separate boundary Stokes identity and a positive trace factor force all tangential eigenvalues to vanish. |
 | Theorem 1.3(2) | [Order](DivisorNeighborhoods/Order.lean), [Obstruction](DivisorNeighborhoods/Obstruction.lean) · `coverType_eq_infimum` | Transfer across comparable distances, the intermediate exponent argument, and the infimum formula for the first failed extension, including the empty set in infinite type. |
 
@@ -49,13 +50,13 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 **Section 4.** The core uses chart rings, transition maps, lifts and an abstract integration calculus. The [optional build](Bridges/README.md) constructs the equations, smooth reference metric, Kähler integration calculus and the modules on the infinitesimal neighborhoods. Theorem 1.3(2) still uses the smooth curve interpretation of Ueda type, the cited growth theorems and comparison with distance.
 
-Let $m_{\max}$ be the largest coefficient of $D$. For every integer $\mu>b+1$, no unitary flat bundle defined near $Y$ restricts to the divisor line on any $Y_k$ with
+Let $m_{\max}$ be the largest coefficient of $D$. For every integer $\mu\ge b+1$, no unitary flat bundle defined near $Y$ restricts to the divisor line on any $Y_k$ with
 
 $$
 k\ge m_{\max}(2\mu+1)-1.
 $$
 
-One can take $\mu=\lfloor b\rfloor+2$. The bound follows from the [exact exponent in (4.6)](Bridges/WeilCofinal.lean). It need not be the first failed order. [LineObstruction](Bridges/LineObstruction.lean) uses a fixed generator on $Y$ and allows an independent choice of lift at each order.
+The paper takes $\mu>b+1$. Keeping the [band volume in the estimate](Bridges/BandInequalities.lean) allows $\mu=\lceil b+1\rceil$, [saving two times the largest multiplicity](Bridges/EdgeOrder.lean) when $b$ is a positive integer. The bound follows from the [exact exponent in (4.6)](Bridges/WeilCofinal.lean). It need not be the first failed order. [LineObstruction](Bridges/LineObstruction.lean) uses a fixed generator on $Y$ and allows an independent choice of lift at each order.
 
 ---
 
