@@ -1,6 +1,6 @@
 module
 
-public import Bridges.EdgeRigidity
+public import Bridges.LineClass
 
 /-!
 # Lifting the coefficients of a generator on a nonreduced space

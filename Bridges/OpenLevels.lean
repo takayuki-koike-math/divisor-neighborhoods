@@ -2,6 +2,7 @@ module
 
 public import Bridges.OpenVanishing
 public import Bridges.SectionForm
+public import Bridges.ThickMetric
 
 /-!
 # Applying the Kähler argument on a neighborhood
@@ -70,30 +71,25 @@ theorem restore (hO : Y ⊆ O) {V : Set O}
 open ANNS.ChapterIII.ComplexTangent
 variable {n : ℕ} [ChartedSpace (H n) M] [IsManifold 𝓘(ℂ,H n) ∞ M] [SigmaCompactSpace M]
     {J : Type} {W : J → Set M} {L : Flat.LineCocycle (E := H n) W}
-    (cover : ∀ x : M, ∃ i, x ∈ W i) {m μ : ℕ} {β : ℝ}
-    {R : Type} {V : R → Set M} {C : Flat.LineCocycle (E := H n) V}
+    (cover : ∀ x : M, ∃ i, x ∈ W i) {μ : ℕ} {β : ℝ}
 
-/-- A single lift on the original infinitesimal neighborhood suffices.
-No positivity or closedness is needed outside O. -/
-theorem at_order (hO : Y ⊆ O) (Ω : Kahler.Form (H n) O)
+/-- Use the metric of Lemma 4.1 on the Kähler neighborhood. The rank bound comes from
+Lemma 4.2. The tangential statement uses (4.17) on regular levels. -/
+theorem of_metric (hO : Y ⊆ O) (Ω : Kahler.Form (H n) O)
     (D : Equations Y L) (H₀ : Reference L)
-    {A : Jet.DivisorData (E := H n) Y m}
-    (hA : ∀ (j : J) (y : Y) (hj : y.val ∈ W j), A.ideal y = Ideal.span {D.germ j y.val hj})
     (hn : 2 ≤ n) (hY : IsCompact Y) (hne : Y.Nonempty)
     (hU : IsOpen U) (hy : Y ⊆ U)
     (hΦ : SmoothPsh (H n) Φ (U \ Y)) (ht : Tendsto Φ (punctured Y) atTop)
     (hb : 0 < β) (hg : ∃ B : ℝ, 0 < B ∧ ∀ᶠ y in punctured Y,
       Φ y ≤ B * H₀.radius cover D y ^ (-β))
-    (B : EqualNormRefinement L C) (hc : Y ⊆ ⋃ i, V i)
-    (τ : Flat.CenterGenerator Y C) (hμ : β + 1 ≤ (μ : ℝ))
-    (jet : Extension τ (Ideals.orderFor m μ)) :
+    (hμ : β + 1 < (μ : ℝ)) (Hμ : Reference L)
+    (hb' : Estimates45 Ω.toBackground (inside O Y)
+      (Hμ.weight cover D ∘ Subtype.val) (H₀.radius cover D ∘ Subtype.val) μ) :
     ∃ W : Set M, IsOpen W ∧ Y ⊆ W ∧ IsCompact (closure W) ∧ closure W ⊆ U ∩ O ∧
       (∀ z ∈ W \ Y, complexRank (H n) Φ z ≤ 1) ∧
       ∀ᶠ t : ℝ in atTop, RegularValue (H n) Φ (W \ Y) t →
         ∀ z ∈ levelSet Φ (W \ Y) t, TangentialZero (H n) Φ z := by
   have : SigmaCompactSpace O := VersionSeven.domain_sigma (H n) O.isOpen
-  have hpos : 0 < μ := by exact_mod_cast (show 0 < (μ : ℝ) by linarith)
-  obtain ⟨Hμ,hb'⟩ := metric cover hO Ω.toBackground D H₀ hY hA B hc τ hpos jet
   have hΦ' := psh (H n) O hΦ
   have ht' : Tendsto (Φ ∘ Subtype.val) (punctured (inside O Y)) atTop := by
     rwa [← tendsto_map'_iff,map_punctured hO]

@@ -93,7 +93,7 @@ theorem reduction (s : Formal.Section (E := E) Y (Ideals.orderFor mMax μ) U) (p
   rw [Ideal.Quotient.factor_comp_apply]
 
 /-- On a locally principal center this quotient map is also defined on the
-categorical stalk of the jet sheaf of types, via the round84 stalk equivalence. -/
+categorical stalk of the jet sheaf of types, via `Formal.stalkEquiv`. -/
 def fromStalk (μ : ℕ) (p : Y) (P : Conormal.PrincipalEquationAt (E := E) Y p) :
     (Formal.typeSheaf (E := E) Y (Ideals.orderFor mMax μ)).presheaf.stalk p →
       HolGerm (E := E) (p : X) ⧸ D.ideal p ^ (2 * μ + 1) :=

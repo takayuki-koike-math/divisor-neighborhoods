@@ -131,7 +131,7 @@ theorem localForms_of_vanish (hn : 2 ≤ Fintype.card ι) (hu : Regular E p Φ)
   · rw [Coefficients.gradient,hP]; exact m.radial hf x
 
 include m in
-/-- Derive every field of the previous level-dependent interface. -/
+/-- Derive every field of the level-dependent interface. -/
 theorem localForms (hn : 2 ≤ Fintype.card ι) (r : Region σ p K)
     (hσ : Continuous (fun y => (⟨y, σ y⟩ : TotalSpace F V)))
     (hΦ : Regular E p Φ) (hΦK : ContinuousOn Φ (K \ {y | σ y = 0}))

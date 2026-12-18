@@ -1,6 +1,7 @@
 module
 
-public import Bridges.DomainTheorem
+public import Bridges.Realization
+public import Bridges.Tangential
 public import Bridges.ChartVolume
 
 /-!

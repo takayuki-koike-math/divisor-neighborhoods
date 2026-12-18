@@ -3,11 +3,7 @@ module
 public import Bridges.Assembly
 
 /-!
-# First obstruction for the actual Ueda jet sheaf
-
-The order-zero generator extends to itself. Restriction of a unit jet
-gives a unit jet with the same reduction. Existence at all orders is
-quantified separately at each order as in the introduction of v7.
+# The fixed generator, restriction of jets and infinite type
 -/
 
 @[expose] public section
@@ -51,38 +47,5 @@ theorem infiniteType_iff : InfiniteType τ ↔ ∀ k : ℕ, 1 ≤ k → Nonempty
   rintro h (_|k)
   · exact ⟨Extension.zero τ⟩
   · exact h _ (Nat.succ_pos k)
-
-open Classical in
-def obstructionOrder (τ : Flat.CenterGenerator Y L) : ℝ≥0∞ :=
-  if h : ∃ k, IsEmpty (Extension τ k) then Nat.find h else ⊤
-
-theorem obstructionOrder_eq_top : obstructionOrder τ = ⊤ ↔ InfiniteType τ := by
-  classical
-  unfold obstructionOrder
-  split
-  · rename_i h
-    exact ⟨fun he => (ENNReal.natCast_ne_top _ he).elim,fun hh =>
-      (hh _).elim fun T => ((Nat.find_spec h).false T).elim⟩
-  · rename_i h
-    exact ⟨fun _ k => not_isEmpty_iff.mp (fun hk => h ⟨k,hk⟩),fun _ => rfl⟩
-
-/-- A lift exists exactly below the first failure. -/
-theorem extension_iff_lt :
-    Nonempty (Extension τ k) ↔ (k : ℝ≥0∞) < obstructionOrder τ := by
-  classical
-  unfold obstructionOrder
-  split
-  · rename_i h
-    rw [Nat.cast_lt]
-    exact ⟨fun ⟨T⟩ => lt_of_not_ge fun he => (Nat.find_spec h).false (T.truncate he),
-      fun hk => not_isEmpty_iff.mp (Nat.find_min h hk)⟩
-  · rename_i h
-    exact ⟨fun _ => ENNReal.natCast_lt_top _,fun _ => not_isEmpty_iff.mp (fun hk => h ⟨k,hk⟩)⟩
-
-theorem failed_iff_le : IsEmpty (Extension τ k) ↔ obstructionOrder τ ≤ (k : ℝ≥0∞) := by
-  rw [← not_lt,← extension_iff_lt,not_nonempty_iff]
-
-theorem order_positive (τ : Flat.CenterGenerator Y L) : 0 < obstructionOrder τ := by
-  simpa using (extension_iff_lt.mp (Nonempty.intro (Extension.zero τ)))
 
 end DivisorNeighborhoods.Assembly

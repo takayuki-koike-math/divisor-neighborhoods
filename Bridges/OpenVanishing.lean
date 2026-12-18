@@ -1,7 +1,8 @@
 module
 
-public import Bridges.OpenMetric
-public import Bridges.BandLimit
+public import Bridges.OpenLength
+public import Bridges.OpenBundle
+public import Bridges.Equation417
 public import Bridges.DNFS
 public import Bridges.LectureCutoff
 public import Bridges.Superlevels
@@ -35,11 +36,11 @@ variable {n : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (H n) M]
 theorem vanish (Ω : Kahler.Form (H n) M) (D : Equations Y L) (H₀ Hμ : Reference L)
     (hn : 2 ≤ n) (hY : IsCompact Y) (hne : Y.Nonempty)
     (hU : IsOpen U) (hy : Y ⊆ U) (hK : IsCompact (closure U))
-    (hu : SmoothPsh (H n) u (U \ Y)) (hz : OuterZero u U Y)
+    (hu : SmoothPsh (H n) u (U \ Y)) (h₀ : ∀ z ∈ U \ Y, 0 ≤ u z) (hz : OuterZero u U Y)
     (ht : Tendsto u (punctured Y) atTop)
     (hb : 0 < β) (hg : ∃ B : ℝ, 0 < B ∧ ∀ᶠ y in punctured Y,
       u y ≤ B * H₀.radius cover D y ^ (-β))
-    (hμ : β + 1 ≤ (μ : ℝ))
+    (hμ : β + 1 < (μ : ℝ))
     (he : derivativeBounds Ω.toBackground Y (Hμ.weight cover D) (H₀.radius cover D) μ) :
     (∀ z ∈ U \ Y, complexRank (H n) u z ≤ 1) ∧
     ∀ t : ℝ, 0 < t → RegularValue (H n) u (U \ Y) t →
@@ -48,14 +49,18 @@ theorem vanish (Ω : Kahler.Form (H n) M) (D : Equations Y L) (H₀ Hμ : Refere
   let : SigmaCompactSpace X := domain_sigma (H n) (hU.sdiff hY.isClosed)
   let : MeasurableSpace X := borel X
   let p : X → M := Subtype.val
+  have hn' : 2 ≤ Module.finrank ℂ (H n) := by rw [Lecture.dimension]; exact hn
+  have hs := D.small_of_bounds cover Ω.toBackground H₀ Hμ hU hy hK he
   obtain ⟨⟨ν,hν,_⟩,hm⟩ :=
-    equation_4_17_endpoint cover Ω D H₀ Hμ hn hY hne hU hy hK hu hz hb.le hg he hμ ht
-  obtain ⟨hz',hF,_⟩ := hm ν hν
+    VersionSeven.lemma_4_2 cover Ω D H₀ Hμ hn' hY hne hU hy hK hu h₀ hz hb hg hμ hs
+  have hz' := hm ν hν
   refine ⟨fun z h => hz'.rank ⟨z,h⟩,?_⟩
+  have hF := ((equation_4_17 cover Ω D H₀ Hμ hn' hY hne hU hy hK hu h₀ hz hb hg
+    hμ hs ht).2 ν hν).2.1
   intro t hpt hr z hz'
   have hf := (hF t hr hpt).1
   have hreg : Regular (H n) p u := fun x => hu.at_point (hU.sdiff hY.isClosed) x.property
-  exact hf.flat continuous_subtypeVal (by rw [Lecture.dimension]; exact hn) hreg (fun x => hu.semipos _ x.property)
+  exact hf.flat continuous_subtypeVal hn' hreg (fun x => hu.semipos _ x.property)
     (fun x hx => hr _ ⟨x.property,hx⟩) ⟨z,hz'.1⟩ hz'.2
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -76,7 +81,7 @@ theorem near_of_bounds (Ω : Kahler.Form (H n) M) (D : Equations Y L) (H₀ Hμ 
     (hΦ : SmoothPsh (H n) Φ (U \ Y)) (ht : Tendsto Φ (punctured Y) atTop)
     (hb : 0 < β) (hg : ∃ B : ℝ, 0 < B ∧ ∀ᶠ y in punctured Y,
       Φ y ≤ B * H₀.radius cover D y ^ (-β))
-    (hμ : β + 1 ≤ (μ : ℝ))
+    (hμ : β + 1 < (μ : ℝ))
     (he : derivativeBounds Ω.toBackground Y (Hμ.weight cover D) (H₀.radius cover D) μ) :
     ∃ W : Set M, IsOpen W ∧ Y ⊆ W ∧ IsCompact (closure W) ∧ closure W ⊆ U ∧
       (∀ z ∈ W \ Y, complexRank (H n) Φ z ≤ 1) ∧
@@ -96,7 +101,7 @@ theorem near_of_bounds (Ω : Kahler.Form (H n) M) (D : Equations Y L) (H₀ Hμ 
     filter_upwards [hb',ht.eventually (eventually_ge_atTop c)] with y hy' hcy
     exact (Cutoff.truncate_le_sub hcy).trans ((sub_le_self _ hc.le).trans hy')
   obtain ⟨hr,hflat⟩ := vanish cover Ω D H₀ Hμ hn hY hne ho hi hK hu
-    hz (truncate_tendsto ht c) hb ⟨B,hB,hg'⟩ hμ he
+    (fun _ _ => Cutoff.truncate_nonneg _ _) hz (truncate_tendsto ht c) hb ⟨B,hB,hg'⟩ hμ he
   obtain ⟨b,hb₀,hb₁⟩ := ((high_closure_subset hU hY.isClosed hcont hK hsub
     (ho.mem_nhdsSet.mpr hi)).and (eventually_gt_atTop (c+1))).exists
   let W := superlevel Φ V Y b

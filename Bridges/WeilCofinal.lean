@@ -3,11 +3,10 @@ module
 public import Bridges.WeilIdeal
 
 /-!
-# The sharp sheaf inclusions of v7 (4.6)
+# The two sheaf inclusions of v7 (4.6)
 
-The smallest exponent l with I_Y^l ⊆ I_D^q is m_max q. This concerns
-the power of the reduced ideal needed to restrict the jet. It makes no
-optimality claim about the order of the first obstruction to lifting.
+Pass from local multiplicities to the inclusions used to restrict the
+chosen generating section in the proof of Lemma 4.1.
 -/
 
 @[expose] public section
@@ -70,57 +69,13 @@ theorem right_stalk (x : R.space) (q : ℕ) :
   exact pow_le_pow_left' Ideal.le_radical q
 
 include hd in
-/-- Necessity at any point on a component, including a singular point. -/
-theorem necessary {P : Weil.Component R} (hx : x ∈ P.val)
-    (hi : (vanishing R (Weil.support D)).atPoint x ^ l ≤ (divisorIdeal h D).atPoint x ^ q) :
-    (D.val P).toNat * q ≤ l := by
-  by_cases hP : D.val P = 0
-  · simp [hP]
-  obtain ⟨p,hp,hl⟩ := Principal.exists_local_prime h (P := P) hx
-  obtain ⟨t,_,ht⟩ := Branches.principal (hypersurface h hd) x
-  let := ((corollary_2_5 h).2 x).2.1
-  have he := Principal.local_product_order h D hp hl
-  have ha : p ∣ Principal.product h D x := by
-    rw [← pow_one p,pow_dvd_iff_le_emultiplicity,he]
-    have := hd P
-    exact_mod_cast (show 1 ≤ (D.val P).toNat by omega)
-  rw [ht,divisor_stalk,Ideal.span_singleton_pow,Ideal.span_singleton_pow,
-    Ideal.span_singleton_le_span_singleton] at hi
-  have hb := emultiplicity_le_emultiplicity_of_dvd_right (a := p) hi
-  rw [emultiplicity_pow hp,emultiplicity_pow hp,reduced_order h hd ht hp ha,mul_one,he,
-    mul_comm] at hb
-  exact_mod_cast hb
-
-include hd in
-/-- The precise exponent, as a statement of inclusion of sheaves. -/
-theorem exact_exponent (l q : ℕ) :
-    (∀ V, (power (vanishing R (Weil.support D)) l).onOpen V ≤
-      (power (divisorIdeal h D) q).onOpen V) ↔ mMax D hc * q ≤ l := by
-  rw [powers_iff]
-  constructor
-  · intro hi
-    by_cases he : D = 0
-    · have hz : mMax D hc = 0 := by
-        apply Nat.eq_zero_of_le_zero
-        apply Finset.sup_le
-        intro P hP
-        exact False.elim ((mem_components hc).mp hP (by rw [he]; rfl))
-      simp [hz]
-    obtain ⟨P,_,hmax⟩ := attained hc he
-    obtain ⟨x,hx⟩ := Weil.Component.nonempty P
-    rw [hmax]
-    exact necessary h hd (P := P) hx (hi x)
-  intro he x
-  exact (Ideal.pow_le_pow_right he).trans (left_stalk h hd hc x q)
-
-include hd in
 /-- v7 (4.6) on every open set of the ambient complex manifold. -/
 theorem equation_4_6 (q : ℕ) (V : Opens R.space) :
     (power (vanishing R (Weil.support D)) (mMax D hc * q)).onOpen V ≤
       (power (divisorIdeal h D) q).onOpen V ∧
     (power (divisorIdeal h D) q).onOpen V ≤
       (power (vanishing R (Weil.support D)) q).onOpen V :=
-  ⟨(exact_exponent h hd hc _ q).mpr le_rfl V,
+  ⟨(powers_iff _ _ (mMax D hc * q) q).mpr (fun x => left_stalk h hd hc x q) V,
     (powers_iff _ _ q q).mpr (fun x => right_stalk h hd x q) V⟩
 
 end WeilOrder

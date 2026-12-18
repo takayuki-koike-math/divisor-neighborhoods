@@ -5,11 +5,7 @@ public import Bridges.Metric
 public import Bridges.Stokes
 
 /-!
-# From one extension on the comparison bundle to the rank obstruction
-
-The transition functions and the reduced generator are fixed before testing
-extension. The remaining construction takes finite adapted frames to a
-metric and pointwise bounds. No formal series or compatibility is needed.
+# Adapted frames and the local chart estimates of §4
 -/
 
 @[expose] public section
@@ -113,48 +109,5 @@ structure ChartEstimates {X F : Type} {V : M → Type}
   ha : 0 ≤ a
   levels : ∀ᶠ s in atTop, ∃ q : Transfer.Level volume (Metric.logWeight g σ p) χ s,
     q.Bounds (Growth.density ∘ H) a μ
-
-variable {X F : Type} {V : M → Type}
-    [∀ y, NormedAddCommGroup (V y)] [∀ y, NormedSpace ℂ (V y)]
-    [TopologicalSpace (TotalSpace F V)] [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [FiniteDimensional ℝ F]
-    [FiberBundle F V] [VectorBundle ℂ F V]
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    {n : ℕ} [ChartedSpace (ANNS.BoxFormStokes.Model n) X]
-    [IsManifold 𝓘(ℝ, ANNS.BoxFormStokes.Model n) ∞ X] [T2Space X] [SigmaCompactSpace X]
-    {A : Type} {c : A → OpenPartialHomeomorph X (ANNS.BoxFormStokes.Model n)}
-    {C : ANNS.OrientedAtlasIntegral.OrientedCover c}
-    {σ : ∀ y, V y} {p : X → M} {ν : Measure X} [IsFiniteMeasure ν] [Measure.IsOpenPosMeasure ν]
-    {h : ContinuousMetric F V} {K : Set M} {ι : Type} [Fintype ι] [DecidableEq ι]
-    {H : X → ι → ℝ} {b c₀ : ℝ} {Φ : X → ℝ}
-
-/-- Theorem 1.3(1) for the jet sheaf with its fixed comparison cocycle.
-The source of the metric construction is a finite system of adapted
-frames, not an assumption on the mass or on any growth exponent. -/
-theorem obstruction (D : Jet.DivisorData (E := E) {y | σ y = 0} m)
-    (τ : Flat.CenterGenerator {y | σ y = 0} L)
-    (hY : IsCompact {y | σ y = 0}) (hc : {y | σ y = 0} ⊆ ⋃ i, W i)
-    (hK : IsCompact K) (hpK : ∀ x, p x ∈ K)
-    (hσ : Continuous (fun y => (⟨y, σ y⟩ : TotalSpace F V))) (hp : Continuous p)
-    (hne : ∀ x, σ (p x) ≠ 0)
-    (hb : 0 < b) (hμ : b + 1 < (μ : ℝ)) (hc₀ : 0 < c₀)
-    (ht : Tendsto Φ (Metric.nearZeros σ p) atTop)
-    (hg : Φ =O[Metric.nearZeros σ p] Order.power (Metric.radius h σ p) b)
-    (hpos : ∀ x i, 0 ≤ H x i) (hd : Continuous (Growth.density ∘ H))
-    (hr : ∃ x, 1 < Growth.leviRank (H x))
-    (geometry : Adapted L D (2 * μ + 1) →
-      Nonempty (ChartEstimates (F := F) C σ p ν (Cutoff.truncate c₀ ∘ Φ) H μ)) :
-    IsEmpty (Extension τ (Ideals.orderFor m μ)) := by
-  constructor
-  intro ext
-  obtain ⟨frames⟩ := adapted_of_extension D hc hY ext
-  obtain ⟨data⟩ := geometry frames
-  let := data.ringB
-  obtain ⟨mi⟩ := Metric.metricInput_of_forms data.g h σ p hK hpK hσ hp hne
-    data.volume data.cutoff data.ha data.levels
-  have hoff : 0 ≤ Cutoff.offset c₀ := hc₀.le.trans (Cutoff.offset_bounds c₀).1
-  obtain ⟨_, hu, hO⟩ := Growth.affine_tail hoff ht (Cutoff.comp_affine c₀ ht) hg
-  obtain ⟨x,hx⟩ := hr
-  exact hx.not_ge (Growth.rank_bound hpos hd hμ (mi.estimates hb hu hO) x)
 
 end DivisorNeighborhoods.Assembly

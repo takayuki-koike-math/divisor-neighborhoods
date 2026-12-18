@@ -2,7 +2,8 @@ module
 
 public import Bridges.PrimitiveV7Order
 public import Bridges.PrimitiveV7Exact
-public import Bridges.OpenMetric
+public import Bridges.OpenLength
+public import Bridges.OpenBundle
 
 /-!
 # One corrected metric and one smooth primitive

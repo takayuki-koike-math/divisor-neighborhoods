@@ -1,6 +1,7 @@
 module
 
-public import Bridges.ProofV7Final
+public import Bridges.EdgeOpenJet
+public import Bridges.LectureGrowth
 
 /-!
 # Data intrinsically on the punctured open manifold
@@ -14,8 +15,7 @@ the actual open-submanifold charts of the lecture notes.
 noncomputable section
 namespace DivisorNeighborhoods.VersionSeven
 open ANNS.ChapterIII ComplexTangent ComplexGeometry AnalyticGeometry
-open Lecture Lecture.WeilOrder Lecture.WeilFrames Kahler Assembly Filter Set Ueda CategoryTheory
-open Lecture.Line (supportAnalytic FlatNear onDivisor FlatOnSupport)
+open Lecture Kahler Filter Set
 open scoped Topology Manifold ContDiff ENNReal ComplexOrder
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -31,6 +31,20 @@ variable {u : X → ℝ} {Y : Set X} {μ : ℕ}
 
 variable {O : TopologicalSpace.Opens X} {V : Set O} {v : O → ℝ}
 
+
+omit [T2Space X] [SecondCountableTopology X] in
+theorem rank_restrict (x : O) :
+    letI := h.charted
+    letI := (Atlas.open_pure h O).charted
+    SmoothAt (H n) u x.val →
+    (complexHessian n (u ∘ Subtype.val) x).rank = (complexHessian n u x.val).rank := by
+  let := h.charted
+  let := (Atlas.open_pure h O).charted
+  intro hs
+  obtain ⟨hr,_,hl⟩ := Native.open_jet h u x
+  rw [hessian_rank (hr.mpr hs),hessian_rank hs]
+  unfold complexRank leviMatrix
+  rw [hl]
 
 omit [T2Space X] [SecondCountableTopology X] in
 theorem map_approach (hY : IsClosed Y) (hU : IsOpen U) (hi : Y ⊆ U) :

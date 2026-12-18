@@ -80,8 +80,7 @@ theorem adapted_quotient (hY : IsCompact Y) (hJ : Y ⊆ J.support) :
     ((component_law (F := F) (I := J) (hI := hc) s (a y) (a z) (p x) (i y hx)
       (i z hx')).symm.trans (he y (p x) hx).symm)
 
-/-- A single generator on the nonreduced space (j+1)D. There is no
-fixed reduction and no assumption of a lift to any larger neighborhood. -/
+/-- Lift the generator obtained on qD in the proof of Lemma 4.1. -/
 theorem adapted_thick [T2Space X] [SecondCountableTopology X] (hd : Weil.Effective D) (hY : IsCompact (supportOf A D))
     (hc : supportOf A D ⊆ ⋃ i, W i) :
     letI := h.charted

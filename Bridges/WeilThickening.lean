@@ -106,14 +106,6 @@ theorem pullStalk_surjective (p : J.base) : Function.Surjective (pullStalk hle p
 
 variable (h : IsComplexManifold R) (hd : Weil.Effective D) (hc : IsCompact (Weil.support D))
 
-include hd in
-theorem factors_exactly (l q : ℕ) :
-    (∃! u : (power (divisorIdeal h D) q).object ⟶
-        (power (vanishing R (Weil.support D)) l).object,
-        u ≫ (power (vanishing R (Weil.support D)) l).inclusionMap =
-          (power (divisorIdeal h D) q).inclusionMap) ↔ mMax D hc * q ≤ l := by
-  rw [factors_iff,exact_exponent h hd hc]
-
 /-- The restriction from the indicated infinitesimal neighborhood to qD. -/
 def toReducedPower (hd : Weil.Effective D) (hc : IsCompact (Weil.support D)) (q : ℕ) :
     (power (divisorIdeal h D) q).object ⟶

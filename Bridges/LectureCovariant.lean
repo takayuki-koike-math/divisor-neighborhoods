@@ -1,6 +1,6 @@
 module
 
-public import Bridges.LecturePower
+public import Bridges.LectureLeviTrace
 public import Bridges.Quadratic
 
 /-!

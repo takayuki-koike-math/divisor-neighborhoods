@@ -1,6 +1,8 @@
 module
 
-public import Bridges.EdgeCurvature
+public import Bridges.OpenLength
+public import Bridges.OpenBundle
+public import Bridges.LectureMass
 
 /-!
 # The smooth curvature of a line metric, without a chosen divisor

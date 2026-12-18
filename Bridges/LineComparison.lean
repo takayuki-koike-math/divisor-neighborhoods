@@ -1,7 +1,7 @@
 module
 
 public import Bridges.LineRatio
-public import Bridges.LineObstruction
+public import Bridges.LineLift
 
 /-!
 # Arbitrary unitary flat bundles on neighborhoods of the support
@@ -113,21 +113,6 @@ theorem comparison_formula (hw : Y ⊆ ⋃ i, W i) (k : ℕ) :
       rw [refine_apply b W i j x hi hj,div_mul_cancel₀ _ (Flat.flat_ne b _ _ _)])
   exact ⟨G.onPower_invertible hy hv k,r.tensor_inverse,r.trivial_iff⟩
 
-/-- No fixed choice of generator is needed for this equivalence. -/
-theorem iso_iff (hw : Y ⊆ ⋃ i, W i) (k : ℕ) :
-    letI := h.charted
-    letI := h.complex ∞
-    ∀ (L : Flat.LineCocycle (E := H n) W)
-      (hV : ∀ i, IsOpen (V i)) (hv : Y ⊆ ⋃ i, V i) (b : Ueda.Flat.Cocycle V),
-      let p := common hV hv L.isOpen hw b
-      let C := Flat.comparison L p Prod.snd (fun _ _ hi => hi.2)
-      Nonempty (onY h hy L hw k ≅ onFlat h hy hV hv b k) ↔
-        ∃ τ : Flat.CenterGenerator Y C, Nonempty (Assembly.Extension τ k) := by
-  let := h.charted
-  let := h.complex ∞
-  intro L hV hv b p C
-  obtain ⟨_,_,he⟩ := comparison_formula h hy hw k L hV hv b
-  exact he.symm.trans (trivial_iff_extension h hy p.covers k C)
 
 end Line
 end DivisorNeighborhoods.Lecture

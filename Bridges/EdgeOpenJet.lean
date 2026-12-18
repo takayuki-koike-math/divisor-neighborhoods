@@ -1,6 +1,7 @@
 module
 
-public import Bridges.EdgePullback
+public import Bridges.OpenAtlas
+public import Bridges.LectureDisc
 
 /-!
 # Restriction to the ANNS open atlas
@@ -12,9 +13,8 @@ by the inherited manifold instance. Identify the coordinate germs first.
 @[expose] public section
 noncomputable section
 namespace DivisorNeighborhoods.Lecture.Native
-open ANNS.ChapterIII ComplexTangent ComplexGeometry AnalyticGeometry
-open Lecture Lecture.WeilOrder Lecture.WeilFrames Kahler Assembly Filter Set Ueda CategoryTheory
-open Lecture.Line (supportAnalytic FlatNear onDivisor FlatOnSupport)
+open ANNS.ChapterIII ComplexTangent ComplexGeometry
+open Kahler Filter Set
 open scoped Topology Manifold ContDiff ENNReal ComplexOrder
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -60,17 +60,5 @@ theorem open_jet (f : X → ℝ) (x : O) :
   exact ⟨⟨fun hh => hh.congr_of_eventuallyEq he.symm,
     fun hh => hh.congr_of_eventuallyEq he⟩,he.fderiv_eq,Connection.ddc_congr he⟩
 
-theorem open_matrices (f : X → ℝ) (x : O) :
-    letI := h.charted
-    letI := (Atlas.open_pure h O).charted
-    SmoothAt (H n) f x.val →
-      hessianMatrix n (f ∘ Subtype.val) x = hessianMatrix n f x.val ∧
-      gradientMatrix n (f ∘ Subtype.val) x = gradientMatrix n f x.val := by
-  let := h.charted
-  let := (Atlas.open_pure h O).charted
-  intro hf
-  obtain ⟨hs,hg,hl⟩ := open_jet h f x
-  rw [← hessian_covariant (hs.mpr hf),← hessian_covariant hf,hl]
-  exact ⟨rfl,by rw [gradientMatrix,gradientMatrix,hg]⟩
 
 end DivisorNeighborhoods.Lecture.Native

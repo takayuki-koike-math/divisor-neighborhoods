@@ -1,9 +1,9 @@
 module
 
-public import Bridges.LineObstruction
+public import Bridges.LineLift
 
 /-!
-# Cofinality of the two lifting conditions
+# Restriction of a generating section in Lemma 4.1
 
 Use the actual sheaves of sections on Y_k and (j+1)D.
 The comparison maps factor the restriction of a global section
@@ -50,7 +50,8 @@ theorem intoThick (a : j ≤ k) :
 include hd in
 theorem outOfThick (hc : IsCompact (supportOf A D)) (a : mMax D hc * (j+1) ≤ k+1) :
     ∀ V, (Neighborhood.ideal A (supportOf A D) k).onOpen V ≤ (thick A D j).onOpen V :=
-  (exact_exponent A.manifold hd hc _ _).mpr a
+  (powers_iff _ _ _ _).mpr fun x =>
+    (Ideal.pow_le_pow_right a).trans (left_stalk A.manifold hd hc x (j+1))
 
 namespace Frames
 variable {F : Frames A ι} {hF : supportOf A D ⊆ ⋃ i, (F.U i : Set X)}
@@ -89,34 +90,6 @@ theorem toPower_toThick (hc : IsCompact (supportOf A D)) (a : mMax D hc * (j+1) 
     toPower hd b (toThick hd hc a s) = down c s :=
   pull_comp (outOfThick hd hc a) (intoThick hd b) s
 
-theorem down_toPower {l : ℕ} (a : j ≤ k) (b : l ≤ j) (s : H0 (F.onThick hd hF k)) :
-    down b (toPower hd a s) = toPower hd (b.trans a) s :=
-  pull_comp (intoThick hd a) (Neighborhood.le b) s
-
-def liftsOnThick (z : H0 (F.onPower (supportAnalytic A D) hF 0)) (j : ℕ) : Prop :=
-  ∃ s : H0 (F.onThick hd hF j), Generates s ∧ toPower hd (Nat.zero_le _) s = z
-
-variable (h : A.Pure n) {z : H0 (F.onPower (supportAnalytic A D) hF 0)}
-
-include h in
-theorem of_lift (hc : IsCompact (supportOf A D)) (a : mMax D hc * (j+1) ≤ k+1)
-    (hz : Generates z) (he : Lifts z k) : liftsOnThick hd z j := by
-  obtain ⟨s,hs,hs'⟩ := (generating_lift h hz k).mp he
-  exact ⟨toThick hd hc a s,toThick_generates hd hc a hs,
-    (toPower_toThick hd hc a (Nat.zero_le _) (Nat.zero_le _) s).trans hs'⟩
-
-theorem of_thick (he : liftsOnThick hd z j) : Lifts z j := by
-  obtain ⟨s,_,hs⟩ := he
-  exact ⟨toPower hd le_rfl s,(down_toPower hd le_rfl (Nat.zero_le _) s).trans hs⟩
-
-include h in
-theorem infinite_iff_thick (hc : IsCompact (supportOf A D)) (hz : Generates z) :
-    InfiniteType z ↔ ∀ j, liftsOnThick hd z j := by
-  constructor
-  · intro e j
-    let k := mMax D hc * (j+1) - 1
-    exact of_lift hd h hc (k := k) (by unfold k; omega) hz (e k)
-  exact fun e j => of_thick hd (e j)
 
 end Frames
 end Line

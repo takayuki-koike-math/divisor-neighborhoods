@@ -11,13 +11,9 @@ open scoped ENNReal Topology
 
 #check Trace.intersection_of_local_exhaustions
 #check Gamma.dense_gamma_parameters
-#check Growth.obstruction_at_order
+#check Growth.coverType_eq_top
 #check Growth.coverType_eq_infimum
 #check Growth.tangential_zero
-#check Mass.BandData.key_on_band
-#check Mass.mass_zero_at_endpoint
-#check Growth.MetricInput.endpoint
-
 #print axioms Trace.weak_dirichlet
 #print axioms Trace.smooth_estimate
 #print axioms Trace.intersection_of_local_exhaustions
@@ -37,26 +33,10 @@ open scoped ENNReal Topology
 #print axioms Mass.mass_zero_of_power_growth
 #print axioms Mass.regular_tendsto
 #print axioms Mass.regular_zero
-#print axioms Growth.obstruction_at_order
+#print axioms Growth.coverType_eq_top
 #print axioms Growth.finite_type
 #print axioms Growth.coverType_eq_infimum
 #print axioms Growth.tangential_zero
-#print axioms Mass.measurable_band
-#print axioms Mass.band_measure_tendsto
-#print axioms Mass.band_volume_tendsto
-#print axioms Mass.second_on_band
-#print axioms Mass.BandData.radial_bound
-#print axioms Mass.BandData.trace_bound
-#print axioms Mass.BandData.key_on_band
-#print axioms Mass.height_empty
-#print axioms Mass.height_bounds
-#print axioms Mass.BandData.exponential_on_band
-#print axioms Mass.weighted_band_tendsto
-#print axioms Mass.mass_zero_of_weighted_bands
-#print axioms Mass.mass_zero_at_endpoint
-#print axioms Growth.MetricInput.band_power
-#print axioms Growth.MetricInput.endpoint
-
 /- Small checks of the conventions and of the distinction in (4.17). -/
 
 -- With maximum multiplicity 3 and μ = 4, the reduced order is 26.
