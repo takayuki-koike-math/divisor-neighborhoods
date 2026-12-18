@@ -4,19 +4,37 @@ This optional build extends the [mathlib core](../README.md) using ANNS, Oka and
 
 ## Where to start
 
-All theorem names are under `DivisorNeighborhoods`. In the verification workspace, `import Bridges.Corollary43`, `import Bridges.Equation417` and `import Bridges.UniformOrder` expose the main statements.
+The declarations live in `DivisorNeighborhoods`. After the [verification build](#reproduce-the-optional-build), start with [VersionSeven.theorem_1_3_1_v7](LectureCriterion.lean). Its conclusion concerns the actual global section fixed at order zero.
 
 | Question | Lean entry point |
 | --- | --- |
-| Does the growth and rank hypothesis exclude infinite type? | [VersionSeven.theorem_1_3_1](VersionSeven.lean) works for the prescribed comparison generator. `from_flat_structure` constructs the common refinement, the extension of the unitary cocycle and the generator corresponding to the given identification. |
-| How high an order is needed? | [VersionSeven.first_obstruction](UniformOrder.lean) bounds the first failure by $m(2\mu+1)-1$ for every integer $\mu>b+1$. [Assembly.extension_iff_lt](JetOrder.lean) characterizes all orders admitting an extension. |
-| Which integral vanishes? | [VersionSeven.lemma_4_2](Lemma42.lean) constructs the unique Kähler measure and proves vanishing of both the nonnegative and ordinary real integrals. [Kahler.Form.ZeroMass](KahlerVolume.lean) includes integrability, pointwise vanishing of the exterior square with its background factor, and rank at most one. |
-| Why does the boundary integral agree with the bulk? | [VersionSeven.equation_4_3](Equation43.lean) proves the formula at **each positive regular value**, with a unique boundary integral. [VersionSeven.equation_4_17](Equation417.lean) gives the common limit and vanishing under the small-curvature hypothesis. |
-| What happens without the rank hypothesis? | [VersionSeven.corollary_4_3](Corollary43.lean) constructs a relatively compact neighborhood on whose punctured part the rank is at most one. Every sufficiently large regular level is nonempty, compact, smooth of real codimension one and Levi-flat. |
+| What is the analytic input? | [Lecture.Plurisubharmonic](LectureDisc.lean) tests the original function on holomorphic discs by ANNS I.9. [Lecture.lines_in_charts](LectureLines.lean) and `disc_iff` give the line and Levi criteria. |
+| Which lift is obstructed? | [VersionSeven.theorem_1_3_1_sheaf](LectureSheaf.lean) writes the restriction of the generating section explicitly. [Lecture.Line.extensionEquiv](LineLift.lean) is the bijection with the earlier jet formulation. |
+| Does the bound depend on the flat structure? | [VersionSeven.theorem_1_3_1_Pic](LecturePicard.lean) excludes an isomorphism of the two invertible modules for every ambient unitary flat bundle. The bound uses the [maximum Weil multiplicity](WeilMultiplicity.lean). |
+| Can the rank hypothesis be weakened? | [VersionSeven.obstruction_by_forms](LectureCriterion.lean) only needs a nonzero square with its Kähler factor arbitrarily close to the support. [VersionSeven.first_obstruction_sheaf](LectureSheaf.lean) takes the corresponding rank hypothesis. |
+| Which integral vanishes? | [VersionSeven.lemma_4_2_ANNS](LectureMass.lean) proves integrability and vanishing for the unique Kähler measure. [VersionSeven.lemma_4_2_charts](LectureVanishing.lean) also gives sums in ordinary real coordinates. |
+| What identifies the boundary integral? | [VersionSeven.equation_4_3_ANNS](LectureBoundary.lean) treats each positive regular level. [VersionSeven.common_limit_ANNS and equation_4_17_ANNS](LectureLimit.lean) give the limit and its vanishing. |
+| What happens without the rank hypothesis? | [VersionSeven.corollary_4_3_at_order](LectureCriterion.lean) proves the rank bound, high regular level assertion and a neighborhood basis. [VersionSeven.corollary_4_3_sheaf](LectureSheaf.lean) uses infinite type as in the paper. |
 
-### Inputs and conventions
+### Geometric hypotheses
 
-The ambient manifold `M` is the Kähler neighborhood after the initial shrinking in §4. It is a Hausdorff, σ-compact complex manifold with finite-dimensional model `E`. The model carries the compatible real and complex scalar structures. The support $Y$ is compact and nonempty. The statements allow disconnected support. In complex dimension at least two the proofs use the exterior square. The low-dimensional cases of the rank and level statements are covered separately.
+We work on the Kähler neighborhood after the initial shrinking in §4. The most direct statements take a Hausdorff second-countable space with a pure-dimensional ANNS complex atlas and an ANNS positive form satisfying the Kähler condition. The support of the effective Weil divisor is compact. For the main statement the divisor is nonzero, and the rank hypothesis implies dimension at least two. No connectedness of the support is needed.
+
+The potential is smooth on $U\setminus Y$, plurisubharmonic there and tends to $+\infty$ along $Y$. Only the upper estimate $\Phi\le C r_D^{-b}$ is used. [WeilPower](LectureGrowth.lean) expresses it locally with a choice of local equation and constant at each point. `WeilFrames.power_iff` proves equivalence to the uniform bound for every smooth reference metric. [LocalPower](LocalPower.lean) and [SmoothReference](SmoothReference.lean) prove invariance and construct such a metric. The chosen values of $\Phi$ off its domain are immaterial.
+
+### From the divisor to the comparison module
+
+1. [LectureDivisor](LectureDivisor.lean) and [LectureSections](LectureSections.lean) take local defining equations of the Weil divisor and their unit ratios. [LectureStalk](LectureStalk.lean) compares ANNS local rings, Oka germs and Ueda germs.
+2. [WeilIdeal](WeilIdeal.lean) constructs the coherent powers, including the nonreduced spaces. [WeilCofinal](WeilCofinal.lean) proves $\mathcal I_Y^\ell\subseteq\mathcal I_D^q$ **if and only if** $m_{\max}q\le\ell$. The branch calculation works even when an irreducible component has several local branches. [WeilThickening](WeilThickening.lean) constructs the inclusion maps of the spaces and proves the formula on stalks.
+3. [LineDescent](LineDescent.lean), [LineGenerator](LineGenerator.lean) and [LineCoordinates](LineCoordinates.lean) give the invertible module and the criterion for generating it. [LineRestriction](LineRestriction.lean) and [LinePull](LinePull.lean) work over the quotient rings themselves. [LineDivisor](LineDivisor.lean) transports lifts through $(j+1)D$ and proves the equivalence of the two infinite-type tests.
+4. [LectureJetSections](LectureJetSections.lean) and [LectureTruncation](LectureTruncation.lean) identify sections on ambient open sets with sections of the Ueda jet sheaf, compatibly with truncation. [JetUnit](JetUnit.lean) and [LineLift](LineLift.lean) show that any lift of the given generator automatically generates. [LineObstruction](LineObstruction.lean) tracks the first failed order with no compatibility imposed on the choices at positive orders.
+5. [LinePicard](LinePicard.lean), [LineRatio](LineRatio.lean) and [LineComparison](LineComparison.lean) compute the difference of the two Picard classes by Čech descent on a common refinement. [LineClass](LineClass.lean) obtains $\mathcal P_D|_{Y_k}\simeq [D]|_{Y_k}\otimes\widetilde N_D^{-1}|_{Y_k}$ and proves that the order-zero condition agrees with the unitary flat structure on the support. `FlatNear` at order $k$ means that the module is isomorphic to the restriction of a unitary flat line defined near the support.
+
+For $\mu>b+1$ integral, put $K=m_{\max}(2\mu+1)-1$. One may take $\mu=\lfloor b\rfloor+2$. The comparison cannot have a generator on $Y_k$ for $k\ge K$, even if the flat extension and the reduced generator can vary. The order in (4.6) is sharp for the **ideal inclusion**. For the first obstruction we prove an upper bound. [VersionSeven.first_nonflat](LecturePicard.lean) determines the existence of a first failure even when the flat structure can vary, assuming it exists at order zero. This cutoff is kept distinct from the first failure for a fixed $\tau_0$.
+
+### Local-equation formulation
+
+The earlier local-equation theorems allow a Hausdorff, σ-compact complex manifold `M` with finite-dimensional model `E`. The model carries the compatible real and complex scalar structures. The support $Y$ is compact and nonempty. The statements allow disconnected support. In complex dimension at least two the proofs use the exterior square. The low-dimensional cases of the rank and level statements are covered separately.
 
 - [Equations](Cartier.lean) presents an effective Cartier divisor in a holomorphic line cocycle. It gives the local equations, their transformation rule, their common support and the condition that no defining germ vanishes identically. [Reference](Reference.lean) gives the positive smooth squared lengths of the frames with their transformation rule. The canonical section, its norm and the uniform multiplicity bound are derived. This is a local-equation presentation of the divisor.
 - [Kahler.Form](Intrinsic.lean) is a smooth ANNS two-form, real of type $(1,1)$, positive and closed. [Kahler.section_iff](SectionForm.lean) proves that a scalar two-form on the tangent bundle with these coordinate properties admits exactly the same section in the ANNS model. The countable adapted centers are constructed. [VersionSeven.first_obstruction](UniformOrder.lean) accepts this scalar-section formulation directly.
@@ -40,6 +58,76 @@ The sum is over ordered pairs. No simultaneous diagonalization is required. [Tot
 
 [Quadratic](Quadratic.lean) and [Calibration](Calibration.lean) check the scale independently. For $u(z)=\pi\sum_i |z_i|^2$ in linear coordinates, $dd^c u=\omega$ for the standard form, so the last coefficient is $n!$. The theorem `Kahler.Constant.dimension_two` checks the value $2$ on $\mathbb C^2$.
 
+## Using the ANNS Chapter III definitions
+
+The following imports in the prepared workspace expose the theorem, the normalized coefficients and the boundary argument.
+
+```lean
+import Bridges.LectureCriterion
+import Bridges.LectureLimit
+import Bridges.LectureIdentity
+
+open DivisorNeighborhoods
+
+#check VersionSeven.theorem_1_3_1_v7
+#check VersionSeven.theorem_1_3_1_Pic
+#check VersionSeven.theorem_1_3_1_sheaf
+#check VersionSeven.corollary_4_3_at_order
+#check VersionSeven.equation_4_17_ANNS
+#check Lecture.disc_iff
+#check Lecture.chart_mean
+#check VersionSeven.theorem_1_3_1_ANNS
+#check VersionSeven.lemma_4_1_ANNS
+#check VersionSeven.lemma_4_2_ANNS
+#check VersionSeven.corollary_4_3_ANNS
+#check Lecture.chart_integrand
+#check Lecture.equation_2_2
+```
+
+[LectureTheorem](LectureTheorem.lean) starts with a pure-dimensional ANNS atlas, a metric satisfying `Fundamental.Metric.Kahler`, and the ordinary matrix of mixed Wirtinger derivatives of the given real function. It uses the same local equations, reference coefficients and comparison generator as in v7. The proof uses one finite-order extension and one fixed truncation. The comparison generator stays fixed when the order changes.
+
+1. [LectureMetric](LectureMetric.lean) and [LectureKahler](LectureKahler.lean) identify the ANNS fundamental form, its tangent evaluation and the equation $g(v,w)=\omega(v,Jw)$. The lecture's Kähler condition, for a metric or a positive form, is equivalent to `Kahler.IsKahlerSection`.
+2. [CenteredBounds](CenteredBounds.lean) transfers the two operator bounds of (4.5) between charts with unchanged constants. [ScaledMetric](ScaledMetric.lean) returns a smooth metric in the original holomorphic frames. [LectureBounds](LectureBounds.lean) tests (4.5) on the real unit ball of the ANNS metric, including all pairs of vectors for the curvature.
+3. [LectureMass](LectureMass.lean) gives both lemmas with the same type of metric. The second lemma constructs a unique volume measure and proves vanishing of the integral of the relative top coefficient, integrability, pointwise vanishing of the ANNS exterior square with its background power, and the rank bound. [LectureCutoff](LectureCutoff.lean) applies this to the fixed truncation and recovers the original Hessian in the high region.
+4. [LectureLevi](LectureLevi.lean) identifies positivity and complex rank. By [LectureTheorem](LectureTheorem.lean), a nonzero exterior square arbitrarily close to the support already suffices for a uniform bound on the first obstruction. For Corollary 4.3 the Stokes argument gives the tangential vanishing. [LectureTangent](LectureTangent.lean) and [LectureLevels](LectureLevels.lean) then prove `LeviLeaf.SmoothHypersurface`, `LeviLeaf.Flat` and `LeviLeaf.Involutive` for the actual high regular levels in all admitted charts.
+
+### Disc and line tests
+
+[DiscTaylor](DiscTaylor.lean), [DiscCircle](DiscCircle.lean) and [DiscMean](DiscMean.lean) evaluate the defect of the circular mean for a real $C^2$ function. [DiscSubharmonic](DiscSubharmonic.lean) proves that the ANNS subharmonicity predicate on the disc is equivalent to nonnegativity of the mathlib Laplacian. It applies the circle inequality to $f+\varepsilon |z|^2$ on a fixed disc before sending $\varepsilon$ to zero.
+
+[DiscLevi](DiscLevi.lean) and [DiscTest](DiscTest.lean) give the holomorphic chain rule and the line criterion. For a disc $\gamma$ with $\gamma(0)=x$ and velocity $v$ in a holomorphic chart, the limit
+
+$
+\lim_{r\downarrow0}\frac{M_r(f\circ\gamma)-f(x)}{r^2}
+=\frac14\Delta(f\circ\gamma)(0)
+=\operatorname{Re}\mathcal L_f(x;v,v)
+=\pi\,dd^c f_x(v,iv)
+$
+
+uses the ANNS convention for the Levi pairing. [LectureMeans](LectureMeans.lean) takes circular means on a single diagonalizing frame. Dividing the above defects by $\pi$ gives the trace, mixed and square formulas in the limit, including the actual relative coefficient of Lemma 4.2 in every admitted chart.
+
+### From the ANNS exterior algebra to the real integral
+
+[LectureExterior](LectureExterior.lean) maps the coordinate differentials in `Bidegree.Alg` to their alternating representatives. [LectureDegree](LectureDegree.lean) proves injectivity in bidegree $(n,n)$. [LectureHessian](LectureHessian.lean) compares evaluation of the ANNS differential field $dd^c u$ with both the complex Hessian and the real two-form used for Stokes. [LectureWedge](LectureWedge.lean) proves all three top-degree formulas above inside `Bidegree.Alg`.
+
+For the Hermitian matrix $A$ of ANNS, the form is $i\sum A_{j\bar k} dz_j\wedge d\bar z_k$ and the real metric is $2\operatorname{Re}h_A$. Thus the matrix of $dd^c u$ is $L_u/(2\pi)$ for the Wirtinger Hessian $L_u$. Write $V_{\mathbb C}$ for `Bidegree.volume` and $V_{\mathbb R}$ for `Bidegree.orientedVolume`. The precise conversion is
+
+$$
+dV_\omega=(\det A)V_{\mathbb C}
+=2^n(\det A)V_{\mathbb R},\qquad
+V_{\mathbb R}=\bigwedge_{j=1}^n(dx_j\wedge dy_j).
+$$
+
+[LectureVolume](LectureVolume.lean) proves that the coefficient in Lemma 4.2 equals the ANNS density divided by $\det A$ pointwise, before integration. [LectureCharts](LectureCharts.lean) proves the same formula in every admitted chart. Both numerator and denominator transform by $|\det J|^2$. For $A=I/2$ and $u=\pi\sum_j|z_j|^2$ in dimension two, [LectureQuadratic](LectureQuadratic.lean) checks the coefficients $1/2$ relative to $V_{\mathbb C}$ and $2$ relative to $V_{\mathbb R}$.
+
+[ExteriorNorm](ExteriorNorm.lean) and [RealAxes](RealAxes.lean) prove (2.2) with the exterior norm calculated on a real orthonormal basis. [LectureIdentity](LectureIdentity.lean) proves this identity for **any** real ANNS element of type $(1,1)$, including indefinite forms, using $B_\omega=\omega^{n-2}/(n-2)!$. It also proves the nonpositive sign and the equality case for primitive forms. The analytic estimates of §2 are separate.
+
+### The measure and the boundary integral
+
+[LectureInterleave](LectureInterleave.lean) and [LectureOrientation](LectureOrientation.lean) justify the real volume and the orientation for the interleaved real and imaginary axes. [LectureRealCharts](LectureRealCharts.lean), [LocalTests](LocalTests.lean), [LectureMeasure](LectureMeasure.lean) and [LectureBorel](LectureBorel.lean) identify the volume by Borel sets in every admitted chart. In those coordinates its density is $2^n\operatorname{Re}\det A$ against ordinary Lebesgue measure.
+
+[LectureIntegration](LectureIntegration.lean) and [LectureSquareIntegral](LectureSquareIntegral.lean) transfer integrals, positive parts and integrability on Borel pieces. The coefficient integral is proved before the vanishing result. [LecturePieces](LecturePieces.lean) supplies a finite disjoint subdivision and reassembles the integral. [LectureBoundary](LectureBoundary.lean) and [LectureLimit](LectureLimit.lean) express (4.3) and (4.17) with these pieces. The common limit takes values in the extended nonnegative reals until the estimates prove vanishing.
+
 ## How the proof obtains the former LocalForms inputs
 
 [Reduction.LocalForms](Reduction.lean) is retained as an intermediate interface. [Kahler.Model.localForms](Geometric.lean) and `localForms_of_vanish` construct it. [Kahler.Domain.model](Realization.lean) constructs the model in turn. The statements in [VersionSeven](VersionSeven.lean) require neither of these inputs.
@@ -57,7 +145,11 @@ The sum is over ordered pairs. No simultaneous diagonalization is required. [Tot
 
 [BoundaryAtlas](BoundaryAtlas.lean) uses the ANNS submersion coordinates and the outward orientation of $\{u<t\}$. [SublevelStokes](SublevelStokes.lean) applies Stokes to a compactly supported auxiliary form that agrees with $d^cu\wedge dd^cu\wedge\omega^{n-2}$ on the level. [FluxLevel](FluxLevel.lean) identifies the boundary integral with the scalar integral for the unique measure. [DNFSDensity](DNFSDensity.lean) computes the face density. Its sign comes from a positive normal factor times the trace of the Levi form on the complex tangent space.
 
-[FixedLevels](FixedLevels.lean) and [RegularNeighborhood](RegularNeighborhood.lean) use one fixed truncation in dimension at least two. They pass to a smaller neighborhood with the same sufficiently high levels. [LevelSlice](LevelSlice.lean) gives local smooth hypersurface coordinates. The statement concerns every sufficiently high **regular** value and does not assert a Sard theorem. [Tangential](Tangential.lean) also supplies an independent argument with moving truncation heights for the pointwise assertion `VersionSeven.rank_near`.
+[FixedLevels](FixedLevels.lean) and [RegularNeighborhood](RegularNeighborhood.lean) use one fixed truncation in dimension at least two. They pass to a smaller neighborhood with the same sufficiently high levels. [LevelSlice](LevelSlice.lean) gives local smooth hypersurface coordinates. [Tangential](Tangential.lean) also supplies an independent argument with moving truncation heights for the pointwise assertion `VersionSeven.rank_near`.
+
+[FlatValues](FlatValues.lean), [ScalarSard](ScalarSard.lean) and [RegularValues](RegularValues.lean) prove the smooth scalar Sard theorem used here. Critical values have Hausdorff dimension zero. The proof treats the flat stratum by arbitrarily high order estimates and uses submersion coordinates to reduce the dimension on the other strata. [Superlevels](Superlevels.lean) and [LectureBasis](LectureBasis.lean) construct a strictly increasing sequence of regular values tending to infinity, with nested superlevel neighborhoods and compact Levi-flat frontiers. The statements do not require connected frontiers.
+
+[FiniteLevels](FiniteLevels.lean) gives the fixed-height argument at a specified finite order. By [LectureCriterion](LectureCriterion.lean) an isomorphism at order $m_{\max}(2\mu+1)-1$ for a single $\mu>b+1$ gives all these conclusions.
 
 ## Earlier geometric steps and other sections
 
@@ -86,7 +178,7 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Both input trees 
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS v0.55.0](https://github.com/takayuki-koike-math/anns-lean/tree/2a9e5f11f6cc0aded3144e4ce6e7743c00db2b62), including `ANNS/ChapterIII` and [Oka](https://github.com/takayuki-koike-math/anns-lean/tree/2a9e5f11f6cc0aded3144e4ce6e7743c00db2b62/Oka) | 208 + 20 from Chapter III + 49 from Oka |
+| `--anns` | [ANNS v0.57.0](https://github.com/takayuki-koike-math/anns-lean/tree/edf3c31f61e1a49cb22970c746db82ac55ab1f6c), including `ANNS/ChapterIII` and [Oka](https://github.com/takayuki-koike-math/anns-lean/tree/edf3c31f61e1a49cb22970c746db82ac55ab1f6c/Oka) | 500 + 648 from Chapter III + 974 from Oka |
 | `--ueda` | [Ueda round 84](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/0409621b26163ebdd4a39d6f710a0d99fa247510), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
 
 Run from the repository root. Replace the two example input paths with the directories containing the exact revisions linked above. Choose an unused destination outside every input tree.
@@ -105,6 +197,6 @@ lake env lean Bridges/Audit.lean
 
 [prepare.py](prepare.py) follows imports, checks the five groups against [sources.json](sources.json) and stages copies in the new workspace. It never runs Lake in an input tree. The optional flags `--third` and `--oka` select separate roots for Chapter III and Oka, respectively. The imported modules must still match the verified sources. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
-The [core audit](../Audit.lean) inspects 23 declarations. The [additional audit](Audit.lean) displays 42 theorem types and inspects the axiom dependencies of 294 more declarations. The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Check the hypotheses in the types as well. Lake may replay linter warnings in upstream dependencies.
+The [core audit](../Audit.lean) inspects 23 declarations. The [additional audit](Audit.lean) displays 154 types and inspects the axiom dependencies of 786 more declarations. The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Check the hypotheses in the types as well. Lake may replay linter warnings in upstream dependencies.
 
 For an additional kernel check, run `lake env leanchecker -v --fresh Bridges.Audit` in the same verification workspace after the build. This replays the declarations including the imported dependencies. Allow considerably more time than for the two axiom audits.

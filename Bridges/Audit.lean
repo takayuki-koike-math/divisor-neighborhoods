@@ -1,5 +1,10 @@
 module
 
+import Bridges.LectureCriterion
+import Bridges.LectureLimit
+import Bridges.LectureTheorem
+import Bridges.LectureIdentity
+import Bridges.LectureCharts
 import Bridges.Corollary43
 import Bridges.Calibration
 import Bridges.UniformOrder
@@ -362,3 +367,613 @@ open DivisorNeighborhoods
 #print axioms Assembly.obstructionOrder_eq_top
 #print axioms Assembly.failed_iff_le
 #print axioms Assembly.order_positive
+
+-- ANNS III, real-frame checks and the return to v7.
+#check VersionSeven.theorem_1_3_1_ANNS
+#check VersionSeven.first_obstruction_of_square_ANNS
+#check VersionSeven.lemma_4_1_ANNS
+#check VersionSeven.lemma_4_2_ANNS
+#check VersionSeven.square_near_ANNS
+#check VersionSeven.corollary_4_3_ANNS
+#check Equations.uniform_metric
+#check VersionSeven.lemma_4_1
+#check Kahler.centered_iff
+#check Lecture.kahler_iff
+#check Lecture.positive_kahler_iff
+#check Lecture.hessian_tests
+#check Lecture.level_geometry
+#check Lecture.evaluate_ddc
+#check Lecture.realize_top_injective
+#check Lecture.trace_identity
+#check Lecture.mixed_identity
+#check Lecture.square_identity
+#check Lecture.square_zero_iff
+#check Lecture.square_real_volume
+#check Lecture.chart_integrand
+#check Lecture.dimension_two
+#check Kahler.orthonormal_axes
+#check Kahler.twoNormSq_real
+#check Kahler.equation_2_2
+#check Lecture.equation_2_2
+#check Lecture.mixed_normalized
+#check Lecture.primitive_square
+
+#print axioms Kahler.change_surjective
+#print axioms Kahler.SmoothAt.levi_change
+#print axioms Kahler.size_change
+#print axioms Kahler.operatorBounds_iff
+#print axioms Kahler.centered_iff
+#print axioms Reference.rescale_radius
+#print axioms Reference.weight_smooth
+#print axioms Kahler.Estimates45.bounds
+#print axioms Equations.scale_of_extension
+#print axioms Equations.uniform_metric
+#print axioms Equations.small_of_bounds
+#print axioms VersionSeven.lemma_4_1
+#print axioms Kahler.tr_square
+#print axioms Kahler.frobenius_eq
+#print axioms Kahler.frameBlock_eq
+#print axioms Kahler.contraction_eq
+#print axioms Kahler.twoNormSq_eq
+#print axioms Kahler.equation_2_2
+#print axioms Kahler.twoNormSq_nonneg
+#print axioms Kahler.twoNormSq_zero_iff
+#print axioms Kahler.contraction_congr
+#print axioms Kahler.twoNormSq_congr
+#print axioms Kahler.metric_pair
+#print axioms Kahler.orthonormal_axes
+#print axioms Kahler.axes_independent
+#print axioms Kahler.axes_span
+#print axioms Kahler.twoNormSq_real
+#print axioms Lecture.fundamental_smooth
+#print axioms Lecture.fundamental_real
+#print axioms Lecture.fundamental_length
+#print axioms Lecture.fundamental_positive
+#print axioms Lecture.fundamental_polar
+#print axioms Lecture.chartDifferential_eq
+#print axioms Lecture.ddc_agrees
+#print axioms Lecture.levi_pair
+#print axioms Lecture.levi_diagonal
+#print axioms Lecture.semipositive_iff
+#print axioms Lecture.matrix_comparison
+#print axioms Lecture.hessian_rank
+#print axioms Lecture.psh_iff
+#print axioms Lecture.ddc_sub_const
+#print axioms Lecture.equation_smooth
+#print axioms Lecture.tangent_equation_iff
+#print axioms Lecture.equation_pair
+#print axioms Lecture.annihilates_iff
+#print axioms Lecture.flatAt_equation
+#print axioms Lecture.defines_at_center
+#print axioms Lecture.defining_transition
+#print axioms Lecture.level_in_chart
+#print axioms Lecture.level_geometry
+#print axioms Lecture.section_evaluate
+#print axioms Lecture.section_length
+#print axioms Lecture.coordinate_section
+#print axioms Lecture.coordinate_near
+#print axioms Lecture.kahler_iff
+#print axioms Lecture.positive_kahler_iff
+#print axioms Lecture.realize_kahler
+#print axioms Lecture.realize_hol
+#print axioms Lecture.realize_anti
+#print axioms Lecture.realize_matrix
+#print axioms Lecture.realize_agrees
+#print axioms Lecture.realize_volume
+#print axioms Lecture.pair_mem
+#print axioms Lecture.ofType_iff
+#print axioms Lecture.paired_mul
+#print axioms Lecture.matrix_mem
+#print axioms Lecture.matrix_power_mem
+#print axioms Lecture.top_density
+#print axioms Lecture.realize_volume_ne
+#print axioms Lecture.realize_top_injective
+#print axioms Lecture.evaluate_ddc
+#print axioms Lecture.complexLevi_mem
+#print axioms Lecture.realize_ddc
+#print axioms Lecture.levi_rank
+#print axioms Lecture.realize_metric
+#print axioms Lecture.realize_divided
+#print axioms Lecture.coefficient
+#print axioms Lecture.density_eq
+#print axioms Lecture.trace_identity
+#print axioms Lecture.mixed_mem
+#print axioms Lecture.mixed_identity
+#print axioms Lecture.square_identity
+#print axioms Lecture.square_density
+#print axioms Lecture.eigen_rank
+#print axioms Lecture.square_zero_iff
+#print axioms Lecture.alternating_real
+#print axioms Lecture.quadratic_value
+#print axioms Lecture.quadratic_ddc
+#print axioms Lecture.quadratic_matrix
+#print axioms Lecture.quadratic_form
+#print axioms Lecture.euclidean_pos
+#print axioms Lecture.euclidean_value
+#print axioms Lecture.quadratic_square
+#print axioms Lecture.dimension_two
+#print axioms Lecture.recover11
+#print axioms Lecture.real_matrix
+#print axioms Lecture.realize_type11
+#print axioms Lecture.type11_real
+#print axioms Lecture.type11_quadratic
+#print axioms Lecture.trace_normalized
+#print axioms Lecture.equation_2_2
+#print axioms Lecture.realize11_zero_iff
+#print axioms Lecture.primitive_square
+#print axioms Lecture.mixed_normalized
+#print axioms Lecture.dimension
+#print axioms Lecture.realize_at
+#print axioms Lecture.realize_at_volume
+#print axioms Lecture.realize_at_square
+#print axioms Lecture.square_coefficient
+#print axioms Lecture.square_real_volume
+#print axioms Lecture.square_relative
+#print axioms Lecture.square_ratio
+#print axioms Lecture.square_zero_at
+#print axioms Lecture.hessian_in_chart
+#print axioms Lecture.hessian_tests
+#print axioms Lecture.ddcu_in_chart
+#print axioms Lecture.square_in_chart
+#print axioms Lecture.metric_det
+#print axioms Lecture.chart_density
+#print axioms Lecture.chart_ratio
+#print axioms Lecture.chart_integrand
+#print axioms Lecture.unit_ball
+#print axioms Lecture.boundsAt_iff
+#print axioms Lecture.estimates_iff
+#print axioms Lecture.volume_iff
+#print axioms Lecture.mass_transfer
+#print axioms VersionSeven.lemma_4_1_ANNS
+#print axioms VersionSeven.lemma_4_2_ANNS
+#print axioms Lecture.truncate_hessian
+#print axioms Lecture.choose_level
+#print axioms Lecture.truncate_psh
+#print axioms VersionSeven.square_near_ANNS
+#print axioms VersionSeven.first_obstruction_of_square_ANNS
+#print axioms VersionSeven.theorem_1_3_1_ANNS
+#print axioms VersionSeven.corollary_4_3_ANNS
+
+/- ANNS volume and boundary, regular values, divisors, sheaves and disc tests. -/
+#check VersionSeven.theorem_1_3_1_Weil
+#check VersionSeven.first_obstruction_Weil
+#check VersionSeven.from_flat_Weil
+#check VersionSeven.corollary_4_3_Weil
+#check VersionSeven.uniform_obstruction_of_square_ANNS
+#check VersionSeven.lemma_4_2_charts
+#check VersionSeven.equation_4_3_ANNS
+#check VersionSeven.common_limit_ANNS
+#check VersionSeven.equation_4_17_ANNS
+#check VersionSeven.levi_flat_basis_ANNS
+#check Lecture.WeilFrames.power_iff
+#check Lecture.WeilFrames.exists_reference
+#check Lecture.DivisorEquation.Local.support_iff
+#check Lecture.DivisorEquation.Local.ratio_exists
+#check Lecture.DivisorEquation.Local.power_iff
+#check Lecture.WeilFrames.frames
+#check Lecture.WeilPower
+#check Flat.LineCocycle.exists_reference
+#check Reference.power_independent
+#check Lecture.volume_iff_law
+#check Lecture.integrate_in_chart
+#check Lecture.integral_in_chart
+#check Lecture.Pieces.assemble
+#check Lecture.eval_oriented
+#check ScalarSard.critical_dimH
+#check ScalarSard.critical_null
+#check Kahler.almost_every_regular
+#check Kahler.regular_neBot
+#check Kahler.regular_sequence
+#check Kahler.frontier_superlevel
+#check Lecture.basis_of_high_levels
+#check VersionSeven.lemma_4_1_Weil
+#check Lecture.LocalToJet.equiv
+#check Lecture.LocalToJet.inChart_germ
+#check Lecture.LocalToJet.center_power
+#check Lecture.WeilOrder.attained
+#check Lecture.WeilOrder.branch_component
+#check Lecture.WeilOrder.divisor_stalk
+#check Lecture.WeilOrder.power_stalk
+#check Lecture.WeilOrder.thickenings
+#check Lecture.WeilOrder.equation_4_6
+#check Lecture.WeilOrder.exact_exponent
+#check Lecture.WeilOrder.factors_exactly
+#check Lecture.WeilOrder.pullStalk_quotient
+#check Lecture.WeilFrames.cofinal
+#check Lecture.WeilFrames.jet_data
+#check VersionSeven.theorem_1_3_1_Pic
+#check VersionSeven.theorem_1_3_1_comparison
+#check VersionSeven.theorem_1_3_1_sheaf
+#check VersionSeven.first_obstruction_sheaf
+#check VersionSeven.first_nonflat
+#check VersionSeven.lemma_4_1_sheaf
+#check VersionSeven.corollary_4_3_sheaf
+#check Lecture.Line.FlatNear
+#check Lecture.Line.FlatOnSupport
+#check Lecture.Line.flatNear_zero
+#check Lecture.Line.divisor_formula
+#check Lecture.Line.System.Ratio.pic_eq
+#check Lecture.Line.iso_iff
+#check Lecture.Line.no_generator
+#check Lecture.Line.firstFailure_eq
+#check Lecture.Line.extensionEquiv
+#check Lecture.Line.generating_lift
+#check Lecture.Line.Frames.infinite_iff_thick
+#check Lecture.Line.Frames.toPower_toThick
+#check Lecture.Line.Frames.down_comp
+#check Lecture.Line.generates_iff
+#check Lecture.Neighborhood.sections
+#check Lecture.Neighborhood.sections_truncate
+#check Lecture.Neighborhood.stalk_truncate
+#check Lecture.WeilOrder.germ_pull
+#check VersionSeven.theorem_1_3_1_v7
+#check VersionSeven.corollary_4_3_at_order
+#check VersionSeven.obstruction_by_forms
+#check Disc.laplacian_test
+#check Disc.levi_as_average
+#check Lecture.Plurisubharmonic
+#check Lecture.disc_iff
+#check Lecture.lines_in_charts
+#check Lecture.line_average
+#check Lecture.trace_by_means
+#check Lecture.mixed_by_means
+#check Lecture.chart_mean
+#check Equations.regular_at_order
+
+#print axioms Lecture.same_background
+#print axioms VersionSeven.uniform_obstruction_of_square_ANNS
+#print axioms Lecture.pair_succ
+#print axioms Lecture.split_pair
+#print axioms Lecture.split_volume
+#print axioms Lecture.combine_volume
+#print axioms Lecture.combine_real
+#print axioms Lecture.combine_imag
+#print axioms Lecture.realize_area
+#print axioms Lecture.eval_oriented
+#print axioms Lecture.lebesgue_frame
+#print axioms Lecture.LebesgueFrame.evaluate
+#print axioms Lecture.LebesgueFrame.metric
+#print axioms Lecture.onDomain_source
+#print axioms Lecture.onDomain_symm
+#print axioms Lecture.RealChart.target
+#print axioms Lecture.RealChart.source
+#print axioms Lecture.RealChart.source_iff
+#print axioms Lecture.RealChart.point
+#print axioms Lecture.RealChart.visible
+#print axioms Lecture.RealChart.same_transition
+#print axioms Lecture.RealChart.smooth_change
+#print axioms Lecture.RealChart.smooth_transition
+#print axioms Lecture.RealChart.transition_injective
+#print axioms Lecture.RealChart.patch_derivative
+#print axioms Lecture.RealChart.covers
+#print axioms Lecture.RealChart.domain
+#print axioms Kahler.restrict_of_tests
+#print axioms Kahler.restrict_of_complex_tests
+#print axioms Kahler.eq_of_local_restrict
+#print axioms Lecture.volumeDensity_pos
+#print axioms Lecture.RealChart.pull_metric
+#print axioms Lecture.RealChart.density
+#print axioms Lecture.RealChart.tests
+#print axioms Lecture.RealChart.atlas_exists
+#print axioms Lecture.in_coordinates
+#print axioms Lecture.coordinate_unique
+#print axioms Lecture.volume_iff_coordinates
+#print axioms Lecture.volumeDensity_cont
+#print axioms Lecture.localMass_integral
+#print axioms Lecture.localMass_apply
+#print axioms Lecture.restrict_chart
+#print axioms Lecture.volume_law
+#print axioms Lecture.tests_of_law
+#print axioms Lecture.volume_iff_law
+#print axioms Lecture.image_subset
+#print axioms Lecture.image_borel
+#print axioms Lecture.restrict_image
+#print axioms Lecture.integrate_in_chart
+#print axioms Lecture.relative_to_absolute
+#print axioms Lecture.chart_bulk_eq
+#print axioms Lecture.continuous_ratio
+#print axioms Lecture.integral_in_chart
+#print axioms Lecture.pieces_exist
+#print axioms Lecture.Pieces.assemble
+#print axioms VersionSeven.lemma_4_2_charts
+#print axioms Lecture.flux_iff
+#print axioms VersionSeven.equation_4_3_ANNS
+#print axioms VersionSeven.common_limit_ANNS
+#print axioms VersionSeven.equation_4_17_ANNS
+#print axioms ScalarSard.Vanish.first
+#print axioms ScalarSard.Vanish.deriv
+#print axioms ScalarSard.Vanish.estimate
+#print axioms ScalarSard.flat_holder
+#print axioms ScalarSard.dimH_flat_power
+#print axioms ScalarSard.dimH_flat
+#print axioms ScalarSard.image_dimH_local
+#print axioms ScalarSard.layers
+#print axioms ScalarSard.slicing_function
+#print axioms ScalarSard.dimH_stratum
+#print axioms ScalarSard.critical_dimH_aux
+#print axioms ScalarSard.critical_dimH
+#print axioms ScalarSard.null_of_dimH_zero
+#print axioms ScalarSard.critical_null
+#print axioms Kahler.critical_values_dimH
+#print axioms Kahler.almost_every_regular
+#print axioms Kahler.regular_dense
+#print axioms Kahler.regular_sequence
+#print axioms Kahler.regular_neBot
+#print axioms Kahler.subset_superlevel
+#print axioms Kahler.open_superlevel
+#print axioms Kahler.le_of_mem_closure_superlevel
+#print axioms Kahler.high_closure_subset
+#print axioms Kahler.frontier_superlevel
+#print axioms Lecture.basis_of_high_levels
+#print axioms VersionSeven.levi_flat_basis_ANNS
+#print axioms PowerBoundAt.transfer
+#print axioms powerBoundAt_iff
+#print axioms uniform_power_iff
+#print axioms Reference.radius_formula
+#print axioms Reference.local_power_iff
+#print axioms Reference.power_iff
+#print axioms Reference.power_independent
+#print axioms Flat.LineCocycle.exists_reference
+#print axioms Lecture.section_holomorphic
+#print axioms Lecture.section_unit_ne
+#print axioms Lecture.HolomorphicFrames.zeros
+#print axioms Lecture.HolomorphicFrames.nonzero_germ
+#print axioms Lecture.HolomorphicFrames.equation
+#print axioms Lecture.HolomorphicFrames.g_continuous
+#print axioms Lecture.HolomorphicFrames.law
+#print axioms Lecture.DivisorEquation.local_exists
+#print axioms Lecture.DivisorEquation.support_eq
+#print axioms Lecture.DivisorEquation.empty_interior
+#print axioms Lecture.DivisorEquation.Local.associated
+#print axioms Lecture.DivisorEquation.Local.support_iff
+#print axioms Lecture.DivisorEquation.Local.ratio_exists
+#print axioms Lecture.DivisorEquation.Local.relation
+#print axioms Lecture.DivisorEquation.Local.value_relation
+#print axioms Lecture.WeilFrames.cover
+#print axioms Lecture.support_nonempty
+#print axioms Lecture.DivisorEquation.Local.power_iff
+#print axioms Lecture.WeilFrames.local_power
+#print axioms Lecture.WeilFrames.power_iff
+#print axioms Lecture.WeilFrames.exists_reference
+#print axioms VersionSeven.first_obstruction_Weil
+#print axioms VersionSeven.theorem_1_3_1_Weil
+#print axioms VersionSeven.from_flat_Weil
+#print axioms VersionSeven.corollary_4_3_Weil
+#print axioms Lecture.LocalToJet.exists_rep
+#print axioms Lecture.LocalToJet.common_rep
+#print axioms Lecture.LocalToJet.cut_apply
+#print axioms Lecture.LocalToJet.eq_iff
+#print axioms Lecture.LocalToJet.scalar_iff
+#print axioms Lecture.LocalToJet.all_scalars
+#print axioms Lecture.LocalToJet.toJet_germ
+#print axioms Lecture.LocalToJet.equiv_germ
+#print axioms Lecture.LocalToJet.inChart_germ
+#print axioms Lecture.WeilOrder.mem_components
+#print axioms Lecture.WeilOrder.coeff_le
+#print axioms Lecture.WeilOrder.attained
+#print axioms Lecture.WeilOrder.positive
+#print axioms Lecture.WeilOrder.prime_component
+#print axioms Lecture.WeilOrder.branch_order
+#print axioms Lecture.WeilOrder.branch_component
+#print axioms Lecture.WeilOrder.bound
+#print axioms Lecture.WeilOrder.power_stalk
+#print axioms Lecture.WeilOrder.inclusion_iff
+#print axioms Lecture.WeilOrder.powers_iff
+#print axioms Lecture.WeilOrder.divisor_stalk
+#print axioms Lecture.WeilOrder.divisor_local
+#print axioms Lecture.WeilOrder.radical_eq
+#print axioms Lecture.WeilOrder.hypersurface
+#print axioms Lecture.WeilOrder.generates_power
+#print axioms Lecture.WeilOrder.power_coherent
+#print axioms Lecture.WeilOrder.divisor_coherent
+#print axioms Lecture.WeilOrder.reduced_coherent
+#print axioms Lecture.WeilOrder.power_support
+#print axioms Lecture.WeilOrder.divisor_support
+#print axioms Lecture.WeilOrder.reduced_support
+#print axioms Lecture.WeilOrder.thickenings
+#print axioms Lecture.WeilOrder.reduced_radical
+#print axioms Lecture.WeilOrder.reduced_order
+#print axioms Lecture.WeilOrder.left_stalk
+#print axioms Lecture.WeilOrder.right_stalk
+#print axioms Lecture.WeilOrder.necessary
+#print axioms Lecture.WeilOrder.exact_exponent
+#print axioms Lecture.WeilOrder.equation_4_6
+#print axioms Lecture.WeilOrder.factors_iff
+#print axioms Lecture.WeilOrder.embed_comp
+#print axioms Lecture.WeilOrder.embed_trans
+#print axioms Lecture.WeilOrder.embed_base
+#print axioms Lecture.WeilOrder.stalkAt_congr
+#print axioms Lecture.WeilOrder.stalkAt_comp
+#print axioms Lecture.WeilOrder.embed_point
+#print axioms Lecture.WeilOrder.pullStalk_germ
+#print axioms Lecture.WeilOrder.pullStalk_quotient
+#print axioms Lecture.WeilOrder.pullStalk_surjective
+#print axioms Lecture.WeilOrder.factors_exactly
+#print axioms Lecture.WeilOrder.restriction_comp
+#print axioms Lecture.LocalToJet.mem_center
+#print axioms Lecture.LocalToJet.center_eq
+#print axioms Lecture.LocalToJet.center_power
+#print axioms Lecture.WeilFrames.pointIdeal_eq
+#print axioms Lecture.WeilFrames.bounded
+#print axioms Lecture.WeilFrames.jet_data
+#print axioms Lecture.WeilFrames.cofinal
+#print axioms Equations.metric_of_data
+#print axioms VersionSeven.lemma_4_1_of_data_ANNS
+#print axioms VersionSeven.uniform_obstruction_of_data_ANNS
+#print axioms VersionSeven.lemma_4_1_Weil
+#print axioms Lecture.Neighborhood.support
+#print axioms Lecture.Neighborhood.point_mk
+#print axioms Lecture.Neighborhood.point_section
+#print axioms Lecture.Neighborhood.le
+#print axioms Lecture.Neighborhood.point_truncate
+#print axioms Lecture.Neighborhood.stalk_germ
+#print axioms Lecture.Neighborhood.stalk_truncate
+#print axioms Lecture.Neighborhood.ambient_germ
+#print axioms Lecture.Neighborhood.forward_apply
+#print axioms Lecture.Neighborhood.forward_injective
+#print axioms Lecture.Neighborhood.forward_surjective
+#print axioms Lecture.Neighborhood.sections_apply
+#print axioms Lecture.Neighborhood.sections_ambient
+#print axioms Lecture.Neighborhood.sections_restrict
+#print axioms Lecture.Neighborhood.sections_unit
+#print axioms Lecture.WeilOrder.pull_trans
+#print axioms Lecture.WeilOrder.pull_ambient
+#print axioms Lecture.WeilOrder.pull_open
+#print axioms Lecture.WeilOrder.germ_section
+#print axioms Lecture.WeilOrder.germ_pull
+#print axioms Lecture.Neighborhood.truncate_comp
+#print axioms Lecture.Neighborhood.truncate_restrict
+#print axioms Lecture.Neighborhood.truncate_ambient
+#print axioms Lecture.Neighborhood.sections_truncate
+#print axioms Lecture.Neighborhood.sections_germ
+#print axioms Lecture.Line.System.cochain_edge
+#print axioms Lecture.Line.System.closed
+#print axioms Lecture.Line.System.transition
+#print axioms Lecture.Line.System.invertible
+#print axioms Lecture.Line.coefficient_res
+#print axioms Lecture.Line.local_formula
+#print axioms Lecture.Line.bijective
+#print axioms Lecture.Line.of_coefficients
+#print axioms Lecture.Line.coeff_of_generator
+#print axioms Lecture.Line.generates_iff
+#print axioms Lecture.Line.System.generates
+#print axioms Lecture.Line.System.compatible
+#print axioms Lecture.Line.System.coord_ext
+#print axioms Lecture.Line.System.coord_assemble
+#print axioms Lecture.Line.System.assemble_coord
+#print axioms Lecture.Line.trivial_iff
+#print axioms Lecture.Line.Frames.transition_self
+#print axioms Lecture.Line.Frames.transition_mul
+#print axioms Lecture.Line.Frames.overlap_apply
+#print axioms Lecture.Line.Frames.overlap_mul
+#print axioms Lecture.Line.Frames.overlap_inv
+#print axioms Lecture.Line.Frames.compatible_iff
+#print axioms Lecture.Line.Frames.component_law
+#print axioms Lecture.Line.Frames.component_ext
+#print axioms Lecture.Line.Frames.generates_iff
+#print axioms Lecture.Line.Frames.pull_transition
+#print axioms Lecture.Line.Frames.pull_compatible
+#print axioms Lecture.Line.Frames.component_pull
+#print axioms Lecture.Line.Frames.pull_generates
+#print axioms Lecture.Line.Frames.pull_comp
+#print axioms Lecture.Line.Frames.covers_power
+#print axioms Lecture.Line.Frames.onPower_invertible
+#print axioms Lecture.Line.Frames.down_component
+#print axioms Lecture.Line.Frames.down_generates
+#print axioms Lecture.Line.Frames.down_comp
+#print axioms Lecture.Line.Frames.jet_unit
+#print axioms Lecture.Line.Frames.jet_ext
+#print axioms Lecture.Line.Frames.jet_down
+#print axioms Lecture.Line.Frames.matches_iff
+#print axioms Lecture.Line.Frames.jet_matches
+#print axioms Lecture.Line.Frames.jet_exists
+#print axioms Assembly.UnitJet.point_unit
+#print axioms Assembly.UnitJet.reciprocal
+#print axioms Assembly.UnitJet.unit_iff
+#print axioms Assembly.UnitJet.truncate_unit
+#print axioms Assembly.UnitJet.center_of_zero
+#print axioms Lecture.Line.down_iff
+#print axioms Lecture.Line.transition_germ
+#print axioms Lecture.Line.overlaps
+#print axioms Lecture.Line.center_exists
+#print axioms Lecture.Line.generating_lift
+#print axioms Lecture.Line.extension_ext
+#print axioms Lecture.Line.extension_bijective
+#print axioms Lecture.Line.lifts_iff
+#print axioms Lecture.Line.infinite_iff
+#print axioms Lecture.Line.center_section
+#print axioms Lecture.Line.firstFailure_eq
+#print axioms Lecture.Line.firstFailure_top
+#print axioms Lecture.Line.firstFailure_pos
+#print axioms Lecture.Line.lifts_below
+#print axioms Lecture.Line.trivial_iff_extension
+#print axioms Lecture.Line.no_generator
+#print axioms Lecture.Line.System.pic_cech
+#print axioms Lecture.Line.System.pic_eq
+#print axioms Lecture.Line.System.pic_zero
+#print axioms Lecture.Line.System.Ratio.add
+#print axioms Lecture.Line.System.Ratio.cech
+#print axioms Lecture.Line.System.Ratio.pic_eq
+#print axioms Lecture.Line.System.Ratio.tensor_inverse
+#print axioms Lecture.Line.System.Ratio.trivial_iff
+#print axioms Lecture.Line.refine_apply
+#print axioms Lecture.Line.comparison_formula
+#print axioms Lecture.Line.iso_iff
+#print axioms Lecture.Line.supportAnalytic
+#print axioms Lecture.Line.intoThick
+#print axioms Lecture.Line.outOfThick
+#print axioms Lecture.Line.Frames.covers_thick
+#print axioms Lecture.Line.Frames.toPower_generates
+#print axioms Lecture.Line.Frames.toThick_generates
+#print axioms Lecture.Line.Frames.toPower_toThick
+#print axioms Lecture.Line.Frames.down_toPower
+#print axioms Lecture.Line.Frames.of_lift
+#print axioms Lecture.Line.Frames.of_thick
+#print axioms Lecture.Line.Frames.infinite_iff_thick
+#print axioms VersionSeven.lemma_4_1_sheaf
+#print axioms VersionSeven.first_obstruction_sheaf
+#print axioms VersionSeven.theorem_1_3_1_sheaf
+#print axioms VersionSeven.corollary_4_3_sheaf
+#print axioms Lecture.Line.covers_support
+#print axioms Lecture.Line.divisor_invertible
+#print axioms Lecture.Line.comparison_invertible
+#print axioms Lecture.Line.divisor_formula
+#print axioms Lecture.Line.isomorphic_iff
+#print axioms Lecture.Line.flatNear_iff
+#print axioms Lecture.Line.flat_iff_center
+#print axioms Lecture.Line.flatNear_mono
+#print axioms Lecture.Line.flatNear_of_ident
+#print axioms Lecture.Line.flatNear_zero
+#print axioms VersionSeven.obstruction_Pic
+#print axioms VersionSeven.exponent_gt
+#print axioms VersionSeven.exponent_min
+#print axioms VersionSeven.order_positive_explicit
+#print axioms VersionSeven.theorem_1_3_1_Pic
+#print axioms VersionSeven.theorem_1_3_1_comparison
+#print axioms VersionSeven.first_nonflat
+#print axioms Disc.quadratic_derivative
+#print axioms Disc.quadratic_error
+#print axioms Disc.decompose
+#print axioms Disc.quadratic_circle
+#print axioms Disc.average_near
+#print axioms Disc.defect_limit
+#print axioms Disc.finite_upper
+#print axioms Disc.mean
+#print axioms Disc.finite_iff
+#print axioms Disc.average_perturb
+#print axioms Disc.perturb_subharmonic
+#print axioms Disc.subharmonic_iff
+#print axioms Disc.lap_eq
+#print axioms Disc.laplacian_test
+#print axioms Disc.second_comp
+#print axioms Disc.disc_lap
+#print axioms Disc.levi_as_average
+#print axioms Disc.line_analytic
+#print axioms Disc.line_deriv
+#print axioms Disc.OnDiscs.lines
+#print axioms Disc.OnLines.nonneg
+#print axioms Disc.of_nonneg
+#print axioms Disc.lines_iff_discs
+#print axioms Disc.matrix_iff
+#print axioms Lecture.chartPart_open
+#print axioms Lecture.smooth_in_chart
+#print axioms Lecture.Plurisubharmonic.coord
+#print axioms Lecture.Plurisubharmonic.nonneg
+#print axioms Lecture.disc_differential
+#print axioms Lecture.disc_iff
+#print axioms Lecture.smooth_psh_iff
+#print axioms Lecture.admitted_inverse
+#print axioms Lecture.Plurisubharmonic.in_chart
+#print axioms Lecture.lines_in_charts
+#print axioms Lecture.line_average
+#print axioms Lecture.limit_meanEntry
+#print axioms Lecture.limit_eigen
+#print axioms Lecture.limit_pair
+#print axioms Lecture.trace_by_means
+#print axioms Lecture.mixed_by_means
+#print axioms Lecture.square_by_means
+#print axioms Lecture.chart_mean
+#print axioms Equations.regular_at_order
+#print axioms VersionSeven.obstruction_by_forms
+#print axioms VersionSeven.theorem_1_3_1_v7
+#print axioms VersionSeven.corollary_4_3_at_order

@@ -1,11 +1,11 @@
 {
   "ANNS": {
-    "modules": 208,
-    "sha256": "8c9ba7f00dcfefa7c7c274d0a90e3b864034b13e9091982e4ca8457aee1ed21c"
+    "modules": 500,
+    "sha256": "042d57219b3f29ccbbac9dca77b88a9410ea9c029130567125a11f96d8b2e048"
   },
   "Oka": {
-    "modules": 49,
-    "sha256": "2a0cc480182997d5349380bb07e59de98f7b76ad3df1f462e9dc1fa2c449a72b"
+    "modules": 974,
+    "sha256": "e4513e4c2b69c94c8ac09ed03ae8f05d3752a72fd8fe49cc5092b1b198864671"
   },
   "UedaTypeLinearization": {
     "modules": 177,
@@ -16,7 +16,7 @@
     "sha256": "95b6772d590127d12212f38630240ffa5eca04dc4f439fe52f4bc50f73ca37ad"
   },
   "ANNS.ChapterIII": {
-    "modules": 20,
-    "sha256": "1794fc8b0429f0866d6f92ee1b6382b157e0e3aacef55e863a77eb30cb146308"
+    "modules": 648,
+    "sha256": "6767a8583bb1fc9a7d062a21b2e72f5427e90766eb44677ca8a54f3278330f5c"
   }
 }
