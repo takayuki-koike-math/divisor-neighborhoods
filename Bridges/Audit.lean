@@ -1,5 +1,10 @@
 module
 
+import Bridges.ProofV7Statement
+import Bridges.ProofV7Final
+import Bridges.CollarV7Mass
+import Bridges.PrimitiveV7All
+import Bridges.ThickCriterion
 import Bridges.EdgeRigidity
 import Bridges.EdgeOverPicard
 import Bridges.EdgePicard
@@ -740,6 +745,48 @@ open DivisorNeighborhoods
 #check VersionSeven.radial_above_of_class
 #check VersionSeven.obstruction_radial
 #check VersionSeven.rigidity_over
+#check Lecture.Line.represent_unit
+#check Lecture.Line.adapted_quotient
+#check Lecture.Line.adapted_thick
+#check Lecture.Line.thick_formula
+#check Lecture.Line.to_thick
+#check VersionSeven.lemma_4_1_thick
+#check VersionSeven.obstruction_thick
+#check Lecture.Line.paired_orders
+#check Lecture.Line.paired_sections
+#check VersionSeven.theorem_1_3_1_thick
+#check Gluing.Partition.factor
+#check Gluing.Partition.glue
+#check Primitive.d_power
+#check Primitive.DivisibleAt.derivative
+#check Primitive.WithOrder.smoothD
+#check EqualNormRefinement.corrected_primitive
+#check VersionSeven.primitive_on_thick
+#check VersionSeven.lemma_4_1_primitive
+#check VersionSeven.lemma_4_1_from_power
+#check Kahler.Region.compact_tail
+#check Lecture.OnModel.integrations
+#check Lecture.OnModel.localForms
+#check Lecture.commonModel_of_volume
+#check Lecture.HasLocalForms.uniform
+#check VersionSeven.common_domain
+#check VersionSeven.localForms_v7
+#check VersionSeven.FixedForms.mass
+#check Lecture.Native.restrict_exact
+#check Lecture.WeilFrames.restrict_chernSection
+#check Lecture.WeilFrames.restrict_primitive
+#check VersionSeven.prepare_over
+#check VersionSeven.localForms_and_mass
+#check VersionSeven.rigidity_local
+#check VersionSeven.failureOrders_iff
+#check VersionSeven.obstruction_local
+#check VersionSeven.theorem_1_3_1_local
+#check VersionSeven.theorem_1_3_1_neighborhood
+#check VersionSeven.map_approach
+#check VersionSeven.theorem_1_3_1_punctured
+#check VersionSeven.FailureOrders.first_failure
+#check VersionSeven.local_test
+#check VersionSeven.theorem_1_3_1_on_complement
 
 #print axioms Lecture.same_background
 #print axioms VersionSeven.uniform_obstruction_of_square_ANNS
@@ -1484,3 +1531,119 @@ open DivisorNeighborhoods
 #print axioms Kahler.levi_of_constant
 #print axioms Kahler.OuterZero.truncate_levi
 #print axioms VersionSeven.rigidity_over
+#print axioms Lecture.Line.project_scalar
+#print axioms Lecture.Line.project_zero
+#print axioms Lecture.Line.nonzero_of_unit
+#print axioms Lecture.Line.represent_unit
+#print axioms Lecture.Line.project_transition
+#print axioms Lecture.Line.adapted_quotient
+#print axioms Lecture.Line.adapted_thick
+#print axioms Lecture.Line.thick_formula
+#print axioms Lecture.Line.classThick_mem_iff
+#print axioms Lecture.Line.thick_le
+#print axioms Lecture.Line.Frames.thickDown_generates
+#print axioms Lecture.Line.Frames.thickDown_zero
+#print axioms Lecture.Line.Frames.liftsOnThick_mono
+#print axioms Lecture.Line.thick_mono
+#print axioms Lecture.Line.to_thick
+#print axioms Lecture.Line.from_thick
+#print axioms Shrink.scale_of_adapted
+#print axioms Shrink.metric_of_adapted
+#print axioms VersionSeven.estimates_of_thick
+#print axioms VersionSeven.lemma_4_1_thick
+#print axioms VersionSeven.radial_above_of_thick
+#print axioms VersionSeven.obstruction_thick
+#print axioms Lecture.Line.paired_orders
+#print axioms Lecture.Line.paired_classes
+#print axioms Lecture.Line.paired_sections
+#print axioms VersionSeven.theorem_1_3_1_thick
+#print axioms Weights.potential_factor_near
+#print axioms Gluing.Partition.smooth_partition
+#print axioms Gluing.Partition.factor
+#print axioms Gluing.Partition.smooth_potential
+#print axioms Gluing.Partition.transition_one
+#print axioms Gluing.Partition.agreement
+#print axioms Gluing.Partition.select_near
+#print axioms Primitive.bar_apply
+#print axioms Primitive.coordinate_part
+#print axioms Primitive.Regular.chart
+#print axioms Primitive.Smooth.add
+#print axioms Primitive.Smooth.adapted
+#print axioms Primitive.Smooth.realize
+#print axioms Primitive.Smooth.d_chart
+#print axioms Primitive.scale_coordinate
+#print axioms Primitive.smooth_scale
+#print axioms Primitive.cutoff_inside
+#print axioms Primitive.cutoff_pair
+#print axioms Gluing.Partition.part_near
+#print axioms Gluing.Partition.regular_near
+#print axioms Gluing.Partition.Represents.scale
+#print axioms Gluing.Partition.glue
+#print axioms Reference.curvature_potential
+#print axioms Reference.curvature_d_pair
+#print axioms Primitive.equal_at
+#print axioms Primitive.exact_of_charts
+#print axioms Primitive.ExactNear.smoothD
+#print axioms Primitive.DivisibleAt.of_factor
+#print axioms Primitive.DivisibleAt.change
+#print axioms Primitive.DivisibleAt.type_near
+#print axioms Primitive.DivisibleAt.zero
+#print axioms EqualNormRefinement.corrected_frame
+#print axioms EqualNormRefinement.corrected_chart
+#print axioms EqualNormRefinement.original_equation
+#print axioms Primitive.WithOrder.smoothD
+#print axioms EqualNormRefinement.corrected_primitive
+#print axioms Lecture.WeilFrames.chernSection_metric
+#print axioms Lecture.WeilFrames.chernSection_reference
+#print axioms Lecture.WeilFrames.localChange_metric
+#print axioms Primitive.d_one
+#print axioms Primitive.d_power
+#print axioms Primitive.DivisibleAt.derivative
+#print axioms Gluing.Partition.mul_support
+#print axioms Gluing.Partition.exists_inside
+#print axioms EqualNormRefinement.corrected_outside
+#print axioms VersionSeven.primitive_on_thick
+#print axioms VersionSeven.lemma_4_1_from_power
+#print axioms VersionSeven.lemma_4_1_primitive
+#print axioms Kahler.Region.compact_below
+#print axioms Kahler.Region.compact_tail
+#print axioms Kahler.Region.trim
+#print axioms Lecture.OnModel.integrations
+#print axioms Lecture.OnModel.localForms
+#print axioms Lecture.onModel_of_compact
+#print axioms Lecture.CommonModel.compact_tail
+#print axioms Lecture.CommonModel.realize
+#print axioms Lecture.commonModel_of_volume
+#print axioms Lecture.HasLocalForms.uniform
+#print axioms Lecture.CommonModel.radii
+#print axioms VersionSeven.pullback_region
+#print axioms VersionSeven.common_domain
+#print axioms VersionSeven.CommonDomain.read
+#print axioms Lecture.fixed_collar
+#print axioms Lecture.truncate_collar
+#print axioms Lecture.truncate_upper
+#print axioms VersionSeven.localForms_v7
+#print axioms VersionSeven.FixedForms.mass
+#print axioms Lecture.Native.inverse_germ
+#print axioms Lecture.Native.restrict_coordinate
+#print axioms Primitive.ExactNear.chart
+#print axioms Lecture.Native.restrict_smooth
+#print axioms Lecture.Native.restrict_divisible
+#print axioms Lecture.Native.restrict_exact
+#print axioms Lecture.WeilFrames.restrict_chernSection
+#print axioms Lecture.WeilFrames.restrict_primitive
+#print axioms VersionSeven.prepare_over
+#print axioms VersionSeven.localForms_and_mass
+#print axioms VersionSeven.rigidity_local
+#print axioms VersionSeven.failureOrders_iff
+#print axioms VersionSeven.obstruction_local
+#print axioms VersionSeven.theorem_1_3_1_local
+#print axioms VersionSeven.theorem_1_3_1_neighborhood
+#print axioms VersionSeven.map_approach
+#print axioms VersionSeven.smooth_descend
+#print axioms VersionSeven.psh_descend
+#print axioms VersionSeven.theorem_1_3_1_punctured
+#print axioms VersionSeven.FailureOrders.first_failure
+#print axioms VersionSeven.psh_to_open
+#print axioms VersionSeven.local_test
+#print axioms VersionSeven.theorem_1_3_1_on_complement

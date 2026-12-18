@@ -4,7 +4,7 @@ This optional build extends the [mathlib core](../README.md) using ANNS, Oka and
 
 ## Where to start
 
-The declarations live in `DivisorNeighborhoods`. After the [verification build](#reproduce-the-optional-build), start with [VersionSeven.theorem_1_3_1_over](EdgeOverPicard.lean). Its hypotheses use the canonical section of the Cartier bundle, a smooth Hermitian metric near the support and plurisubharmonicity on holomorphic discs. Its conclusion addresses both Picard classes and the prescribed generator at order zero.
+The declarations live in `DivisorNeighborhoods`. After the [verification build](#reproduce-the-optional-build), start with [VersionSeven.theorem_1_3_1_on_complement](ProofV7Statement.lean). Its hypotheses use the canonical section of the Cartier bundle, a smooth Hermitian metric near the support and plurisubharmonicity on holomorphic discs. Its conclusion addresses both Picard classes and the prescribed generator at order zero.
 
 | Question | Lean entry point |
 | --- | --- |
@@ -15,6 +15,8 @@ The declarations live in `DivisorNeighborhoods`. After the [verification build](
 | Which integral vanishes? | [VersionSeven.lemma_4_2_over](EdgeOverMass.lean) proves integrability and vanishing for the unique Kähler measure, using local metrics. [VersionSeven.lemma_4_2_charts](LectureVanishing.lean) gives coordinate integrals. |
 | What identifies the boundary integral? | [VersionSeven.equation_4_3_ANNS](LectureBoundary.lean) treats each positive regular level. [VersionSeven.common_limit_ANNS and equation_4_17_ANNS](LectureLimit.lean) give the limit and its vanishing. |
 | What happens without the rank hypothesis? | [VersionSeven.corollary_4_3_local](OpenCriterion.lean) proves the rank bound, high regular level assertion and a neighborhood basis. [VersionSeven.corollary_4_3_sheaf](LectureSheaf.lean) uses infinite type as in the paper. |
+
+[ProofV7Independent](ProofV7Independent.lean) takes the function on $U\setminus Y$ itself, a Kähler neighborhood and an arbitrary open neighborhood carrying the reference metric. These three neighborhoods are chosen independently. The limit and growth use the neighborhood filter of $Y$ pulled back to the punctured domain. [ProofV7Puncture](ProofV7Puncture.lean) transports the disc condition and the Hessian rank. [ProofV7Final](ProofV7Final.lean) also allows rank at least two just at points arbitrarily close to $Y$ when the function diverges.
 
 ### Geometric hypotheses
 
@@ -38,6 +40,19 @@ $$
 $$
 
 For $k\ge K_*$ the divisor class on $Y_k$ does not lie in this set, so no generator exists even if the flat structure and the reduced generator can vary. For a fixed flat structure and generator $\tau_0$ there is a unique $\ell$ between $1$ and $K_*$ such that a lift exists exactly for $k<\ell$. [OpenTheorem](OpenTheorem.lean) also gives the version using the strict gap of v7. [EdgeOrder](EdgeOrder.lean) compares these bounds. The saving is $2m_{\max}$ for positive integral $b$, and zero otherwise. The ideal exponent in (4.6) is sharp. These bounds on the first failed order need not be sharp.
+
+### Two indices for the first obstruction
+
+[ThickClass](ThickClass.lean) identifies the ANNS Picard class of the restricted line on $(j+1)D$. [ThickLift](ThickLift.lean) and [ThickAdapted](ThickAdapted.lean) lift local units and obtain frames with transition $1\bmod\mathcal I_D^{j+1}$ from a single generator there. [ThickRestrict](ThickRestrict.lean) gives both restrictions in (4.6).
+
+Use the same test in both systems. The first test permits a different unitary flat comparison at each order. The second fixes the comparison and the generating section $\tau_0$ and asks for a generating lift at each order. Write $\ell_Y$ and $\ell_D$ for the first failed **indices** on $Y_k$ and $(j+1)D$ for either test. [ThickOrders](ThickOrders.lean) and [ThickSections](ThickSections.lean) prove
+
+$
+\ell_D\le \ell_Y\le m_{\max}(\ell_D+1)-1,\qquad
+\ell_D\le 2\lceil b+1\rceil .
+$
+
+The last inequality uses the analytic obstruction in [ProofV7Orders](ProofV7Orders.lean). For the second test $\ell_Y\ge1$. Index $\ell_D=0$ tests extension to $D$ itself, which can already be nonreduced. When $m_{\max}=1$, the two indices agree for each test. The two tests need not be identified. [ProofV7Failure](ProofV7Failure.lean) spells out the failed lift and all the lower orders.
 
 ### Local-equation formulation
 
@@ -86,6 +101,7 @@ The sum is over ordered pairs. No simultaneous diagonalization is required. [Tot
 The following imports in the prepared workspace expose the theorem, the normalized coefficients and the boundary argument.
 
 ```lean
+import Bridges.ProofV7Statement
 import Bridges.EdgeRigidity
 import Bridges.LectureCriterion
 import Bridges.LectureLimit
@@ -93,6 +109,14 @@ import Bridges.LectureIdentity
 
 open DivisorNeighborhoods
 
+#check VersionSeven.theorem_1_3_1_on_complement
+#check VersionSeven.theorem_1_3_1_local
+#check VersionSeven.localForms_v7
+#check VersionSeven.localForms_and_mass
+#check VersionSeven.lemma_4_1_primitive
+#check VersionSeven.lemma_4_1_from_power
+#check Lecture.Line.paired_sections
+#check Primitive.WithOrder.smoothD
 #check VersionSeven.theorem_1_3_1_over
 #check VersionSeven.finite_type_near
 #check VersionSeven.obstruction_radial
@@ -169,7 +193,9 @@ $$
 
 ## How the proof obtains the former LocalForms inputs
 
-[Reduction.LocalForms](Reduction.lean) is an intermediate structure. The following theorems construct it, with each geometric choice made in the proof. The main implication in [EdgeOverPicard](EdgeOverPicard.lean) uses [EdgeAbove](EdgeAbove.lean), [EdgeTail](EdgeTail.lean) and [EdgeOpenMass](EdgeOpenMass.lean). It evaluates the uniform band estimates built from those same top coefficients.
+[Reduction.LocalForms](Reduction.lean) is an intermediate structure. The following theorems construct it, with each geometric choice made in the proof. [CollarV7Forms](CollarV7Forms.lean) first fixes an outer collar, an inner compact set and the common integration model, even before the smooth potential is given. For each potential one lower threshold suffices for all the metrics and cutoffs. [CollarV7Read](CollarV7Read.lean) gives the signed identities on **every** compact band. [CollarV7Uniform](CollarV7Uniform.lean) extracts the inequalities from the same local data. [ProofV7Integrals](ProofV7Integrals.lean) and [ProofV7Rigidity](ProofV7Rigidity.lean) use the corrected metric to obtain zero mass and the two pointwise equations above a common level.
+
+The earlier implication in [EdgeOverPicard](EdgeOverPicard.lean) uses [EdgeAbove](EdgeAbove.lean), [EdgeTail](EdgeTail.lean) and [EdgeOpenMass](EdgeOpenMass.lean). It evaluates the uniform band estimates built from those same top coefficients.
 
 | Given | Proved |
 | --- | --- |
@@ -187,6 +213,15 @@ The exact witness is [HasLocalForms](BandRealization.lean). It includes the orie
 | Weight, truncation and support | [FunctionForms](FunctionForms.lean), [TruncatedLevi](TruncatedLevi.lean), [Supports](Supports.lean), [OuterSupport](OuterSupport.lean) and [Levels](Levels.lean) construct the level forms and the compact sets needed by the cutoff argument. Vanishing near the outer boundary suffices. |
 | Length, diagonal frames and moving-band estimates | [KahlerMetric](KahlerMetric.lean), [Pointwise](Pointwise.lean) and [SmallMetric](SmallMetric.lean) give the unit-vector bounds and the two separate choices of eigenframe. [MetricMass](MetricMass.lean) derives the integrated estimates. |
 | Continuity, positivity and rank | [Geometric](Geometric.lean), [LeviRank](LeviRank.lean), [WedgeMass](WedgeMass.lean) and [FluxIntegral](FluxIntegral.lean) obtain continuity from the smooth top coefficient, so the eigenvectors need no continuous selection. The proof first uses a nonnegative integral, allowing infinite mass before applying the estimates. |
+
+### The primitive of Lemma 4.1
+
+[ThickGluing](ThickGluing.lean) takes just one comparison on $qD$ for $q=2\mu+1$. [PrimitiveV7All](PrimitiveV7All.lean) also starts from $Y_k$ with $k+1\ge m_{\max}q$. The metric can be kept unchanged outside a compact set in any prescribed open neighborhood. The primitive construction alone works for every $q\ge1$.
+
+1. [PrimitiveV7Factor](PrimitiveV7Factor.lean) and [PrimitiveV7Choice](PrimitiveV7Choice.lean) compare local potentials. Their antiholomorphic differentials agree on overlaps near $Y$. [PrimitiveV7Patch](PrimitiveV7Patch.lean) glues the forms, so derivatives of a pointwise choice of indices never enter.
+2. [PrimitiveV7Order](PrimitiveV7Order.lean) and [PrimitiveV7Derivative](PrimitiveV7Derivative.lean) give $\eta_q=w^q\beta$ with smooth $\beta$ in each original equation $w$, and $d\eta_q=q w^{q-1}dw\wedge\beta+w^q d\beta$. No submersion condition on $w$ is used.
+3. [PrimitiveV7Chern](PrimitiveV7Chern.lean) and [PrimitiveV7Divisor](PrimitiveV7Divisor.lean) identify the actual Chern form with $(2\pi)^{-1}d(\eta_q+\overline{\eta_q})$ **near** $Y$. The primitive extends with compact support. The identity is local even when the metric is global. [PrimitiveV7Over](PrimitiveV7Over.lean) restricts it by the tangent map of the open inclusion.
+4. [ProofV7Prepared](ProofV7Prepared.lean) gives one corrected metric on the local ANNS line before the reference radius is chosen. The constants may depend on that radius. The transgression of two Chern forms is a separate identity on the whole neighborhood.
 
 ### Local metrics and integration by parts
 
@@ -273,6 +308,6 @@ lake env lean Bridges/Audit.lean
 
 [prepare.py](prepare.py) follows imports, checks the five groups against [sources.json](sources.json) and stages copies in the new workspace. It never runs Lake in an input tree. The optional flags `--third` and `--oka` select separate roots for Chapter III and Oka, respectively. The imported modules must still match the verified sources. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
-The [core audit](../Audit.lean) inspects 38 declarations. The [additional audit](Audit.lean) displays 263 types and inspects the axiom dependencies of 1,172 more declarations. The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Check the hypotheses in the types as well. Lake may replay linter warnings in upstream dependencies.
+The [core audit](../Audit.lean) inspects 38 declarations. The [additional audit](Audit.lean) displays 305 types and inspects the axiom dependencies of 1,288 more declarations. The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Check the hypotheses in the types as well. Lake may replay linter warnings in upstream dependencies.
 
 For an additional kernel check, run `lake env leanchecker -v --fresh Bridges.Audit` in the same verification workspace after the build. This replays the declarations including the imported dependencies. Allow considerably more time than for the two axiom audits.
