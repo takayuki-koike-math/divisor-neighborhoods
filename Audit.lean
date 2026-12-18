@@ -9,6 +9,27 @@ the output of `#print axioms`.
 open DivisorNeighborhoods MeasureTheory Filter
 open scoped ENNReal Topology
 
+#check Trace.DirichletExhaustion.toSmooth
+#check Trace.intersection_of_dirichlet_exhaustions
+#check Gamma.UedaChart.hasBasis
+#check Gamma.lemma_3_1
+#check Gamma.dense_gamma_parameters_v7
+#print axioms Trace.dirichlet_convergence_of_mem_closure
+#print axioms Trace.hessian_subsequence
+#print axioms Trace.DirichletExhaustion.toSmooth
+#print axioms Trace.hessian_nonneg_of_dirichlet_exhaustions
+#print axioms Trace.intersection_of_dirichlet_exhaustions
+#print axioms Gamma.UedaChart.normal_form
+#print axioms Gamma.UedaChart.superlevel_eq
+#print axioms Gamma.UedaChart.disk_eq
+#print axioms Gamma.UedaChart.closure_disk
+#print axioms Gamma.UedaChart.frontier_superlevel
+#print axioms Gamma.UedaChart.hasBasis
+#print axioms Gamma.FiniteTypeData.hasBasis
+#print axioms Gamma.transport_of_fiberCharts
+#print axioms Gamma.lemma_3_1
+#print axioms Gamma.dense_gamma_parameters_v7
+
 #check Trace.intersection_of_local_exhaustions
 #check Gamma.dense_gamma_parameters
 #check Growth.coverType_eq_top
