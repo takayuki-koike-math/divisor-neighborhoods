@@ -33,7 +33,7 @@ variable (L : PointFrames n X E)
 open MeasureTheory Bundle TopologicalSpace
 variable [NormedSpace ℂ E] [IsScalarTower ℝ ℂ E] [MeasurableSpace X] [OpensMeasurableSpace X]
     [IsManifold 𝓘(ℝ,BoxFormStokes.Model n) ∞ X] [T2Space X] [SigmaCompactSpace X]
-    {ν : Measure X} [IsFiniteMeasure ν]
+    {ν : Measure X} [IsFiniteMeasureOnCompacts ν]
     {ι : Type} [Fintype ι] [DecidableEq ι]
     (b : X → E ≃ₗ[ℂ] (ι → ℂ))
 

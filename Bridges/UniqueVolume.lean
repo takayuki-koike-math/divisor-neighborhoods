@@ -53,8 +53,7 @@ theorem continuous_volume (hp : Continuous p) (hk : k.IsKahler) (m : ℕ) (i : A
   apply ((U.frames C).chart_continuous (U.d_volume C hp hk m) i).congr
   exact fun y hy => (U.coefficient_eq C _ _ hy).symm
 
-theorem volume_pos [T2Space X] [LocallyCompactSpace X] [OpensMeasurableSpace X]
-    [IsFiniteMeasure ν] [ν.IsOpenPosMeasure]
+theorem volume_pos [T2Space X] [LocallyCompactSpace X]
     (hd : 2 * Module.finrank ℂ E = n+1) (hp : Continuous p) (hk : k.IsKahler)
     (hv : U.HasVolume C k ν) (i : A) (y : Box n) (hy : y ∈ (c i).target) :
     0 < (topIn p c (volumeField k p (Module.finrank ℂ E)) i y).re := by

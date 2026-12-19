@@ -84,7 +84,7 @@ theorem lift_ddc {f : M → ℝ} (hf : Regular E p f) :
   exact (U.scalar_closed C hp hf).second.dx
 
 variable [MeasurableSpace X] [OpensMeasurableSpace X] [T2Space X] [SigmaCompactSpace X]
-    [IsManifold 𝓘(ℝ,BoxFormStokes.Model n) ∞ X] {ν : Measure X} [IsFiniteMeasure ν]
+    [IsManifold 𝓘(ℝ,BoxFormStokes.Model n) ∞ X] {ν : Measure X} [IsFiniteMeasureOnCompacts ν]
 
 /-- The local volume convention depends only on the real dimension,
 the background form and the real atlas. -/
@@ -101,7 +101,7 @@ theorem reference_closed (b : E ≃ₗ[ℂ] (ι → ℂ)) :
   exact U.d_volume C hp hk _
 
 omit [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) ∞ M] [OpensMeasurableSpace X] [T2Space X]
-    [SigmaCompactSpace X] [IsManifold 𝓘(ℝ,BoxFormStokes.Model n) ∞ X] [IsFiniteMeasure ν] in
+    [SigmaCompactSpace X] [IsManifold 𝓘(ℝ,BoxFormStokes.Model n) ∞ X] [IsFiniteMeasureOnCompacts ν] in
 theorem reference_volume (b : E ≃ₗ[ℂ] (ι → ℂ)) (hd : 2 * Fintype.card ι = n+1)
     (hν : U.HasVolume C k ν) :
     VolumeCharts c volume ν ((U.frames C).coefficient c (PointFrames.reference (coframes k b p))) := by

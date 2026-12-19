@@ -23,7 +23,7 @@ variable {E X A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace X] [ChartedSpace E X] [MeasurableSpace X]
     [OpensMeasurableSpace X] [IsManifold 𝓘(ℝ,E) ∞ X] [T2Space X] [SigmaCompactSpace X]
     {c : A → OpenPartialHomeomorph X E} {μ : Measure E}
-    {ν : Measure X} [IsFiniteMeasure ν] {v : A → E → ℂ}
+    {ν : Measure X} [IsFiniteMeasureOnCompacts ν] {v : A → E → ℂ}
 
 /-- Local expression of the measure in the coordinates of the cover. -/
 def VolumeCharts (c : A → OpenPartialHomeomorph X E) (μ : Measure E)
@@ -31,8 +31,7 @@ def VolumeCharts (c : A → OpenPartialHomeomorph X E) (μ : Measure E)
   ∀ (i : A) (u : X → ℂ), Continuous u → HasCompactSupport u → tsupport u ⊆ (c i).source →
     (∫ x, u x ∂ν) = ∫ y in (c i).target, u ((c i).symm y) * v i y ∂μ
 
-omit [IsFiniteMeasure ν] in
-theorem VolumeCharts.compute [IsFiniteMeasureOnCompacts ν] (h : VolumeCharts c μ ν v) (C : OrientedCover c)
+theorem VolumeCharts.compute (h : VolumeCharts c μ ν v) (C : OrientedCover c)
     (K : Compacts X) (f : A → E → ℂ) (u : X → ℂ)
     (hu : Continuous u) (hs : ∀ x ∉ K, u x = 0)
     (he : ∀ i y, y ∈ (c i).target → f i y = u ((c i).symm y) * v i y) :
@@ -79,4 +78,3 @@ theorem VolumeCharts.compare (h : VolumeCharts c μ ν v) (C : OrientedCover c)
     (congrArg Complex.re (h.compute C K f u hu hs he))
 
 end DivisorNeighborhoods.Kahler
-
