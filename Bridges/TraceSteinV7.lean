@@ -1,7 +1,7 @@
 module
 
-public import Bridges.TraceBoundsV7
-public import Bridges.TraceTransportV7
+public import Bridges.TraceEllipticV7
+public import Bridges.TraceVolumeV7
 
 /-!
 # Theorem 1.1 from the local hypotheses of Section 2
@@ -24,16 +24,6 @@ variable {n : ℕ} {X : Type} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
     (Ω : TopologicalSpace.Opens X) {A : Atlas Ω} (h : A.Pure n)
     {B : Type*} [NormedAddCommGroup B] [InnerProductSpace ℝ B]
-
-/-- Local conclusion of the interior regularity theorem cited in
-Lemma 2.1. Neither a global choice of values nor consistency of
-representatives on overlaps is requested. -/
-def LocalInteriorRegularity (S : Submodule ℝ (Lp ℝ 2 μ × B)) : Prop :=
-  letI := h.charted
-  ∀ b, (∃ f, SmoothRepresentative μ Ω h b f) →
-    ∀ u, WeakPoisson S b u → ∀ x : Ω, ∃ (U : Set Ω) (g : Ω → ℝ),
-      IsOpen U ∧ x ∈ U ∧ ContMDiffOn 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g U ∧
-      ∀ᵐ y ∂μ, ∀ hy : y ∈ Ω, (⟨y,hy⟩ : Ω) ∈ U → u.1 y = g ⟨y,hy⟩
 
 omit [OpensMeasurableSpace X] [IsFiniteMeasureOnCompacts μ] in
 theorem LocalInteriorRegularity.global [T2Space X] [SecondCountableTopology X]
@@ -139,14 +129,15 @@ variable [FiniteDimensional ℝ Z]
 The ambient frame and compact Stokes give all the cutoff operators.
 Demailly I (6.18) supplies the strictly plurisubharmonic exhaustions.
 ANNS III.2.99 constructs the local divisor integrals from sources for
-the active components. First-order chart data give the mixed
-derivative identity and horizontal tests. The error operators
+the active components. The real atlas volume determines the metric
+and volume in every test chart. ANNS I.8.40 gives interior regularity
+from the coordinate expression on smooth tests. The error operators
 of Lemma 2.2 are measurable and bounded by the local frame argument. -/
 theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
     (hF : ∀ x, Function.Bijective (F.frame x)) (hn : 2 ≤ n)
     (hpc : SmoothPoincare μ F.grad) (hc : IsConnected (Ω : Set X))
     (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty)
-    (hr : LocalInteriorRegularity μ Ω h (dirichletGraph μ F.grad Ω))
+    (hr : LocalEllipticCharts μ Ω h mX)
     (hk : IsCompact Y) (hy : IsConnected Y) (cover : ∀ x : Ω, ∃ i, x ∈ U i)
     (J : Submodule ℝ (Ω → Piece (H n) 2)) (d : J →ₗ[ℝ] D)
     (hinj : Function.Injective d) (hT : Continuous T)
@@ -182,7 +173,7 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, Nonempty (PL.MetricData (PL.frame h e i) κ.toBackground ν),
+    ∀ _hdiv : ∀ i, (PL.frame h e i).MeasurableCharts ∧ (PL.frame h e i).Sources,
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame h e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
@@ -226,13 +217,17 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
   obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,hdegree,hder,hconj,htop⟩ :=
     theorem_1_1_of_kahler (Energy := fun j => ↥(localGradients F.grad (O j)))
       μ Ω h F.grad M C hn hpc hc hkΩ he
-      (hr.global μ Ω h) hk hy cover J d
+      ((LocalEllipticCharts.regularity μ Ω h F hr).global μ Ω h) hk hy cover J d
       hinj hT hw w j₀ ht e κ N hd hv pair lift
   refine ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
   intro hdiv
+  let : BorelSpace Ω := PL.borel_of_charts cover (PL.frame h e) (fun i => (hdiv i).1)
+  have hdim : 2 * n = r+1 := by simpa only [Fintype.card_fin] using hd
   obtain ⟨TD,hact,pl⟩ := PL.divisor h cover e g m N κ.isKahler hv R₀ hR hK
     (fun x hx => (hout x hx).1) (fun i => by
-      obtain ⟨D⟩ := hdiv i
+      let D : PL.MetricData (PL.frame h e i) κ.toBackground ν :=
+        ⟨PL.Patch.metricChart (PL.frame_compatible h e i) κ.toBackground C N
+          κ.isKahler hdim hv,(hdiv i).2⟩
       obtain ⟨F⟩ := PL.MetricData.forms m N hder hconj (PL.frame_compatible h e i) D
       exact ⟨(F.testData hdegree).localData⟩)
   obtain ⟨t,htest,heq⟩ :=
