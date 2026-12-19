@@ -5,6 +5,12 @@ import Bridges.TraceMetricV7
 import Bridges.GammaV7
 import Bridges.GrowthV7
 import Bridges.TraceEqualityV7
+import Bridges.TraceLogV7
+import Bridges.TraceStokesV7
+import Bridges.TracePoissonV7
+import Bridges.GammaNormalV7
+import Bridges.CurveInputV7
+import Bridges.TraceConclusionV7
 import Bridges.GammaStabilityV7
 import Bridges.CurveChartsV7
 import Bridges.LectureFirstTransfer
@@ -14,6 +20,88 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.sectionLog_poles
+#check Trace.unit_equation
+#check Trace.sectionLog_psh
+#check Trace.sectionLog_pluriharmonic
+#check Kahler.Domain.closed_curvature
+#check Kahler.Domain.realize_curvature
+#check Kahler.Model.d_omega_power
+#check Kahler.Model.curvature_pairings
+#check Trace.wedge_integral
+#check Trace.equation_2_9
+#check Trace.exists_regular_domain
+#check Trace.poincare_closure
+#check Trace.gradient_antilipschitz
+#check Trace.weak_poisson_of_poincare
+#check Trace.test_memLp
+#check Trace.poincare_zero_extension
+#check Trace.lemma_2_1_v7
+#check Trace.test_inner
+#check Trace.weak_poisson_iff_tests
+#check Trace.weak_poisson_iff_integral
+#check Trace.lemma_2_1_integral
+#check Trace.SmoothRepresentative.smul
+#check Trace.smooth_poisson
+#check Trace.theorem_1_1_of_poisson
+#check Trace.theorem_1_1_of_currents
+#check Gamma.normal_quadratic
+#check Gamma.NormalTube.smooth_extension
+#check Gamma.NormalTube.increasing
+#check Gamma.NormalTube.normalized
+#check Gamma.TubularPotential.strictPotential
+#check Gamma.theorem_1_2_of_tubular_potential
+#check VersionSeven.UedaUpper.toOrder
+#check VersionSeven.UedaLower.toOrder
+#check VersionSeven.lift_zero
+#check VersionSeven.liftFails_mono
+#check VersionSeven.comparisonType_succ_iff
+#check VersionSeven.finite_comparison_succ
+#check VersionSeven.curveExponents_metric
+#check VersionSeven.theorem_1_3_2_local_v7
+#check VersionSeven.theorem_1_3_2_from_flat_v7
+
+#print axioms Trace.sectionLog_poles
+#print axioms Trace.unit_equation
+#print axioms Trace.sectionLog_psh
+#print axioms Trace.sectionLog_pluriharmonic
+#print axioms Kahler.Domain.closed_curvature
+#print axioms Kahler.Domain.realize_curvature
+#print axioms Kahler.Model.d_omega_power
+#print axioms Kahler.Model.curvature_pairings
+#print axioms Trace.wedge_integral
+#print axioms Trace.equation_2_9
+#print axioms Trace.exists_regular_domain
+#print axioms Trace.poincare_closure
+#print axioms Trace.gradient_antilipschitz
+#print axioms Trace.weak_poisson_of_poincare
+#print axioms Trace.test_memLp
+#print axioms Trace.poincare_zero_extension
+#print axioms Trace.lemma_2_1_v7
+#print axioms Trace.test_inner
+#print axioms Trace.weak_poisson_iff_tests
+#print axioms Trace.weak_poisson_iff_integral
+#print axioms Trace.lemma_2_1_integral
+#print axioms Trace.SmoothRepresentative.smul
+#print axioms Trace.smooth_poisson
+#print axioms Trace.theorem_1_1_of_poisson
+#print axioms Trace.theorem_1_1_of_currents
+#print axioms Gamma.normal_quadratic
+#print axioms Gamma.NormalTube.smooth_extension
+#print axioms Gamma.NormalTube.increasing
+#print axioms Gamma.NormalTube.normalized
+#print axioms Gamma.TubularPotential.strictPotential
+#print axioms Gamma.theorem_1_2_of_tubular_potential
+#print axioms VersionSeven.UedaUpper.toOrder
+#print axioms VersionSeven.UedaLower.toOrder
+#print axioms VersionSeven.lift_zero
+#print axioms VersionSeven.liftFails_mono
+#print axioms VersionSeven.comparisonType_succ_iff
+#print axioms VersionSeven.finite_comparison_succ
+#print axioms VersionSeven.curveExponents_metric
+#print axioms VersionSeven.theorem_1_3_2_local_v7
+#print axioms VersionSeven.theorem_1_3_2_from_flat_v7
 
 #check Trace.LocalDirichlet.representative
 #check Trace.local_representatives
