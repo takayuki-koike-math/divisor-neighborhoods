@@ -11,6 +11,12 @@ import Bridges.TracePoissonV7
 import Bridges.GammaNormalV7
 import Bridges.CurveInputV7
 import Bridges.TraceConclusionV7
+import Bridges.TraceBoundaryV7
+import Bridges.TraceSmoothV7
+import Bridges.TracePartitionV7
+import Bridges.TraceKahlerV7
+import Bridges.GammaMotionV7
+import Bridges.CurveGeometryV7
 import Bridges.GammaStabilityV7
 import Bridges.CurveChartsV7
 import Bridges.LectureFirstTransfer
@@ -20,6 +26,100 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.dirichlet_boundary_jet
+#check Trace.dirichlet_boundary_sign
+#check Trace.dirichlet_primitive
+#check Trace.weighted_dirichlet_stokes
+#check Trace.BoundaryDensity.nonneg
+#check Trace.SmoothDirichlet.estimates
+#check Trace.equation_2_4
+#check Trace.tests_eventually_inside
+#check Trace.dense_dirichlet_exhaustion
+#check Trace.LocalDirichlet.of_boundary
+#check Trace.curvatureTrace_smooth
+#check Trace.trace_difference
+#check Trace.extendScalar_integral
+#check Trace.finite_volume
+#check Trace.mixed_of_L2
+#check Trace.local_weights
+#check Trace.LocalWeights.cancellation
+#check Trace.LocalWeights.root_on
+#check Trace.LocalWeights.product_mem
+#check Trace.LocalWeights.weight_ae
+#check Trace.LocalWeights.weight_symmetric
+#check Trace.LocalWeights.weight_squares
+#check Trace.BoundaryExhaustion.dirichlet
+#check Trace.BoundaryExhaustion.weighted_rhs
+#check Trace.theorem_1_1_of_kahler
+#check Gamma.SmoothTube.variation
+#check Gamma.SmoothTube.toNormalTube
+#check Gamma.SmoothTubularPotential.toTubularPotential
+#check Gamma.MovingCoordinates.movingLevi
+#check Gamma.ClosedTubes.continuous_normSq
+#check Gamma.ClosedTubes.nonneg_normSq
+#check Gamma.ClosedTubes.rescale
+#check Gamma.ClosedTubes.zero_set
+#check Gamma.ClosedTubes.continuous_radius
+#check Gamma.ClosedTubes.nonneg_radius
+#check Gamma.ClosedTubes.compact_radius
+#check Gamma.JointTransport.smoothFiberCharts
+#check Gamma.theorem_1_2_of_joint_transport
+#check VersionSeven.curve_coordinate_factor
+#check VersionSeven.transverse_of_submanifold
+#check VersionSeven.curve_equation_regular
+#check VersionSeven.smoothReduced_of_submanifold
+#check VersionSeven.surface_metric
+#check VersionSeven.theorem_1_3_2_submanifold_v7
+#check VersionSeven.flatExtension
+#check VersionSeven.theorem_1_3_2_of_retraction_v7
+
+#print axioms Trace.dirichlet_boundary_jet
+#print axioms Trace.dirichlet_boundary_sign
+#print axioms Trace.dirichlet_primitive
+#print axioms Trace.weighted_dirichlet_stokes
+#print axioms Trace.BoundaryDensity.nonneg
+#print axioms Trace.SmoothDirichlet.estimates
+#print axioms Trace.equation_2_4
+#print axioms Trace.tests_eventually_inside
+#print axioms Trace.dense_dirichlet_exhaustion
+#print axioms Trace.LocalDirichlet.of_boundary
+#print axioms Trace.curvatureTrace_smooth
+#print axioms Trace.trace_difference
+#print axioms Trace.extendScalar_integral
+#print axioms Trace.finite_volume
+#print axioms Trace.mixed_of_L2
+#print axioms Trace.local_weights
+#print axioms Trace.LocalWeights.cancellation
+#print axioms Trace.LocalWeights.root_on
+#print axioms Trace.LocalWeights.product_mem
+#print axioms Trace.LocalWeights.weight_ae
+#print axioms Trace.LocalWeights.weight_symmetric
+#print axioms Trace.LocalWeights.weight_squares
+#print axioms Trace.BoundaryExhaustion.dirichlet
+#print axioms Trace.BoundaryExhaustion.weighted_rhs
+#print axioms Trace.theorem_1_1_of_kahler
+#print axioms Gamma.SmoothTube.variation
+#print axioms Gamma.SmoothTube.toNormalTube
+#print axioms Gamma.SmoothTubularPotential.toTubularPotential
+#print axioms Gamma.MovingCoordinates.movingLevi
+#print axioms Gamma.ClosedTubes.continuous_normSq
+#print axioms Gamma.ClosedTubes.nonneg_normSq
+#print axioms Gamma.ClosedTubes.rescale
+#print axioms Gamma.ClosedTubes.zero_set
+#print axioms Gamma.ClosedTubes.continuous_radius
+#print axioms Gamma.ClosedTubes.nonneg_radius
+#print axioms Gamma.ClosedTubes.compact_radius
+#print axioms Gamma.JointTransport.smoothFiberCharts
+#print axioms Gamma.theorem_1_2_of_joint_transport
+#print axioms VersionSeven.curve_coordinate_factor
+#print axioms VersionSeven.transverse_of_submanifold
+#print axioms VersionSeven.curve_equation_regular
+#print axioms VersionSeven.smoothReduced_of_submanifold
+#print axioms VersionSeven.surface_metric
+#print axioms VersionSeven.theorem_1_3_2_submanifold_v7
+#print axioms VersionSeven.flatExtension
+#print axioms VersionSeven.theorem_1_3_2_of_retraction_v7
 
 #check Trace.sectionLog_poles
 #check Trace.unit_equation
