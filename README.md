@@ -43,11 +43,11 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 ## What remains conditional
 
-**Theorem 1.1.** [Trace](DivisorNeighborhoods/Trace.lean) derives the convergence previously supplied in `SmoothExhaustion`. The [metric argument](Bridges/TraceMetricV7.lean) and [regular sublevels](Bridges/TraceV7.lean) give a Levi-flat neighborhood basis in the equality case. Constructing the Sobolev spaces and exhaustions, proving the analytic estimates and integral identities on the manifold, and establishing the remaining flatness and plurisubharmonicity assertions are separate steps. See the [detailed assumptions](Bridges/README.md#theorem-11).
+**Theorem 1.1.** [The combined statement](Bridges/TraceConclusionV7.lean) derives (2.9), constructs the weak Poisson solution, and proves the sign, the equivalence with unitary flatness and the Levi-flat neighborhood basis. At equality the logarithm of the squared norm is plurisubharmonic across the divisor and pluriharmonic off it. The proof still takes the current formula (2.8), geometric interpretations of the integral and Hilbert spaces, smooth-domain Poincaré and regularity results, and local Dirichlet data. See the [detailed assumptions](Bridges/README.md#theorem-11).
 
-**Theorem 1.2.** The existence of arbitrarily small domains with connected boundary is derived from normal coordinates and a strict Levi sign. [GammaV7](Bridges/GammaV7.lean) obtains this sign from Ueda's strictly plurisubharmonic potential. The construction of the family and the normal coordinates, persistence of strict pseudoconcavity in nearby fibers and the cited classification results remain inputs.
+**Theorem 1.2.** [The tubular calculation](Bridges/GammaNormalV7.lean) derives the normalized radius from the local potential in Lemma 3.1. [Boundary stability](Bridges/GammaStabilityV7.lean) uses continuity of derivatives and Levi forms under the local identifications. The family, its smooth variation, ordinary tubular coordinates with transverse rays, the potential and the cited classification results remain inputs.
 
-**Theorem 1.3(2).** [GrowthV7](Bridges/GrowthV7.lean) computes the infimum for the first failure of the comparison section to lift. It uses part (1), [distance comparison](Bridges/DistanceV7.lean) in adapted charts and Ueda's two finite type growth results. The identification with classical Ueda type for a smooth curve is still external.
+**Theorem 1.3(2).** [The curve argument](Bridges/CurveInputV7.lean) obtains the generating section and reference metric, locates the first failed lift and uses [adapted charts and distance estimates](Bridges/CurveChartsV7.lean). It uses the flat extension with its isomorphism on the curve, the geometric hypotheses and Ueda's two local results at finite type. The identification with classical Ueda type is still external.
 
 ---
 
