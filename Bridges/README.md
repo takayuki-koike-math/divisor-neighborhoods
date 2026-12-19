@@ -75,12 +75,24 @@ relative to the Kähler volume. The corresponding operators are extended by zero
 
 [TraceVolumeV7](TraceVolumeV7.lean) proves the patch identities for (2.8). Polarization in the complex chart gives the Hermitian matrix $A$ of the metric. Evaluating the top power in an ordered real frame gives $2^n\det A$. The real volume formula and compactly supported tests identify the measure with this density in the complex chart. This constructs `PL.MetricChart` for each patch. The measurable inverses of the real charts for Lemma 2.1 give the Borel structure on the domain by `LocalOperatorCharts.borel`. This also proves measurability of the complex charts.
 
-[TraceSteinV7](TraceSteinV7.lean) glues local smooth representatives of the weak solution on a countable subcover by a smooth partition of unity. `Trace.theorem_1_1_of_local_pseudoconvexity` uses the constructions above for the sign, the equality criterion, a Levi-flat basis in the equality case, and the assertions for every smooth flat metric. The following inputs remain.
+[TraceSteinV7](TraceSteinV7.lean) glues local smooth representatives of the weak solution on a countable subcover by a smooth partition of unity. `Trace.theorem_1_1_of_local_pseudoconvexity` uses the constructions above for the sign, the equality criterion, a Levi-flat basis in the equality case, and the assertions for every smooth flat metric.
+
+### Tensor integrals and the limit in Lemma 2.3
+
+[TraceTensorV7](TraceTensorV7.lean) reads a real $(1,1)$-form with matrix $A$ as $G^{-1/2} A G^{-1/2}$ in a chart with Kähler matrix $G$. It uses `ANNS.OrderedEigenvalues.relativeMatrix`, its continuity and its Hermitian symmetry. The coframe identities of (2.2) and the transformation of the volume form show that the trace and the real inner product agree in overlapping charts. The curvature of the reference metric and $dd^c f$ of a smooth function both belong to the space of continuous forms used here.
+
+[TraceTensorSpaceV7](TraceTensorSpaceV7.lean) uses one measurable choice of charts for all the forms. It refines a countable cover by balls with null frontier so that the chart is fixed on open pieces covering almost every point. Real forms map injectively into measurable matrix fields modulo equality almost everywhere. The ambient Hilbert space is the real $L^2$ space of complex matrix entries. Compact support gives an $L^2$ representative of the curvature. The proof supplies `GeometricPairing`, the continuity of contraction and the identities for multiplication by $\sqrt{\varphi_j}$. The embedding of continuous forms requires no prior $L^2$ bound on $dd^c f$.
+
+[TraceTensorLevelsV7](TraceTensorLevelsV7.lean) glues local smooth extensions up to the boundary to compute the Hessian on $U_k$. It then extends **the Hessian** by zero. `Trace.Tensor.Reader.realize` constructs $A_k$ in $L^2$, proves $\Lambda_\omega A_k=\mathbf 1_{U_k} F/(4\pi)$ from the interior equation, and expresses the two norm differences as the integrals of $(dd^c u_k)^2\wedge B_\omega$ with weights $1$ and $\varphi_j$.
+
+[TraceTensorTestsV7](TraceTensorTestsV7.lean) passes from integration by parts on the finite sublevels to the test system of `SteinData`. On a fixed chart piece in $\{\varphi_j\ne 0\}\cap\Omega$, scalar smooth compactly supported tests times constant matrices detect equality almost everywhere. The exterior part of a putative limit is tested against itself. This proves the weighted identification needed in v7. No assertion about the unweighted limit away from the support of the cutoff is required.
+
+[`Trace.theorem_1_1_of_tensor_tests`](TraceTensorProofV7.lean) applies these constructions to the preceding theorem. The remaining inputs include the following.
 
 - For (2.8), the ANNS integration sources for components of nonzero multiplicity.
-- The ambient volume and calculus, the tensor space and its trace, compatibility with weights, the geometric pairing, the curvature lift and the distributional identifications.
+- The ambient volume and calculus, with the Borel measurable structure on the ambient manifold for the $L^2$ and distribution theorems.
 - For Lemma 2.1, the smooth-domain Poincaré estimate and the local coordinate data in `LocalOperatorCharts`. These include compatible smooth real charts with measurable inverses, a smooth density $\rho$ positive at the center with its change of variables, smooth coefficients $a^{ij}$ positive definite at the center, and $\sum_{i,j}\partial_i(a^{ij}\partial_j v)=\rho\Delta_\omega v$ on ambient tests.
-- For Lemmas 2.2 and 2.3, boundary regularity, Stokes formulas and test identifications for smooth approximants. The regular domains and the Stein exhaustion are constructed in Lean.
+- For Lemmas 2.2 and 2.3, `Trace.Tensor.Solutions` supplies smooth representatives up to the boundary for the finite problems, the classical trace equation on the interior and `SublevelStokes` for the two integrals and the error. For each local test, integration by parts must still give a common continuous functional of the gradients for the cut solution and the smooth approximants once the test support lies inside the sublevel. The identification of the weighted weak limit is proved from these data.
 
 ## Theorem 1.2
 
@@ -181,7 +193,7 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The ANNS v0.62.0 
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS v0.62.0](https://github.com/takayuki-koike-math/anns-lean/tree/44dafc47b780bcb7eaf4807329a0874addb45e1d) including I.8.40 and III.2.99 | 732 + 1,263 from Chapter III |
+| `--anns` | [ANNS v0.62.0](https://github.com/takayuki-koike-math/anns-lean/tree/44dafc47b780bcb7eaf4807329a0874addb45e1d) including OrderedEigenvalues, I.8.40 and III.2.99 | 735 + 1,263 from Chapter III |
 | `--oka` (defaults to `--anns`) | [Oka in ANNS v0.62.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.62.0/Oka) | 974 |
 | `--ueda` | [Ueda at 93f9337](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
 

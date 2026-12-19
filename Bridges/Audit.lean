@@ -18,6 +18,7 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.TraceTensorProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -172,6 +173,22 @@ open DivisorNeighborhoods
 #check Trace.local_load
 #check Trace.CutoffOperators.exhaustion
 #check Trace.theorem_1_1_of_local_pseudoconvexity
+#check Trace.Tensor.contract_normalize
+#check Trace.Tensor.inner_normalize
+#check Trace.Tensor.normalize_inj
+#check Trace.Tensor.levi_mem
+#check Trace.Tensor.curvature_mem
+#check Trace.Tensor.reader_exists
+#check Trace.Tensor.Reader.injective
+#check Trace.Tensor.Reader.lift
+#check Trace.Tensor.trace_weight
+#check Trace.Tensor.Reader.pairing
+#check Trace.Tensor.Reader.identify
+#check Trace.Tensor.Sublevels.toSteinData
+#check Trace.Tensor.SmoothUpTo.form
+#check Trace.Tensor.Reader.realize
+#check Trace.Tensor.Solutions.toSublevels
+#check Trace.theorem_1_1_of_tensor_tests
 #check Gamma.LineTube.transverse
 #check Gamma.SquareCurve.geometry
 #check Gamma.torsionNormal_iff
@@ -643,6 +660,37 @@ open DivisorNeighborhoods
 #print axioms VersionSeven.comparisonType_eq_curveSystemType
 #print axioms VersionSeven.theorem_1_3_2_system_v7
 #print axioms Trace.theorem_1_1_of_local_pseudoconvexity
+#print axioms Trace.Tensor.contract_normalize
+#print axioms Trace.Tensor.inner_normalize
+#print axioms Trace.Tensor.normalize_inj
+#print axioms Trace.Tensor.levi_mem
+#print axioms Trace.Tensor.curvature_mem
+#print axioms Trace.Tensor.readAt_cont
+#print axioms Trace.Tensor.readAt_contract
+#print axioms Trace.Tensor.readAt_inner
+#print axioms Trace.Tensor.readAt_zero
+#print axioms Trace.Tensor.reader_exists
+#print axioms Trace.Tensor.Reader.norm_continuous
+#print axioms Trace.Tensor.Reader.extend_measurable
+#print axioms Trace.Tensor.Reader.field_ae
+#print axioms Trace.Tensor.Reader.injective
+#print axioms Trace.Tensor.Reader.lift
+#print axioms Trace.Tensor.trace_cont
+#print axioms Trace.Tensor.trace_ae
+#print axioms Trace.Tensor.root_measurable
+#print axioms Trace.Tensor.weight_mem
+#print axioms Trace.Tensor.weight_ae
+#print axioms Trace.Tensor.weight_symm
+#print axioms Trace.Tensor.trace_weight
+#print axioms Trace.Tensor.localWeight_ae
+#print axioms Trace.Tensor.Reader.pairing
+#print axioms Trace.Tensor.Reader.extend_continuous
+#print axioms Trace.Tensor.Reader.identify
+#print axioms Trace.Tensor.Sublevels.toSteinData
+#print axioms Trace.Tensor.SmoothUpTo.form
+#print axioms Trace.Tensor.Reader.realize
+#print axioms Trace.Tensor.Solutions.toSublevels
+#print axioms Trace.theorem_1_1_of_tensor_tests
 #print axioms Gamma.foot
 #print axioms Gamma.ray
 #print axioms Gamma.NormalFrames.continuous_foot
