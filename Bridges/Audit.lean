@@ -22,6 +22,7 @@ import Bridges.TraceTensorProofV7
 import Bridges.TraceBoundaryProofV7
 import Bridges.TraceStokesProofV7
 import Bridges.TraceAmbientProofV7
+import Bridges.TraceRestrictionProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -206,6 +207,16 @@ open DivisorNeighborhoods
 #check Trace.Tensor.OrientedLevel.reads
 #check Trace.Tensor.level_charts
 #check Trace.theorem_1_1_of_ambient_volume
+#check Trace.OnOpen.restrict_form
+#check Trace.OnOpen.oriented
+#check Trace.OnOpen.restrict_tests
+#check Trace.OnOpen.restrict_volume
+#check Trace.OnOpen.restriction
+#check Trace.OnOpen.operator_volume
+#check Trace.OnOpen.density_spec
+#check Trace.OnOpen.CoordinateDivergence
+#check Trace.OnOpen.operator_charts
+#check Trace.theorem_1_1_of_restriction
 #check Trace.Faces.Charts.stokes
 #check Trace.Tensor.LevelCharts.integration
 #check Gamma.LineTube.transverse
@@ -778,6 +789,35 @@ open DivisorNeighborhoods
 #print axioms Trace.Tensor.top_turn
 #print axioms Trace.Tensor.level_charts
 #print axioms Trace.theorem_1_1_of_ambient_volume
+#print axioms Trace.OnOpen.pure
+#print axioms Trace.OnOpen.forward
+#print axioms Trace.OnOpen.inverse
+#print axioms Trace.OnOpen.change_eq
+#print axioms Trace.OnOpen.coordinate_eq
+#print axioms Trace.OnOpen.coordinate_germ
+#print axioms Trace.OnOpen.at_center
+#print axioms Trace.OnOpen.isKahlerSection
+#print axioms Trace.OnOpen.inclusion_germ
+#print axioms Trace.OnOpen.restrict_form
+#print axioms Trace.OnOpen.real_inverse
+#print axioms Trace.OnOpen.target_iff
+#print axioms Trace.OnOpen.oriented
+#print axioms Trace.OnOpen.restrict_tests
+#print axioms Trace.OnOpen.patch_germ
+#print axioms Trace.OnOpen.restrict_domain
+#print axioms Trace.OnOpen.top_eq
+#print axioms Trace.OnOpen.restrict_volume
+#print axioms Trace.OnOpen.restriction
+#print axioms Trace.OnOpen.back_eq
+#print axioms Trace.OnOpen.back_val
+#print axioms Trace.OnOpen.measurable_back
+#print axioms Trace.OnOpen.operator_volume
+#print axioms Trace.OnOpen.coord_smooth
+#print axioms Trace.OnOpen.inverse_smooth
+#print axioms Trace.OnOpen.density_spec
+#print axioms Trace.OnOpen.density_smooth
+#print axioms Trace.OnOpen.operator_charts
+#print axioms Trace.theorem_1_1_of_restriction
 #print axioms Trace.Faces.exists_measure
 #print axioms Trace.Faces.Charts.stokes
 #print axioms Trace.Tensor.capped_continuous
