@@ -142,11 +142,11 @@ theorem metricLog_test (ht : LocallyIntegrable (metricLog cover e g) ν)
 
 /-- On a trivializing open the logarithm differs from log |w|² by
 minus the smooth weight. Use a cutoff only for that smooth summand. -/
-theorem equation_2_8_frame (TD : m.B →+ ℝ) (pl : LocalPL m TD e)
+theorem equation_2_8_frame_integral (hy : ∀ᵐ x ∂ν, x ∉ Y)
     (A : m.B) (ha : ∀ x, m.ev x A = put (g.curvature cover x))
     (ht : LocallyIntegrable (metricLog cover e g) ν)
     {i : I} (v : m.B) (hk : IsCompact (m.rep.support v)) (hi : m.rep.support v ⊆ U i) :
-    TD v - m.rep.functional (A * v) =
+    (∫ x, Real.log (‖e.w i x‖ ^ 2) * m.coeff (m.D.ddc v) x ∂ν) - m.rep.functional (A * v) =
       ∫ x, metricLog cover e g x * m.coeff (m.D.ddc v) x ∂ν := by
   obtain ⟨f,hf,he⟩ := extend_frame_weight g hk hi
   have heq : A * v = m.D.ddc (m.lift f) * v := by
@@ -170,11 +170,11 @@ theorem equation_2_8_frame (TD : m.B →+ ℝ) (pl : LocalPL m TD e)
   have hint : Integrable (m.coeff (m.lift f * z)) ν :=
     (m.continuous _).integrable_of_hasCompactSupport
       (hprod.of_isClosed_subset (isClosed_tsupport _) (m.support_coeff _))
-  rw [hid,sub_eq_iff_eq_add,pl.formula i v hk hi]
+  rw [hid,sub_eq_iff_eq_add]
   change _ = (∫ x, metricLog cover e g x * m.coeff z x ∂ν) + _
   rw [← integral_add (metricLog_test cover e g m ht v hk) hint]
   apply integral_congr_ae
-  filter_upwards [pl.negligible] with x hx
+  filter_upwards [hy] with x hx
   change _ * m.coeff z x = _ * _ + m.coeff (m.lift f * z) x
   rw [m.lift_mul hf,id_eq]
   by_cases hv : x ∈ m.rep.support v
@@ -183,6 +183,17 @@ theorem equation_2_8_frame (TD : m.B →+ ℝ) (pl : LocalPL m TD e)
   · have he' : m.coeff z x = 0 := by
       rw [Kahler.Model.coeff,outside_support m (mt (@hsub x) hv),map_zero,Complex.zero_re]
     rw [he',mul_zero,mul_zero,mul_zero,zero_add]
+
+/-- Apply the local Poincaré–Lelong formula to the integral of the
+logarithm of the defining equation. -/
+theorem equation_2_8_frame (TD : m.B →+ ℝ) (pl : LocalPL m TD e)
+    (A : m.B) (ha : ∀ x, m.ev x A = put (g.curvature cover x))
+    (ht : LocallyIntegrable (metricLog cover e g) ν)
+    {i : I} (v : m.B) (hk : IsCompact (m.rep.support v)) (hi : m.rep.support v ⊆ U i) :
+    TD v - m.rep.functional (A * v) =
+      ∫ x, metricLog cover e g x * m.coeff (m.D.ddc v) x ∂ν := by
+  rw [pl.formula i v hk hi]
+  exact equation_2_8_frame_integral cover e g m pl.negligible A ha ht v hk hi
 
 private theorem weighted_sum {R : Type} [Ring R] [Algebra ℂ R] {S : Type} [Fintype S]
     (v : R) (f : S → ℝ) (h : ∑ i, f i = 1) :

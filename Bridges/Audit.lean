@@ -18,6 +18,10 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.TraceDivisorV7
+import Bridges.TraceMultipliersV7
+import Bridges.GammaHolonomyV7
+import Bridges.CurveUedaV7
 import Bridges.GammaSuspensionV7
 import Bridges.CurveFlatV7
 import Bridges.GammaFamilyV7
@@ -31,6 +35,27 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.LocalInteriorRegularity.global
+#check Trace.PL.frame
+#check Trace.PL.unique_on_compact
+#check Trace.PL.divisor
+#check Trace.gradient_product
+#check Trace.MetricFrame.green
+#check Trace.MetricFrame.divergence
+#check Trace.MetricFrame.operators
+#check Gamma.AdaptedCharts.projection
+#check Gamma.AdaptedCharts.inclusion
+#check Gamma.AdaptedCharts.localLifts
+#check Gamma.LocalLifts.glue
+#check Gamma.TubeMap.FiberAtlas.localIdentifications
+#check Gamma.theorem_1_2_of_tangent_lifts
+#check VersionSeven.CurveEquations.Matches.normalize
+#check VersionSeven.CurveEquations.pointOrder_iff
+#check VersionSeven.uedaOrder_iff_lift
+#check VersionSeven.comparisonType_eq_uedaSystemType
+#check VersionSeven.comparisonType_iff_uedaOrder
+#check VersionSeven.theorem_1_3_2_ueda_v7
 
 #check Trace.log_measure
 #check Trace.PL.Row.chart_integral
@@ -69,6 +94,47 @@ open DivisorNeighborhoods
 #check VersionSeven.curve_restriction_iso
 #check VersionSeven.curveType_iff_lifts
 #check VersionSeven.theorem_1_3_2_curve_v7
+
+#print axioms Trace.LocalInteriorRegularity.global
+#print axioms Trace.equation_2_8_frame_integral
+#print axioms Trace.PL.openPatch
+#print axioms Trace.PL.frame
+#print axioms Trace.PL.LocalData.identify
+#print axioms Trace.PL.IntegrationData.localData
+#print axioms Trace.PL.unique_on_compact
+#print axioms Trace.PL.divisor
+#print axioms Trace.CutoffField.Bounded.mem
+#print axioms Trace.CutoffField.Bounded.mul
+#print axioms Trace.CutoffField.Bounded.ae
+#print axioms Trace.CutoffField.adjoint_ae
+#print axioms Trace.gradient_product
+#print axioms Trace.MetricFrame.lap_continuous
+#print axioms Trace.MetricFrame.lap_constant
+#print axioms Trace.MetricFrame.lap_compact
+#print axioms Trace.MetricFrame.norm_continuous
+#print axioms Trace.MetricFrame.norm_compact
+#print axioms Trace.MetricFrame.bound
+#print axioms Trace.MetricFrame.mem
+#print axioms Trace.MetricFrame.grad_ae
+#print axioms Trace.MetricFrame.green
+#print axioms Trace.MetricFrame.first_ae
+#print axioms Trace.MetricFrame.divergence
+#print axioms Trace.MetricFrame.operators
+#print axioms Gamma.AdaptedCharts.projection
+#print axioms Gamma.AdaptedCharts.inclusion
+#print axioms Gamma.AdaptedCharts.localLifts
+#print axioms Gamma.LocalLifts.glue
+#print axioms Gamma.TubeMap.FiberAtlas.submersionCharts
+#print axioms Gamma.TubeMap.FiberAtlas.localIdentifications
+#print axioms Gamma.theorem_1_2_of_tangent_lifts
+#print axioms VersionSeven.CurveEquations.Matches.value
+#print axioms VersionSeven.CurveEquations.Matches.scale
+#print axioms VersionSeven.CurveEquations.Matches.normalize
+#print axioms VersionSeven.CurveEquations.pointOrder_iff
+#print axioms VersionSeven.uedaOrder_iff_lift
+#print axioms VersionSeven.comparisonType_eq_uedaSystemType
+#print axioms VersionSeven.comparisonType_iff_uedaOrder
+#print axioms VersionSeven.theorem_1_3_2_ueda_v7
 
 #print axioms Trace.LocallyPseudoconvex
 #print axioms Trace.stein_inter
