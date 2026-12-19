@@ -159,6 +159,20 @@ theorem single_change (hn : 1 ≤ n)
   rw [read_volume hw,covariant_realize hw.toReal11] at ht
   exact cancel_volume hw (n-1) (ht.symm.trans h)
 
+theorem mixed_change (hn : 2 ≤ n)
+    (hw : Positive w) (hW : Positive W) (ha : Real11 a) (hA : Real11 A)
+    (hb : Real11 b) (hB : Real11 B)
+    (ew : w = W.compContinuousLinearMap L) (ea : a = A.compContinuousLinearMap L)
+    (eb : b = B.compContinuousLinearMap L) :
+    traceProduct ((covariant w)⁻¹ * covariant b) ((covariant w)⁻¹ * covariant a) =
+      traceProduct ((covariant W)⁻¹ * covariant B) ((covariant W)⁻¹ * covariant A) := by
+  have h := congrArg (pull L) (mixed_covariant hn (covariant_pos hW) hB hA)
+  rw [read_volume hW,covariant_realize hW.toReal11,map_mul,map_mul,map_pow,map_smul,divided,
+    map_smul,map_pow,pull_put,pull_put,pull_put,← ew,← ea,← eb] at h
+  have ht := mixed_covariant hn (covariant_pos hw) hb ha
+  rw [read_volume hw,covariant_realize hw.toReal11] at ht
+  exact cancel_volume hw (n-2) (ht.symm.trans h)
+
 private theorem double_change (hn : 2 ≤ n)
     (hw : Positive w) (hW : Positive W) (ha : Real11 a) (hA : Real11 A)
     (hb : Real11 b) (hB : Real11 B)
@@ -166,12 +180,7 @@ private theorem double_change (hn : 2 ≤ n)
     (eb : b = B.compContinuousLinearMap L) :
     ((covariant w)⁻¹ * covariant b * ((covariant w)⁻¹ * covariant a)).trace =
       ((covariant W)⁻¹ * covariant B * ((covariant W)⁻¹ * covariant A)).trace := by
-  have h := congrArg (pull L) (mixed_covariant hn (covariant_pos hW) hB hA)
-  rw [read_volume hW,covariant_realize hW.toReal11,map_mul,map_mul,map_pow,map_smul,divided,
-    map_smul,map_pow,pull_put,pull_put,pull_put,← ew,← ea,← eb] at h
-  have ht := mixed_covariant hn (covariant_pos hw) hb ha
-  rw [read_volume hw,covariant_realize hw.toReal11] at ht
-  have hm := cancel_volume hw (n-2) (ht.symm.trans h)
+  have hm := mixed_change hn hw hW ha hA hb hB ew ea eb
   have h1 : 1 ≤ n := by omega
   rw [traceProduct,traceProduct,single_change h1 hw hW ha hA ew ea,
     single_change h1 hw hW hb hB ew eb] at hm
@@ -342,3 +351,4 @@ theorem readAt_zero (hx : x ∈ (chartAt (H n) y).source) (a : forms n Y)
 end Charts
 
 end DivisorNeighborhoods.Trace.Tensor
+

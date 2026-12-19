@@ -31,7 +31,8 @@ def VolumeCharts (c : A → OpenPartialHomeomorph X E) (μ : Measure E)
   ∀ (i : A) (u : X → ℂ), Continuous u → HasCompactSupport u → tsupport u ⊆ (c i).source →
     (∫ x, u x ∂ν) = ∫ y in (c i).target, u ((c i).symm y) * v i y ∂μ
 
-theorem VolumeCharts.compute (h : VolumeCharts c μ ν v) (C : OrientedCover c)
+omit [IsFiniteMeasure ν] in
+theorem VolumeCharts.compute [IsFiniteMeasureOnCompacts ν] (h : VolumeCharts c μ ν v) (C : OrientedCover c)
     (K : Compacts X) (f : A → E → ℂ) (u : X → ℂ)
     (hu : Continuous u) (hs : ∀ x ∉ K, u x = 0)
     (he : ∀ i y, y ∈ (c i).target → f i y = u ((c i).symm y) * v i y) :
@@ -78,3 +79,4 @@ theorem VolumeCharts.compare (h : VolumeCharts c μ ν v) (C : OrientedCover c)
     (congrArg Complex.re (h.compute C K f u hu hs he))
 
 end DivisorNeighborhoods.Kahler
+

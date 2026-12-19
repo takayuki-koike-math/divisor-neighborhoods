@@ -20,6 +20,7 @@ import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
 import Bridges.TraceTensorProofV7
 import Bridges.TraceBoundaryProofV7
+import Bridges.TraceStokesProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -196,6 +197,11 @@ open DivisorNeighborhoods
 #check Trace.Tensor.FiniteProblems.steinData
 #check Trace.Tensor.interior_equation
 #check Trace.theorem_1_1_of_boundary_data
+#check Trace.Tensor.error_integral
+#check Trace.Tensor.BoundaryIntegration.weighted
+#check Trace.theorem_1_1_of_level_charts
+#check Trace.Faces.Charts.stokes
+#check Trace.Tensor.LevelCharts.integration
 #check Gamma.LineTube.transverse
 #check Gamma.SquareCurve.geometry
 #check Gamma.torsionNormal_iff
@@ -726,6 +732,29 @@ open DivisorNeighborhoods
 #print axioms Trace.Tensor.interior_equation
 #print axioms Trace.Tensor.BoundaryProblems.finite
 #print axioms Trace.theorem_1_1_of_boundary_data
+#print axioms Trace.Tensor.mixed_change
+#print axioms Trace.Tensor.SmoothUpTo.glue
+#print axioms Trace.Tensor.Restriction.restrict_levi
+#print axioms Trace.Tensor.gradient_exterior
+#print axioms Trace.Tensor.gradient_interior
+#print axioms Trace.Tensor.bulk_apply
+#print axioms Trace.Tensor.square_coefficient
+#print axioms Trace.Tensor.Restriction.density_eq
+#print axioms Trace.Tensor.quadratic_integrals
+#print axioms Trace.Tensor.error_coefficient
+#print axioms Trace.Tensor.error_integral
+#print axioms Trace.Tensor.BoundaryIntegration.rules
+#print axioms Trace.Tensor.BoundaryIntegration.weighted
+#print axioms Trace.Tensor.BoundaryIntegration.sublevel
+#print axioms Trace.Tensor.BoundaryRegularity.test
+#print axioms Trace.Tensor.boundary_problems
+#print axioms Trace.theorem_1_1_of_level_charts
+#print axioms Trace.Faces.exists_measure
+#print axioms Trace.Faces.Charts.stokes
+#print axioms Trace.Tensor.capped_continuous
+#print axioms Trace.Tensor.capped_strict
+#print axioms Trace.Tensor.capped_compact
+#print axioms Trace.Tensor.LevelCharts.integration
 #print axioms Gamma.foot
 #print axioms Gamma.ray
 #print axioms Gamma.NormalFrames.continuous_foot

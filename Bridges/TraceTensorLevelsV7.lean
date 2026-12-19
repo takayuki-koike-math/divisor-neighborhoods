@@ -29,12 +29,11 @@ def SmoothUpTo (n : ℕ) [ChartedSpace (H n) Y] (S : Set Y) (f : Y → ℝ) : Pr
   ∀ x ∈ closure S, ∃ (U : Set Y) (g : Y → ℝ), IsOpen U ∧ x ∈ U ∧
     ContMDiffOn 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g U ∧ EqOn g f (U ∩ S)
 
-/-- Glue local extensions to read the Hessian on the open set S.
-No assertion about the Hessian of the zero extension of f is used. -/
-theorem SmoothUpTo.extension [T2Space Y] [SigmaCompactSpace Y] {S : Set Y} {f : Y → ℝ}
-    (h : SmoothUpTo n S f) (ho : IsOpen S) :
-    ∃ g : Y → ℝ, ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g ∧ EqOn g f S ∧
-      EqOn (levi (H n) g) (levi (H n) f) S := by
+/-- Glue the local extensions without changing the prescribed values.
+For the boundary computation use the closed sublevel as S. -/
+theorem SmoothUpTo.glue [T2Space Y] [SigmaCompactSpace Y] {S : Set Y} {f : Y → ℝ}
+    (h : SmoothUpTo n S f) :
+    ∃ g : Y → ℝ, ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g ∧ EqOn g f S := by
   let := Gluing.real_manifold (H n) Y
   have Hx (x : Y) : ∃ (U : Set Y) (g : Y → ℝ), IsOpen U ∧ x ∈ U ∧
       ContMDiffOn 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g U ∧ EqOn g f (U ∩ S) := by
@@ -60,6 +59,15 @@ theorem SmoothUpTo.extension [T2Space Y] [SigmaCompactSpace Y] {S : Set Y} {f : 
         · rw [hi,zero_smul,zero_smul]
         rw [he i ⟨hρ i (subset_tsupport _ hi),hS⟩]
       _ = f x := by rw [← finsum_smul,ρ.sum_eq_one (mem_univ x),one_smul]
+  exact ⟨G,hG,heq⟩
+
+/-- Glue local extensions to read the Hessian on the open set S.
+No assertion about the Hessian of the zero extension of f is used. -/
+theorem SmoothUpTo.extension [T2Space Y] [SigmaCompactSpace Y] {S : Set Y} {f : Y → ℝ}
+    (h : SmoothUpTo n S f) (ho : IsOpen S) :
+    ∃ g : Y → ℝ, ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g ∧ EqOn g f S ∧
+      EqOn (levi (H n) g) (levi (H n) f) S := by
+  obtain ⟨G,hG,heq⟩ := h.glue
   refine ⟨G,hG,heq,?_⟩
   intro x hx
   have hloc : G =ᶠ[𝓝 x] f := (ho.eventually_mem hx).mono fun _ hy => heq hy
@@ -247,3 +255,4 @@ theorem toSublevels (hn : 2 ≤ n) (hi : U ⊆ Ω) (j₀ : ι) :
 
 end Solutions
 end DivisorNeighborhoods.Trace.Tensor
+

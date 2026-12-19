@@ -101,13 +101,28 @@ The two choices $T=\omega^{n-1}$ and $T=dd^c\psi\wedge\omega^{n-2}$ give the tra
 
 [TraceTestMetricV7](TraceTestMetricV7.lean) compares the traces in the two atlases using holomorphic pullback of $dd^c$. [TraceTestEquationV7](TraceTestEquationV7.lean) tests the weak equation on $U_k$ and applies Green's formula on its closed Dirichlet graph. Since $\Delta_\omega=4\pi\Lambda_\omega dd^c$, the interior equation $\Lambda_\omega dd^c u_k=F/(4\pi)$ follows almost everywhere. This gives the `equation` field of `FiniteProblems`.
 
-[`Trace.theorem_1_1_of_boundary_data`](TraceBoundaryProofV7.lean) uses these results. The remaining inputs include the following.
+[`Trace.theorem_1_1_of_boundary_data`](TraceBoundaryProofV7.lean) uses these results with `BoundaryProblems` as input. The following steps construct this input for Lemma 2.3.
+
+[TraceDirichletGradientV7](TraceDirichletGradientV7.lean) localizes the closed Dirichlet graph by smooth cutoffs. On $U_k$ the weak gradient agrees almost everywhere with the gradient of the smooth representative. On the complement, orthogonality to the zero-extended test gradients gives vanishing almost everywhere, including on the frontier. [TraceSublevelErrorV7](TraceSublevelErrorV7.lean) then identifies the continuous quadratic error on this gradient with $\int_{U_k}du_k\wedge d^c u_k\wedge dd^c\varphi\wedge B_\omega$. [TraceBoundaryFormsV7](TraceBoundaryFormsV7.lean) identifies the unweighted and weighted squares using pullback of the Levi form and the top coefficient in the ambient metric.
+
+[TraceFaceMeasureV7](TraceFaceMeasureV7.lean) pushes the chart face measures forward with the nonnegative partition weights and volume density. The sum gives a single measure for all primitives. [TraceFaceStokesV7](TraceFaceStokesV7.lean) proves measurability of the boundary coefficient from its chart values. Compactness of the closed sublevel gives one smooth cutoff equal to one on a neighborhood of that set. Multiplication by the cutoff preserves the derivative there and the oriented face coefficient on the frontier, so the proof applies `ANNS.BoundaryDomainCharts.stokes`. The interior integral is over the strict sublevel. [TraceLevelChartsV7](TraceLevelChartsV7.lean) reads both the $d$ and the $d^c$ rules on the same frontier with the factor $1/(n-2)!$ included in the measure.
+
+[TraceBoundaryIntegralV7](TraceBoundaryIntegralV7.lean) uses $u_k=0$ on $\partial U_k$ in the two integrations by parts. With $B_\omega=\omega^{n-2}/(n-2)!$, `BoundaryIntegration.weighted` proves the signed identity before applying the boundary sign calculation of Lemma 2.2.
+
+$$
+\int_{U_k}\varphi(dd^c u_k)^2\wedge B_\omega
+=\int_{\partial U_k}\varphi\,d^c u_k\wedge dd^c u_k\wedge B_\omega
+-\int_{U_k}du_k\wedge d^c u_k\wedge dd^c\varphi\wedge B_\omega.
+$$
+
+[TraceSublevelProofV7](TraceSublevelProofV7.lean) glues local smooth extensions of the solution and cuts off outside a neighborhood of $\overline{U_k}$. It constructs `SublevelStokes` and `BoundaryProblems` using the integral identifications above. [`Trace.theorem_1_1_of_level_charts`](TraceStokesProofV7.lean) uses this construction. Its remaining inputs include the following.
 
 - For (2.8), the ANNS integration sources for components of nonzero multiplicity.
 - The ambient volume and calculus, with the Borel measurable structure on the ambient manifold for the $L^2$ and distribution theorems.
 - For Lemma 2.1, the smooth-domain Poincaré estimate and the local coordinate data in `LocalOperatorCharts`. These include compatible smooth real charts with measurable inverses, a smooth density $\rho$ positive at the center with its change of variables, smooth coefficients $a^{ij}$ positive definite at the center, and $\sum_{i,j}\partial_i(a^{ij}\partial_j v)=\rho\Delta_\omega v$ on ambient tests.
 - The ambient and domain atlases and metrics are separate parameters. `Trace.Tensor.Restriction` states that the inclusion is holomorphic in charts and that the metric on $\Omega$ is the pullback of the ambient metric, as for the single $\omega$ of v7.
-- For Lemmas 2.2 and 2.3, `Trace.Tensor.BoundaryProblems` supplies smooth representatives up to the boundary of the solutions in the closed Dirichlet graphs and `SublevelStokes` for the unweighted and weighted integrals and the gradient error. The compactly supported test argument above does not prove the boundary Stokes formulas.
+- For each regular sublevel, `Trace.Tensor.LevelCharts` supplies an oriented real atlas adapted to the level, a compatible positive continuous volume density and an additive boundary evaluation for $d^c$. For each ambient form the `exterior` and `conjugate` fields require smooth ANNS representatives whose derivative coefficients on the closed sublevel and oriented face coefficients match the given forms pointwise. Constructing these representatives from the Kähler calculus is still open. The data are fixed independently of the Dirichlet solution.
+- `Trace.Tensor.BoundaryRegularity` assumes that the scalar weak solution on each $U_k$ has a representative admitting local smooth extensions up to $\overline{U_k}$, with value zero on the frontier. The argument uses the boundary regularity invoked in v7 here.
 
 ## Theorem 1.2
 
