@@ -18,6 +18,12 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.TraceOperatorV7
+import Bridges.TraceCotangentV7
+import Bridges.TraceFramesV7
+import Bridges.TracePotentialV7
+import Bridges.GammaOrdersV7
+import Bridges.CurveNormalV7
 import Bridges.TraceEllipticV7
 import Bridges.TraceVolumeV7
 import Bridges.GammaFlatV7
@@ -54,6 +60,20 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Oka.Stein.SteinManifold.embedding
+#check Trace.SteinPotential.of_stein
+#check Trace.cotangent_top
+#check Trace.MetricFrame.exists_frame
+#check Trace.MetricFrame.poincare
+#check Trace.Divergence.elliptic
+#check Trace.OperatorChart.tests
+#check Trace.LocalOperatorCharts.elliptic
+#check Trace.LocalOperatorCharts.borel
+#check Gamma.SuspensionCharts.infinite_type
+#check Gamma.theorem_1_2_of_orders
+#check VersionSeven.unitaryOnCurve_of_normal
+#check VersionSeven.theorem_1_3_2_normal_v7
 
 #check ANNS.EllipticLocal.smooth_L2_of_duality
 #check Trace.MetricFrame.weak_laplace
@@ -162,6 +182,47 @@ open DivisorNeighborhoods
 #check VersionSeven.curve_restriction_iso
 #check VersionSeven.curveType_iff_lifts
 #check VersionSeven.theorem_1_3_2_curve_v7
+
+#print axioms Trace.LocalOperatorCharts.borel
+#print axioms Trace.Divergence.partialR
+#print axioms Trace.Divergence.realOp
+#print axioms Trace.Divergence.op
+#print axioms Trace.Divergence.principal
+#print axioms Trace.Divergence.expression
+#print axioms Trace.Divergence.coefficients
+#print axioms Trace.Divergence.elliptic
+#print axioms Trace.Divergence.component
+#print axioms Trace.Divergence.realOp_congr
+#print axioms Trace.LocalOperatorCharts
+#print axioms Trace.OperatorChart.extend_test
+#print axioms Trace.OperatorChart.tests
+#print axioms Trace.OperatorChart.coord
+#print axioms Trace.OperatorChart.point
+#print axioms Trace.OperatorChart.weight
+#print axioms Trace.OperatorChart.point_val
+#print axioms Trace.OperatorChart.coord_meas
+#print axioms Trace.OperatorChart.point_meas
+#print axioms Trace.OperatorChart.weight_meas
+#print axioms Trace.OperatorChart.integral_chart
+#print axioms Trace.OperatorChart.restrict_chart
+#print axioms Trace.OperatorChart.small_target
+#print axioms Trace.OperatorChart.elliptic
+#print axioms Trace.LocalOperatorCharts.elliptic
+#print axioms Trace.cotangent_top
+#print axioms Trace.MetricFrame.measurable_axes
+#print axioms Trace.MetricFrame.Tangent
+#print axioms Trace.MetricFrame.exists_frame
+#print axioms Trace.MetricFrame.EnergyPoincare
+#print axioms Trace.MetricFrame.poincare
+#print axioms Trace.SteinPotential.embedding_derivative
+#print axioms Trace.SteinPotential.square_compact
+#print axioms Trace.SteinPotential.strict_pull
+#print axioms Trace.SteinPotential.of_stein
+#print axioms Gamma.SuspensionCharts.correction
+#print axioms Gamma.SuspensionCharts.infinite_type
+#print axioms Gamma.theorem_1_2_of_orders
+#print axioms VersionSeven.unitaryOnCurve_of_normal
+#print axioms VersionSeven.theorem_1_3_2_normal_v7
 
 #print axioms Trace.LocalInteriorRegularity
 #print axioms Trace.MetricFrame.laplaceTest
