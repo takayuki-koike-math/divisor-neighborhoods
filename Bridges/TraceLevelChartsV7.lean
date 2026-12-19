@@ -2,6 +2,7 @@ module
 
 public import Bridges.TraceBoundaryIntegralV7
 public import Bridges.TraceFaceStokesV7
+public import Bridges.TraceLevelFunctionV7
 
 /-!
 # Boundary coordinates on the regular levels of the Stein exhaustion
@@ -33,46 +34,6 @@ variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2S
     {m : Kahler.Model C (id : X → X) μ k (LinearEquiv.refl ℂ (H n))}
 
 variable {U : Set X} (P : SteinPotential n U) (l : ℕ)
-
-open Classical in
-/-- The exhaustion is defined only on U. Cap it above the chosen
-level to express Uₗ as a strict sublevel of a continuous function on X. -/
-def capped (x : X) : ℝ :=
-  if x ∈ U then min (P.ρ x) (P.levels l + 1) else P.levels l + 1
-
-omit [MeasurableSpace X] [BorelSpace X] in
-theorem capped_continuous : Continuous (capped P l) := by
-  rw [continuous_iff_continuousAt]
-  intro x
-  by_cases hx : x ∈ U
-  · have hρ := P.smooth.continuousOn.continuousAt (P.opened.mem_nhds hx)
-    apply ContinuousAt.congr (f := fun y => min (P.ρ y) (P.levels l + 1))
-      (hρ.min continuousAt_const)
-    filter_upwards [P.opened.eventually_mem hx] with y hy
-    simp [capped,hy]
-  · have ho := (P.compact (P.levels l + 1)).isClosed.isOpen_compl
-    apply ContinuousAt.congr (f := fun _ => P.levels l + 1) continuousAt_const
-    filter_upwards [ho.eventually_mem
-      (show x ∈ (U ∩ {y | P.ρ y ≤ P.levels l + 1})ᶜ from fun h => hx h.1)] with y hy
-    by_cases h : y ∈ U
-    · have he : P.levels l + 1 ≤ P.ρ y := le_of_not_ge fun hh => hy ⟨h,hh⟩
-      simp [capped,h,min_eq_right he]
-    · simp [capped,h]
-
-omit [MeasurableSpace X] [BorelSpace X] [T2Space X] in
-theorem capped_strict : {x | capped P l x < P.levels l} = P.sublevel l := by
-  ext x
-  have h : ¬ P.levels l + 1 < P.levels l := by linarith
-  by_cases hx : x ∈ U <;> simp [capped,hx,min_lt_iff,h,SteinPotential.sublevel]
-
-omit [MeasurableSpace X] [BorelSpace X] [T2Space X] in
-theorem capped_compact : IsCompact {x | capped P l x ≤ P.levels l} := by
-  have e : {x | capped P l x ≤ P.levels l} = U ∩ {x | P.ρ x ≤ P.levels l} := by
-    ext x
-    have h : ¬ P.levels l + 1 ≤ P.levels l := by linarith
-    by_cases hx : x ∈ U <;> simp [capped,hx,min_le_iff,h]
-  rw [e]
-  exact P.compact _
 
 /-- The inputs are the adapted real charts with their volume density and
 the pointwise coordinate descriptions of the two exterior derivatives.

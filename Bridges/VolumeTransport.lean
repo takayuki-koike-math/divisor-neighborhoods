@@ -33,7 +33,8 @@ variable [T2Space X] [LocallyCompactSpace X] [SigmaCompactSpace X] [MeasurableSp
 
 namespace VolumeCharts
 
-theorem transport (C : OrientedCover c) (U : Domain E c p) (V : Domain E d p)
+omit [IsFiniteMeasure ν] in
+theorem transport [IsFiniteMeasureOnCompacts ν] (C : OrientedCover c) (U : Domain E c p) (V : Domain E d p)
     {a : X → Total E} (hv : VolumeCharts c volume ν (topIn p c a))
     (hc : ∀ i, ContinuousOn (topIn p c a i) (c i).target)
     (hd : ∀ j, ContinuousOn (topIn p d a j) (d j).target)

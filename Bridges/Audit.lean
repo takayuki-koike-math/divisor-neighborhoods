@@ -21,6 +21,7 @@ import Bridges.TraceSteinV7
 import Bridges.TraceTensorProofV7
 import Bridges.TraceBoundaryProofV7
 import Bridges.TraceStokesProofV7
+import Bridges.TraceAmbientProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -200,6 +201,11 @@ open DivisorNeighborhoods
 #check Trace.Tensor.error_integral
 #check Trace.Tensor.BoundaryIntegration.weighted
 #check Trace.theorem_1_1_of_level_charts
+#check Trace.Faces.derivative_change
+#check Trace.Tensor.capped_normal
+#check Trace.Tensor.OrientedLevel.reads
+#check Trace.Tensor.level_charts
+#check Trace.theorem_1_1_of_ambient_volume
 #check Trace.Faces.Charts.stokes
 #check Trace.Tensor.LevelCharts.integration
 #check Gamma.LineTube.transverse
@@ -749,6 +755,29 @@ open DivisorNeighborhoods
 #print axioms Trace.Tensor.BoundaryRegularity.test
 #print axioms Trace.Tensor.boundary_problems
 #print axioms Trace.theorem_1_1_of_level_charts
+#print axioms Kahler.PointFrames.scalar_integrable
+#print axioms Kahler.PointFrames.integral_eq
+#print axioms Kahler.PointFrames.representation
+#print axioms Kahler.Domain.model
+#print axioms Trace.Faces.derivative_change
+#print axioms Trace.Faces.smooth_real
+#print axioms Trace.Faces.real_boundary
+#print axioms Trace.Faces.real_derivative
+#print axioms Trace.Tensor.exists_capped
+#print axioms Trace.Tensor.capped_smooth
+#print axioms Trace.Tensor.capped_agrees
+#print axioms Trace.Tensor.capped_le
+#print axioms Trace.Tensor.capped_frontier
+#print axioms Trace.Tensor.capped_diff
+#print axioms Trace.Tensor.capped_regular
+#print axioms Trace.Tensor.capped_normal
+#print axioms Trace.Tensor.oriented_level
+#print axioms Trace.Tensor.OrientedLevel.coefficient
+#print axioms Trace.Tensor.OrientedLevel.density_real
+#print axioms Trace.Tensor.OrientedLevel.reads
+#print axioms Trace.Tensor.top_turn
+#print axioms Trace.Tensor.level_charts
+#print axioms Trace.theorem_1_1_of_ambient_volume
 #print axioms Trace.Faces.exists_measure
 #print axioms Trace.Faces.Charts.stokes
 #print axioms Trace.Tensor.capped_continuous
