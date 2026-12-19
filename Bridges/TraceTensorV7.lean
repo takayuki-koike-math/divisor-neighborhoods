@@ -148,7 +148,7 @@ private theorem cancel_volume {w : Two n} (hw : Positive w) (r : ℕ) {p q : ℂ
 
 variable {w a b W A B : Two n} {L : H n →L[ℝ] H n}
 
-private theorem single_change (hn : 1 ≤ n)
+theorem single_change (hn : 1 ≤ n)
     (hw : Positive w) (hW : Positive W) (ha : Real11 a) (hA : Real11 A)
     (ew : w = W.compContinuousLinearMap L) (ea : a = A.compContinuousLinearMap L) :
     ((covariant w)⁻¹ * covariant a).trace = ((covariant W)⁻¹ * covariant A).trace := by
