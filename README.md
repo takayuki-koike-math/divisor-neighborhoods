@@ -43,11 +43,11 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 ## What remains conditional
 
-**Theorem 1.1.** [The combined statement](Bridges/TraceConclusionV7.lean) derives (2.9), constructs the weak Poisson solution, and proves the sign, the equivalence with unitary flatness and the Levi-flat neighborhood basis. At equality the logarithm of the squared norm is plurisubharmonic across the divisor and pluriharmonic off it. The proof still takes the current formula (2.8), geometric interpretations of the integral and Hilbert spaces, smooth-domain Poincaré and regularity results, and local Dirichlet data. See the [detailed assumptions](Bridges/README.md#theorem-11).
+**Theorem 1.1.** [The Kähler statement](Bridges/TraceKahlerV7.lean) constructs the initial metric, closed curvature form and smooth trace. It uses the [partition calculation](Bridges/TracePartitionV7.lean) and [boundary estimates](Bridges/TraceBoundaryV7.lean) for Lemmas 2.2 and 2.3. It proves the sign, the equality criterion, the Levi-flat neighborhood basis and the assertions on the logarithm. Remaining inputs include (2.8), volume and Hilbert space identifications, regularity results, boundary Stokes and local exhaustion data. See the [detailed assumptions](Bridges/README.md#theorem-11).
 
-**Theorem 1.2.** [The tubular calculation](Bridges/GammaNormalV7.lean) derives the normalized radius from the local potential in Lemma 3.1. [Boundary stability](Bridges/GammaStabilityV7.lean) uses continuity of derivatives and Levi forms under the local identifications. The family, its smooth variation, ordinary tubular coordinates with transverse rays, the potential and the cited classification results remain inputs.
+**Theorem 1.2.** [Smooth motion in Lemma 3.1](Bridges/GammaMotionV7.lean) supplies continuity of the radial derivatives, the moving differential and Levi form, and the compact radius sublevels. The construction of the suspension and the local identifications, the tubular chart, Ueda's potential and the cited classification results remain inputs.
 
-**Theorem 1.3(2).** [The curve argument](Bridges/CurveInputV7.lean) obtains the generating section and reference metric, locates the first failed lift and uses [adapted charts and distance estimates](Bridges/CurveChartsV7.lean). It uses the flat extension with its isomorphism on the curve, the geometric hypotheses and Ueda's two local results at finite type. The identification with classical Ueda type is still external.
+**Theorem 1.3(2).** [The smooth reduced curve](Bridges/CurveGeometryV7.lean) gives regular local equations and a smooth ambient Riemannian metric. A neighborhood retraction lets us extend the flat cocycle. Its restriction is identified with the divisor bundle by the given isomorphism. The two local Ueda results and the interpretation of the first failed lift as classical Ueda type remain external.
 
 ---
 
