@@ -180,11 +180,11 @@ variable {n : ℕ} {X : Type} [TopologicalSpace X] [MeasurableSpace X] [OpensMea
     {k : Background (H n) X}
     (m : Kahler.Model C (id : X → X) μ k (LinearEquiv.refl ℂ (H n)))
 
-private def axes (b : H n ≃ₗ[ℂ] (Fin n → ℂ)) : Tangent n ≃L[ℝ] H n :=
+def axes (b : H n ≃ₗ[ℂ] (Fin n → ℂ)) : Tangent n ≃L[ℝ] H n :=
   ((EuclideanSpace.basisFun (Fin n × Bool) ℝ).toBasis.equiv
     (Module.Basis.mk (axes_independent b) (axes_span b).ge) (Equiv.refl _)).toContinuousLinearEquiv
 
-private theorem axes_apply (b : H n ≃ₗ[ℂ] (Fin n → ℂ)) (i : Fin n × Bool) :
+theorem axes_apply (b : H n ≃ₗ[ℂ] (Fin n → ℂ)) (i : Fin n × Bool) :
     axes b (EuclideanSpace.basisFun (Fin n × Bool) ℝ i) = realAxes b i := by
   let B := (EuclideanSpace.basisFun (Fin n × Bool) ℝ).toBasis
   let A := Module.Basis.mk (axes_independent b) (axes_span b).ge
@@ -192,16 +192,16 @@ private theorem axes_apply (b : H n ≃ₗ[ℂ] (Fin n → ℂ)) (i : Fin n × B
   rw [Module.Basis.equiv_apply]
   simp only [A,Module.Basis.coe_mk,Equiv.refl_apply]
 
-private def referenceAxes (k : Background (H n) X) (x : X) :=
+def referenceAxes (k : Background (H n) X) (x : X) :=
   axes (k.frame (LinearEquiv.refl ℂ (H n)) x)
 
-private def initial (k : Background (H n) X) (x : X) :=
+def initial (k : Background (H n) X) (x : X) :=
   (referenceAxes k x).toContinuousLinearMap
 
 omit [OpensMeasurableSpace X] [IsFiniteMeasureOnCompacts μ] [IsManifold 𝓘(ℂ,H n) ∞ X] in
 /-- In the real axes of a pointwise unitary frame, the inner product of
 gradients equals the mixed exterior coefficient. -/
-private theorem energy (hn : 1 ≤ n) (v w : smoothTests (H n) X) (x : X) :
+theorem energy (hn : 1 ≤ n) (v w : smoothTests (H n) X) (x : X) :
     ⟪gradientField (initial k) v x,gradientField (initial k) w x⟫_ℝ =
       (4 * Real.pi / (n-1).factorial) *
         m.coeff (m.D.d (m.lift v.val) * (m.D.dc (m.lift w.val) * m.Ω ^ (n-1))) x := by

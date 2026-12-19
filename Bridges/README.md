@@ -129,11 +129,20 @@ $$
 
 For Lemma 2.1, [TraceOperatorSmoothV7](TraceOperatorSmoothV7.lean) derives smooth real coordinates, their smooth inverses and a smooth positive density $\rho$ from the ambient charts and the top form. [TraceOperatorVolumeV7](TraceOperatorVolumeV7.lean) recovers the measure change of variables by uniqueness from compact tests on $\Omega$, where the volume is finite. [TraceOpenOperatorV7](TraceOpenOperatorV7.lean) constructs `LocalOperatorCharts` from the coordinate divergence formula in these charts. The inverse is set to a fixed point off the chart target for measurability. This choice has no effect on the differential expression or the integral.
 
-The remaining inputs to `Trace.theorem_1_1_of_restriction` include the following.
+[`Trace.theorem_1_1_of_kahler_form`](TraceLaplacianProofV7.lean) constructs the ambient charts and proves `Trace.OnOpen.CoordinateDivergence` for the preceding theorem. [TraceAmbientAtlasV7](TraceAmbientAtlasV7.lean) takes a bounded real chart around each point of $X$ and orients it by $\omega^n/n!$. [TraceAmbientMeasureV7](TraceAmbientMeasureV7.lean) glues the local measures on a disjoint refinement of a countable subcover. Agreement on overlaps recovers the integral formula in every original chart. The resulting Borel measure is finite on compact sets. Its total mass on $X$ may be infinite.
+
+[TraceCometricV7](TraceCometricV7.lean) identifies the real metric $g(v,w)=\omega(v,Jw)$ in the axes of a unitary frame. [TraceCoordinateGradientV7](TraceCoordinateGradientV7.lean) uses the duals of the coordinate differentials to construct $a^{ij}=\rho\langle dx^i,dx^j\rangle_{g^{-1}}$. It proves $a g=\rho I$ and positive definiteness throughout the chart. Here $\rho$ is the density of $\omega^n/n!$.
+
+[TraceFluxV7](TraceFluxV7.lean) reads the signed coefficients of a form of degree $2n-1$ using `ANNS.BoxFormStokes.extDeriv_coefficient`. For a smooth compactly supported ambient test $v$, [TraceDivergenceV7](TraceDivergenceV7.lean) applies this to $4\pi d^c v\wedge\omega^{n-1}/(n-1)!$. A compactly supported test agreeing locally with $x^i$ identifies the $i$th coefficient with $\sum_j a^{ij}\partial_j v$. Taking a cutoff coordinate for $v$ also proves smoothness of each $a^{ij}$ without differentiating the pointwise frames. Since $d\omega=0$, the top coefficient of the exterior derivative gives the two identities `laplacian_eq` and `laplacian_trace`.
+
+$$
+\rho^{-1}\sum_i\partial_i\Bigl(\sum_j a^{ij}\partial_j v\Bigr)=\Delta_\omega v=4\pi\Lambda_\omega dd^c v.
+$$
+
+Beyond the geometric hypotheses and the local equations for the divisor, `Trace.theorem_1_1_of_kahler_form` still takes the following inputs.
 
 - For (2.8), the ANNS integration sources for components of nonzero multiplicity.
-- On $X$, a Kähler form and its volume in compatible oriented real charts (`Domain` and `HasVolume`), with the Borel measurable structure and a measure finite on compact sets.
-- For Lemma 2.1, the smooth-domain Poincaré estimate and `Trace.OnOpen.CoordinateDivergence`. At each point of $\Omega$ one of the given real charts must admit smooth coefficients $a^{ij}$ on its restricted target, positive definite at the center, with $\sum_{i,j}\partial_i(a^{ij}\partial_j v)=\rho\Delta_\omega v$ for smooth ambient tests. Here $\rho$ is fixed by $\omega^n/n!$.
+- For Lemma 2.1, the smooth-domain Poincaré estimate `Trace.MetricFrame.EnergyPoincare` for the constructed metric.
 - `Trace.Tensor.BoundaryRegularity` assumes that the scalar weak solution on each $U_k$ has a representative admitting local smooth extensions up to $\overline{U_k}$, with value zero on the frontier. The argument uses the boundary regularity invoked in v7 here.
 
 ## Theorem 1.2

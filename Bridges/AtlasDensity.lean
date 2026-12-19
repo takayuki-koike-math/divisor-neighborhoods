@@ -99,11 +99,11 @@ structure BoundedVolume (k : Background E M) (p : X → M)
     (topIn p c (volumeField k p m) i y).re ∈ Ioo (0 : ℝ) 2
   small : ∀ i, ∃ r : ℝ, ∀ y ∈ (c i).target, ‖y‖ < r
 
-variable [MeasurableSpace X] [BorelSpace X] [Fintype A]
-
-theorem exists_volume (b : E ≃ₗ[ℂ] (ι → ℂ)) (hd : 2 * Fintype.card ι = n+1)
+/-- Positivity and compatibility of the Kähler densities in bounded charts.
+These are local facts and apply also to the real atlas of X in Theorem 1.1. -/
+theorem positive_density (b : E ≃ₗ[ℂ] (ι → ℂ)) (hd : 2 * Fintype.card ι = n+1)
     (hp : Continuous p) (hk : k.IsKahler) (hv : BoundedVolume k p c (Fintype.card ι)) :
-    ∃ ν : Measure X, IsFiniteMeasure ν ∧ ν.IsOpenPosMeasure ∧ U.HasVolume C k ν := by
+    PositiveDensity c volume ((U.frames C).coefficient c (volumeField k p (Fintype.card ι))) := by
   let a := volumeField k p (Fintype.card ι)
   let v := (U.frames C).coefficient c a
   have he (i : A) {y} (hy : y ∈ (c i).target) :
@@ -131,6 +131,14 @@ theorem exists_volume (b : E ≃ₗ[ℂ] (ι → ℂ)) (hd : 2 * Fintype.card ι
       exact (Real.norm_of_nonneg (hb i y hy).1.le).le.trans (hb i y hy).2.le
     · intro i j y hy
       rw [he i hy.1,he j (y := ((c i).symm.trans (c j) y)) ((c j).map_source hy.2),U.compatible C.smooth a i j y hy]
+  exact h
+
+variable [MeasurableSpace X] [BorelSpace X] [Fintype A]
+
+theorem exists_volume (b : E ≃ₗ[ℂ] (ι → ℂ)) (hd : 2 * Fintype.card ι = n+1)
+    (hp : Continuous p) (hk : k.IsKahler) (hv : BoundedVolume k p c (Fintype.card ι)) :
+    ∃ ν : Measure X, IsFiniteMeasure ν ∧ ν.IsOpenPosMeasure ∧ U.HasVolume C k ν := by
+  have h := U.positive_density C b hd hp hk hv
   unfold HasVolume
   rw [show (n+1)/2 = Fintype.card ι by omega]
   exact h.exists_measure C

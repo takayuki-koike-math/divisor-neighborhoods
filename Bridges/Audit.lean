@@ -23,6 +23,7 @@ import Bridges.TraceBoundaryProofV7
 import Bridges.TraceStokesProofV7
 import Bridges.TraceAmbientProofV7
 import Bridges.TraceRestrictionProofV7
+import Bridges.TraceLaplacianProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -217,6 +218,15 @@ open DivisorNeighborhoods
 #check Trace.OnOpen.CoordinateDivergence
 #check Trace.OnOpen.operator_charts
 #check Trace.theorem_1_1_of_restriction
+#check Trace.Divergence.matrix_positive
+#check Trace.Divergence.matrix_metric
+#check Trace.Divergence.flux_divergence
+#check Trace.Divergence.matrix_smooth
+#check Trace.Divergence.laplacian_eq
+#check Trace.Divergence.laplacian_trace
+#check Trace.Divergence.coordinate_divergence
+#check Trace.Ambient.realize
+#check Trace.theorem_1_1_of_kahler_form
 #check Trace.Faces.Charts.stokes
 #check Trace.Tensor.LevelCharts.integration
 #check Gamma.LineTube.transverse
@@ -818,6 +828,37 @@ open DivisorNeighborhoods
 #print axioms Trace.OnOpen.density_smooth
 #print axioms Trace.OnOpen.operator_charts
 #print axioms Trace.theorem_1_1_of_restriction
+#print axioms Kahler.Domain.positive_density
+#print axioms Trace.MetricFrame.axes_apply
+#print axioms Trace.MetricFrame.energy
+#print axioms Trace.Divergence.axes_metric
+#print axioms Trace.Divergence.dual_pair
+#print axioms Trace.Divergence.dual_independent
+#print axioms Trace.Divergence.positive
+#print axioms Trace.Divergence.expand
+#print axioms Trace.Divergence.inverse_metric
+#print axioms Trace.Divergence.matrix_eq
+#print axioms Trace.Divergence.matrix_positive
+#print axioms Trace.Divergence.matrix_metric
+#print axioms Trace.Divergence.gradient_eq
+#print axioms Trace.Divergence.gradient_expand
+#print axioms Trace.Divergence.row
+#print axioms Trace.Divergence.coordinate_gradient
+#print axioms Trace.Divergence.coordinate_test
+#print axioms Trace.Divergence.component_smooth
+#print axioms Trace.Divergence.flux_smooth
+#print axioms Trace.Divergence.top_real
+#print axioms Trace.Divergence.flux_pair
+#print axioms Trace.Divergence.flux_divergence
+#print axioms Trace.Divergence.derivative
+#print axioms Trace.Divergence.flux_gradient
+#print axioms Trace.Divergence.matrix_smooth
+#print axioms Trace.Divergence.laplacian_eq
+#print axioms Trace.Divergence.laplacian_trace
+#print axioms Trace.Divergence.coordinate_divergence
+#print axioms Trace.Ambient.measure
+#print axioms Trace.Ambient.realize
+#print axioms Trace.theorem_1_1_of_kahler_form
 #print axioms Trace.Faces.exists_measure
 #print axioms Trace.Faces.Charts.stokes
 #print axioms Trace.Tensor.capped_continuous
