@@ -87,12 +87,27 @@ relative to the Kähler volume. The corresponding operators are extended by zero
 
 [TraceTensorTestsV7](TraceTensorTestsV7.lean) passes from integration by parts on the finite sublevels to the test system of `SteinData`. On a fixed chart piece in $\{\varphi_j\ne 0\}\cap\Omega$, scalar smooth compactly supported tests times constant matrices detect equality almost everywhere. The exterior part of a putative limit is tested against itself. This proves the weighted identification needed in v7. No assertion about the unweighted limit away from the support of the cutoff is required.
 
-[`Trace.theorem_1_1_of_tensor_tests`](TraceTensorProofV7.lean) applies these constructions to the preceding theorem. The remaining inputs include the following.
+[`Trace.theorem_1_1_of_tensor_tests`](TraceTensorProofV7.lean) takes the local test identities as part of `Trace.Tensor.Solutions`. The following steps derive the identities needed for Lemma 2.3 directly from the finite Dirichlet problems.
+
+[TraceTestFormsV7](TraceTestFormsV7.lean) applies compact Stokes for $d$ and $d^c$. For $g$ smooth and compactly supported, $b$ smooth, and $T$ closed under both operators, the top degree coefficients give
+$$
+\int_\Omega g\,dd^c b\wedge T=\int_\Omega b\,dd^c g\wedge T.
+$$
+The two choices $T=\omega^{n-1}$ and $T=dd^c\psi\wedge\omega^{n-2}$ give the trace and mixed tests via the ANNS coefficient identities. [TraceTestIntegralV7](TraceTestIntegralV7.lean) realizes the right hand side as one continuous functional of the Dirichlet gradient. Its density is supported in $\operatorname{supp}g$. This avoids differentiating a measurable choice of frames.
+
+[TraceTestSublevelsV7](TraceTestSublevelsV7.lean) recovers the scalar from the gradient by the continuous inclusion into $L^2$. For each $U_k$ it proves that the recovered pair belongs to the closed Dirichlet graph on $U_k$. The same inclusion recovers $u=\chi f$ on $U$. Once $\operatorname{supp}g\subset U_k$, the functional evaluates both on $u$ and on $u_k$.
+
+[TraceTestLimitV7](TraceTestLimitV7.lean) identifies a weak limit $Z$ with the zero extension of $dd^c u$ from $U$. The trace and mixed tests show that the difference is orthogonal almost everywhere on $U$ to the Hessian of each fixed smooth potential. Using $u$ itself gives $|Z-dd^c u|\leq |Z|$ there. Thus the difference is an $L^2$ test even before knowing that $dd^c u$ is in $L^2$. Pairing with the zero-extended $A_k$ proves that the difference vanishes. [TraceTestProofV7](TraceTestProofV7.lean) supplies the tests for `SteinData`, using $\chi=1$ near $\operatorname{supp}\varphi_j$ to pass to the weighted Hessian of $f$.
+
+[TraceTestMetricV7](TraceTestMetricV7.lean) compares the traces in the two atlases using holomorphic pullback of $dd^c$. [TraceTestEquationV7](TraceTestEquationV7.lean) tests the weak equation on $U_k$ and applies Green's formula on its closed Dirichlet graph. Since $\Delta_\omega=4\pi\Lambda_\omega dd^c$, the interior equation $\Lambda_\omega dd^c u_k=F/(4\pi)$ follows almost everywhere. This gives the `equation` field of `FiniteProblems`.
+
+[`Trace.theorem_1_1_of_boundary_data`](TraceBoundaryProofV7.lean) uses these results. The remaining inputs include the following.
 
 - For (2.8), the ANNS integration sources for components of nonzero multiplicity.
 - The ambient volume and calculus, with the Borel measurable structure on the ambient manifold for the $L^2$ and distribution theorems.
 - For Lemma 2.1, the smooth-domain Poincaré estimate and the local coordinate data in `LocalOperatorCharts`. These include compatible smooth real charts with measurable inverses, a smooth density $\rho$ positive at the center with its change of variables, smooth coefficients $a^{ij}$ positive definite at the center, and $\sum_{i,j}\partial_i(a^{ij}\partial_j v)=\rho\Delta_\omega v$ on ambient tests.
-- For Lemmas 2.2 and 2.3, `Trace.Tensor.Solutions` supplies smooth representatives up to the boundary for the finite problems, the classical trace equation on the interior and `SublevelStokes` for the two integrals and the error. For each local test, integration by parts must still give a common continuous functional of the gradients for the cut solution and the smooth approximants once the test support lies inside the sublevel. The identification of the weighted weak limit is proved from these data.
+- The ambient and domain atlases and metrics are separate parameters. `Trace.Tensor.Restriction` states that the inclusion is holomorphic in charts and that the metric on $\Omega$ is the pullback of the ambient metric, as for the single $\omega$ of v7.
+- For Lemmas 2.2 and 2.3, `Trace.Tensor.BoundaryProblems` supplies smooth representatives up to the boundary of the solutions in the closed Dirichlet graphs and `SublevelStokes` for the unweighted and weighted integrals and the gradient error. The compactly supported test argument above does not prove the boundary Stokes formulas.
 
 ## Theorem 1.2
 

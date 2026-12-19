@@ -19,6 +19,7 @@ import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
 import Bridges.TraceTensorProofV7
+import Bridges.TraceBoundaryProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -189,6 +190,12 @@ open DivisorNeighborhoods
 #check Trace.Tensor.Reader.realize
 #check Trace.Tensor.Solutions.toSublevels
 #check Trace.theorem_1_1_of_tensor_tests
+#check Trace.Tensor.transfer_integral
+#check Trace.Tensor.Approximants.identify
+#check Trace.Tensor.sublevel_graph
+#check Trace.Tensor.FiniteProblems.steinData
+#check Trace.Tensor.interior_equation
+#check Trace.theorem_1_1_of_boundary_data
 #check Gamma.LineTube.transverse
 #check Gamma.SquareCurve.geometry
 #check Gamma.torsionNormal_iff
@@ -691,6 +698,34 @@ open DivisorNeighborhoods
 #print axioms Trace.Tensor.Reader.realize
 #print axioms Trace.Tensor.Solutions.toSublevels
 #print axioms Trace.theorem_1_1_of_tensor_tests
+#print axioms Trace.Tensor.single_change
+#print axioms Trace.Tensor.SmoothUpTo.extension
+#print axioms Trace.Tensor.unitTrace_inner
+#print axioms Trace.Tensor.mixedDirection_inner
+#print axioms Trace.Tensor.dc_power
+#print axioms Trace.Tensor.transfer_integral
+#print axioms Trace.Tensor.trace_test
+#print axioms Trace.Tensor.mixed_test
+#print axioms Trace.Tensor.on_open
+#print axioms Trace.Tensor.put_test
+#print axioms Trace.Tensor.TestDirection.functional
+#print axioms Trace.Tensor.TestDirection.detect
+#print axioms Trace.Tensor.Approximants.detect
+#print axioms Trace.Tensor.Approximants.orthogonal
+#print axioms Trace.Tensor.Approximants.identify
+#print axioms Trace.Tensor.Approximants.steinData
+#print axioms Trace.Tensor.function_of_gradient
+#print axioms Trace.Tensor.sublevel_graph
+#print axioms Trace.Tensor.FiniteProblems.approximants
+#print axioms Trace.Tensor.cut_agrees
+#print axioms Trace.Tensor.FiniteProblems.steinData
+#print axioms Trace.Tensor.laplace_coefficient
+#print axioms Trace.Tensor.trace_continuous
+#print axioms Trace.Tensor.scalar_transfer
+#print axioms Trace.Tensor.Restriction.restrict_test
+#print axioms Trace.Tensor.interior_equation
+#print axioms Trace.Tensor.BoundaryProblems.finite
+#print axioms Trace.theorem_1_1_of_boundary_data
 #print axioms Gamma.foot
 #print axioms Gamma.ray
 #print axioms Gamma.NormalFrames.continuous_foot
