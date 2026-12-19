@@ -43,11 +43,11 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 ## What remains conditional
 
-**Theorem 1.1.** [The local statement](Bridges/TraceSteinV7.lean) glues the local smooth representatives in Lemma 2.1. [The cutoff calculation](Bridges/TraceMultipliersV7.lean) constructs the three operators in Lemma 2.3 using compact Stokes. [The divisor action](Bridges/TraceDivisorV7.lean) agrees with the ANNS III.2.99 integrals on compact tests. The smooth test decomposition, integration sources, metric frame, elliptic estimates and [other inputs](Bridges/README.md#theorem-11) remain explicit.
+**Theorem 1.1.** [The local proof](Bridges/TraceSteinV7.lean) now constructs the [energy spaces](Bridges/TraceEnergyV7.lean) and the [error terms](Bridges/TraceErrorV7.lean) of Lemma 2.2. It proves their cancellation and reduces the horizontal tests in (2.8) to a [single-chart formula](Bridges/TraceMixedV7.lean) for mixed derivatives. That formula, chart volumes, integration sources, the metric frame, operator bounds and measurability, elliptic estimates and [other inputs](Bridges/README.md#theorem-11) remain explicit.
 
-**Theorem 1.2.** [The flow argument](Bridges/GammaHolonomyV7.lean) uses adapted submersion charts, a partition of unity and ANNS I.8 to transport nearby fibers and their curves in Lemma 3.1. The suspension and compatible charts, normal bundle data, Ueda's potential and the classification results remain inputs.
+**Theorem 1.2.** [The submersion argument](Bridges/GammaSubmersionV7.lean) supplies the simultaneous charts and the open fiber charts used by [the two flows](Bridges/GammaHolonomyV7.lean) in Lemma 3.1. The suspension family with its projection, local sections on the smooth divisor and immersed fibers, normal tube data, Ueda's potentials and the classification results remain inputs.
 
-**Theorem 1.3(2).** [The order comparison](Bridges/CurveUedaV7.lean) uses local defining equations with the fixed flat transitions. A constant rescaling on the compact connected curve gives the required normalization for any generator. The Kähler neighborhood and unitary flat structure are hypotheses in v7. Ueda's two growth results remain inputs at positive finite type.
+**Theorem 1.3(2).** [The curve argument](Bridges/CurveLocalDataV7.lean) constructs the locally constant cocycle from unitary changes of holomorphic frame and uses compactness and connectedness to make the two growth conclusions uniform. The Kähler neighborhood and unitary flat structure are hypotheses in v7. At positive finite type the proof still takes the two cited results of Ueda with conclusions local along the curve.
 
 The [optional build](Bridges/README.md#reproduce-the-optional-build) uses the ANNS source snapshot containing III.2.99. Check the required source versions before running the manifold audit.
 
