@@ -295,6 +295,10 @@ structure SmoothExhaustion (V : Type*) [NormedAddCommGroup V] [InnerProductSpace
   levi : ∀ k, 0 ≤ boundary k
   stokes : ∀ k, ‖t k‖ ^ 2 - ‖A k‖ ^ 2 = boundary k - error (v k)
 
+-- Each open set in Lemma 2.3 has its own space of test gradients.
+variable {Energy : ι → Type*} [∀ j, NormedAddCommGroup (Energy j)]
+    [∀ j, InnerProductSpace ℝ (Energy j)]
+
 /-- Lemma 2.2 after the limits in the local exhaustion have been identified. -/
 theorem hessian_nonneg_of_local_exhaustions (T : E →ₗ[ℝ] F) (H : E)
     (W : ι → E →ₗ[ℝ] E) (P : ι → F →ₗ[ℝ] F)
@@ -303,7 +307,7 @@ theorem hessian_nonneg_of_local_exhaustions (T : E →ₗ[ℝ] F) (H : E)
     (hW : ∀ x, ∑ j, W j (W j x) = x)
     (hP : ∀ x, ∑ j, P j (P j x) = x)
     (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0)
-    (ex : ∀ j, SmoothExhaustion V (W j H) (P j (T H)) (R (δ j))) :
+    (ex : ∀ j, SmoothExhaustion (Energy j) (W j H) (P j (T H)) (R (δ j))) :
     0 ≤ square T H := by
   refine hessian_nonneg T H W P (partition_norm_sq W hWs hW)
     (partition_norm_sq P hPs hP) δ R hδ (fun j => (ex j).A) (fun j => (ex j).t)
@@ -337,7 +341,7 @@ theorem intersection_of_local_exhaustions (T : E →ₗ[ℝ] F) (A H : E) (q : �
     (ex : ∀ j, SmoothExhaustion V (W j H) (P j (T H)) (R (δ j))) :
     q ≤ 0 ∧ (q = 0 ↔ ∃ Z ∈ D, A - (2 * Real.pi) • Z = 0) := by
   apply intersection_and_flatness T A H q D hH hq hmixed hlap
-  exact hessian_nonneg_of_local_exhaustions T H W P hWs hPs hW hP δ R hδ ex
+  exact hessian_nonneg_of_local_exhaustions (Energy := fun _ => V) T H W P hWs hPs hW hP δ R hδ ex
 
 /-- The bounded sequence of extensions by zero in Lemma 2.3 admits a
 weakly convergent subsequence. The Dirichlet convergence identifies its
@@ -476,7 +480,7 @@ theorem hessian_nonneg_of_dirichlet_exhaustions
     (hW : ∀ x, ∑ j, W j (W j x) = x)
     (hP : ∀ x, ∑ j, P j (P j x) = x)
     (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0)
-    (ex : ∀ j, DirichletExhaustion V T (W j) (P j) H (R (δ j))) :
+    (ex : ∀ j, DirichletExhaustion (Energy j) T (W j) (P j) H (R (δ j))) :
     0 ≤ square T H := by
   have hP' (j : ι) : Continuous (P j) := by
     refine ((P j).mkContinuous 1 ?_).continuous
@@ -486,7 +490,7 @@ theorem hessian_nonneg_of_dirichlet_exhaustions
     rw [partition_norm_sq P hPs hP z] at he
     rw [one_mul]
     nlinarith [norm_nonneg z,norm_nonneg (P j z)]
-  exact hessian_nonneg_of_local_exhaustions T H W P hWs hPs hW hP δ R hδ
+  exact hessian_nonneg_of_local_exhaustions (Energy := Energy) T H W P hWs hPs hW hP δ R hδ
     (fun j => ((ex j).toSmooth (hWs j) (hP' j)).some)
 
 /-- Theorem 1.1 in the curvature model using the Dirichlet data
@@ -507,7 +511,7 @@ theorem intersection_of_dirichlet_exhaustions
     (ex : ∀ j, DirichletExhaustion V T (W j) (P j) H (R (δ j))) :
     q ≤ 0 ∧ (q = 0 ↔ ∃ Z ∈ D, A - (2 * Real.pi) • Z = 0) := by
   apply intersection_and_flatness T A H q D hH hq hmixed hlap
-  exact hessian_nonneg_of_dirichlet_exhaustions T H W P hWs hPs hW hP δ R hδ ex
+  exact hessian_nonneg_of_dirichlet_exhaustions (Energy := fun _ => V) T H W P hWs hPs hW hP δ R hδ ex
 
 end Assembly
 

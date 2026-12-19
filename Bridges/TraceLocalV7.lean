@@ -115,6 +115,9 @@ theorem LocalDirichlet.representative {w : E →ₗ[ℝ] E} {p : F →ₗ[ℝ] F
   have hn : ⟪y,y⟫_ℝ = 0 := (inner_sub_right (𝕜 := ℝ) y (T Z) d.rhs).trans (sub_eq_zero.mpr he)
   exact sub_eq_zero.mp (inner_self_eq_zero.mp hn)
 
+variable {Energy : ι → Type*} [∀ j, NormedAddCommGroup (Energy j)]
+    [∀ j, InnerProductSpace ℝ (Energy j)]
+
 variable (M : HessianPartition D W)
 
 omit [TopologicalSpace.SeparableSpace E] [CompleteSpace E] in
@@ -133,10 +136,10 @@ theorem local_representatives (hT : Continuous T)
     (hw : ∀ j x y, ⟪W j x,y⟫_ℝ = ⟪x,W j y⟫_ℝ)
     (ht : ∀ j z, T (W j z) = P j (T z))
     {H : D} {b : ι → ℝ}
-    (ex : ∀ j, LocalDirichlet V T (W j) (P j)
+    (ex : ∀ j, LocalDirichlet (Energy j) T (W j) (P j)
       ((M.weight j).comp M.into) (M.weight j H) (b j)) :
     ∃ Z, M.into Z = H ∧ (∀ j, P j (ex j).rhs = P j (T Z)) ∧
-      Nonempty (∀ j, DirichletExhaustion V T (W j) (P j) Z (b j)) := by
+      Nonempty (∀ j, DirichletExhaustion (Energy j) T (W j) (P j) Z (b j)) := by
   choose A hA using fun j => (ex j).representative hT
   let Z := ∑ j, W j (W j (A j))
   have hZ : M.into Z = H := by
@@ -174,7 +177,7 @@ theorem lemma_2_2_v7 (hT : Continuous T)
     (hP : ∀ x, ∑ j, P j (P j x) = x)
     (ht : ∀ j z, T (W j z) = P j (T z))
     (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0)
-    (H : D) (ex : ∀ j, LocalDirichlet V T (W j) (P j)
+    (H : D) (ex : ∀ j, LocalDirichlet (Energy j) T (W j) (P j)
       ((M.weight j).comp M.into) (M.weight j H) (R (δ j))) :
     ∃ Z, M.into Z = H ∧ ‖Z‖ ^ 2 = ∑ j, ‖W j Z‖ ^ 2 ∧ 0 ≤ square T Z := by
   obtain ⟨Z,hZ,_,⟨d⟩⟩ := local_representatives M hT hw ht ex
@@ -243,7 +246,7 @@ theorem basis_of_local_dirichlet
       (a : E), M.into a = d ⟨g.curvature cover,hg⟩ →
     square T ((2 * Real.pi) • a) = (2 * Real.pi) ^ 2 * q →
     (∀ z, M.into z = d ⟨levi (H n) f,hreg⟩ → mixed T ((2 * Real.pi) • a) z = 0) →
-    ∀ (ex : ∀ j, LocalDirichlet V T (W j) (P j)
+    ∀ (ex : ∀ j, LocalDirichlet (Energy j) T (W j) (P j)
       ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (R (δ j))),
     (∀ j, (4 * Real.pi) • P j (ex j).rhs = (2 : ℝ) • P j (T ((2 * Real.pi) • a))) →
     q ≤ 0 ∧
@@ -265,7 +268,7 @@ theorem basis_of_local_dirichlet
   obtain ⟨hz',hez⟩ := hrep ⟨levi (H n) f,hreg⟩ Z hZ
   change incl ⟨g.curvature cover,ha'⟩ = a at hea
   change incl ⟨levi (H n) f,hz'⟩ = Z at hez
-  have out := basis_of_dirichlet_exhaustions (V := V) (ι := ι) (G := G) h hk hy cover
+  have out := basis_of_dirichlet_exhaustions (Energy := Energy) (ι := ι) (G := G) h hk hy cover
     S incl hi T q e g f hf ha' hz'
   dsimp only at out
   rw [hea,hez] at out

@@ -73,10 +73,12 @@ theorem corrected_curvature (x : X) :
 end Metric
 
 open scoped InnerProductSpace
-variable {E F V G ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E F G ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [AddCommGroup G] [Module ℝ G] [Fintype ι]
+
+variable {Energy : ι → Type*} [∀ j, NormedAddCommGroup (Energy j)]
+    [∀ j, InnerProductSpace ℝ (Energy j)]
 
 /-- Apply (2.11) to the given Poisson solution. When q vanishes, its
 own Hessian gives the required correction. -/
@@ -129,7 +131,7 @@ theorem basis_of_dirichlet_exhaustions [TopologicalSpace.SeparableSpace E] [Comp
     (∀ j x y, ⟪P j x,y⟫_ℝ = ⟪x,P j y⟫_ℝ) →
     (∀ x, ∑ j, B j (B j x) = x) → (∀ x, ∑ j, P j (P j x) = x) →
     ∀ (δ : ι → G) (R : G →ₗ[ℝ] ℝ), (∑ j, δ j) = 0 →
-    (∀ j, DirichletExhaustion V T (B j) (P j) Z (R (δ j))) →
+    (∀ j, DirichletExhaustion (Energy j) T (B j) (P j) Z (R (δ j))) →
     q ≤ 0 ∧
       (q = 0 ↔ ∀ x, (correctedMetric g hf).curvature cover x = 0) ∧
       (q = 0 → (𝓝ˢ Y).HasBasis (fun U : Set X => IsOpen U ∧ IsConnected U ∧ Y ⊆ U ∧

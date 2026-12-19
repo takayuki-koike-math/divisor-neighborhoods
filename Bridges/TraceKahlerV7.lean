@@ -124,6 +124,9 @@ theorem weighted_rhs {V₀ : ι → Set X} (φ : LocalWeights n Ω V₀) (j₀ j
 end BoundaryExhaustion
 
 
+variable {Energy : ι → Type*} [∀ j, NormedAddCommGroup (Energy j)]
+    [∀ j, InnerProductSpace ℝ (Energy j)]
+
 variable {r : ℕ} [ChartedSpace (ANNS.BoxFormStokes.Model r) Ω]
     [IsManifold 𝓘(ℝ, ANNS.BoxFormStokes.Model r) ∞ Ω]
     {I₀ : Type} {c : I₀ → OpenPartialHomeomorph Ω (ANNS.BoxFormStokes.Model r)}
@@ -162,14 +165,15 @@ theorem theorem_1_1_of_kahler (hn : 2 ≤ n)
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
+    (∀ x v, part (2*n) v = 0 → m.top x v = 0) ∧
     ∀ TD t : m.B →+ ℝ,
     (∀ v, IsCompact (m.rep.support v) →
       TD v - m.rep.functional (R₀ * v) = t (m.D.ddc v)) →
-    ∀ R : (Ω → Piece (H n) 2) →ₗ[ℝ] ℝ,
+    ∀ err : B → ι → ℝ, (∀ z, ∑ j, err z j = 0) →
     (∀ u f, WeakPoisson (dirichletGraph μ grad Ω) ((2 : ℝ) • T ((2 * Real.pi) • a)) u →
       SmoothRepresentative μ Ω h u.1 f →
-      ∃ (hreg : levi (H n) f ∈ J) (ex : ∀ j, BoundaryExhaustion μ n V T (W j) (w.weight μ j₀ j)
-        ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (R (w.errorForm j))
+      ∃ (hreg : levi (H n) f ∈ J) (ex : ∀ j, BoundaryExhaustion μ n (Energy j) T (W j) (w.weight μ j₀ j)
+        ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (err u.2 j)
           ((Ω : Set X) ∩ V₀ j)),
         ∀ j, ∀ᵐ x ∂μ, x ∈ Ω → w.φ j x ≠ 0 →
           (4 * Real.pi) * (ex j).rhs x = 2 * T ((2 * Real.pi) • a) x) →
@@ -204,16 +208,22 @@ theorem theorem_1_1_of_kahler (hn : 2 ≤ n)
     filter_upwards [hta] with x hx
     intro hΩ
     exact hx.trans (dite_eq_left hΩ)
-  refine ⟨m,g,K,a,R₀,hK,hY,hout,⟨hg,ha⟩,hR,hclosed,hs,?_⟩
-  intro TD t pl R localData
+  have htop (x : Ω) (v : Total (H n)) (hz : part (2*n) v = 0) : m.top x v = 0 := by
+    rw [show 2*n = r+1 by simpa only [Fintype.card_fin] using hd] at hz
+    let u := (N.frames C).pointBasis x
+    change part (r+1) v u / part (r+1) (Kahler.vol (κ.toBackground.frame b x)) u = 0
+    rw [hz]
+    exact zero_div _
+  refine ⟨m,g,K,a,R₀,hK,hY,hout,⟨hg,ha⟩,hR,hclosed,hs,htop,?_⟩
+  intro TD t pl err hδ localData
   have hb : ∀ᵐ x ∂μ, x ∉ Ω → T ((2 * Real.pi) • a) x = 0 := by
     rw [map_smul]
     filter_upwards [hta,Lp.coeFn_smul (2 * Real.pi) (T a)] with x hx heq
     intro hy'
     rw [heq,Pi.smul_apply,hx,extendScalar,dite_eq_right hy',smul_zero]
-  refine theorem_1_1_of_currents (V := V) μ Ω h grad M hn hpc hc hkΩ he hr hk hy cover J d
-    hinj hT hw (w.weight_symmetric μ j₀) (w.weight_squares μ j₀) ht w.errorForm R
-    w.cancellation e g hg a ha ⟨_,hs⟩ m R₀ hR hclosed K hK hvan TD t pl ?_ ?_
+  refine theorem_1_1_of_currents (Energy := Energy) μ Ω h grad M hn hpc hc hkΩ he hr hk hy cover J d
+    hinj hT hw (w.weight_symmetric μ j₀) (w.weight_squares μ j₀) ht err hδ
+    e g hg a ha ⟨_,hs⟩ m R₀ hR hclosed K hK hvan TD t pl ?_ ?_
   · intro β z hz hβ
     obtain ⟨hi,heq⟩ := pair.tensor ⟨g.curvature cover,hg⟩ β a z ha hz (g.curvature_real cover) hβ
     exact mixed_of_L2 μ Ω κ.toBackground T b _ _ (g.curvature_real cover) a z hta

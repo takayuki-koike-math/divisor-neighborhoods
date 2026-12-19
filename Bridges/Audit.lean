@@ -18,6 +18,15 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.TraceBoundsV7
+import Bridges.TraceChartFormsV7
+import Bridges.GammaProductV7
+import Bridges.CurveComparisonV7
+import Bridges.TraceEnergyV7
+import Bridges.GammaSubmersionV7
+import Bridges.CurveLocalDataV7
+import Bridges.TraceMixedV7
+import Bridges.TraceErrorV7
 import Bridges.TraceDivisorV7
 import Bridges.TraceMultipliersV7
 import Bridges.GammaHolonomyV7
@@ -35,6 +44,27 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.MetricFrame.error_bounds
+#check Trace.PL.ChartTest.coefficient
+#check Trace.PL.FormChart.mixed
+#check Trace.PL.FormData.testData
+#check Gamma.Projection.product_sections
+#check Gamma.Projection.openFiber
+#check Gamma.Projection.divisorEquations
+#check Gamma.theorem_1_2_of_product
+#check VersionSeven.uedaOrder_iff_transverseOrder
+#check VersionSeven.theorem_1_3_2_transverse_v7
+#check VersionSeven.theorem_1_3_2_fixed_v7
+
+#check Trace.ErrorPairing.cancellation
+#check Trace.ErrorPairing.cut
+#check Trace.MetricFrame.errorCoeff_gradient
+#check Trace.PL.TestData.localData
+#check Gamma.Projection.simultaneous
+#check Gamma.Projection.fiberAtlas
+#check Gamma.theorem_1_2_of_submersions
+#check VersionSeven.theorem_1_3_2_local_data_v7
 
 #check Trace.LocalInteriorRegularity.global
 #check Trace.PL.frame
@@ -94,6 +124,128 @@ open DivisorNeighborhoods
 #check VersionSeven.curve_restriction_iso
 #check VersionSeven.curveType_iff_lifts
 #check VersionSeven.theorem_1_3_2_curve_v7
+
+#print axioms Trace.MetricFrame.test_differential
+#print axioms Trace.MetricFrame.test_gradient
+#print axioms Trace.MetricFrame.error_entry
+#print axioms Trace.MetricFrame.error_bounds
+#print axioms Trace.PL.ChartTest.complement
+#print axioms Trace.PL.ChartTest.coefficient
+#print axioms Trace.PL.ChartTest.component_value
+#print axioms Trace.PL.ChartTest.toTest
+#print axioms Trace.PL.ChartTest.tests
+#print axioms Trace.PL.ChartTest.word_degree
+#print axioms Trace.PL.ChartTest.top_degree
+#print axioms Trace.PL.ChartTest.top_density
+#print axioms Trace.PL.FormChart.jac
+#print axioms Trace.PL.FormChart.jac_complex
+#print axioms Trace.PL.FormChart.jac_pos
+#print axioms Trace.PL.FormChart.read_density
+#print axioms Trace.PL.FormChart.scaled_top
+#print axioms Trace.PL.FormChart.jac_continuous
+#print axioms Trace.PL.FormChart.volume
+#print axioms Trace.PL.FormChart.complement_zero
+#print axioms Trace.PL.FormChart.mixed
+#print axioms Trace.PL.chartCoordinates
+#print axioms Trace.PL.FormData.testData
+#print axioms Gamma.Projection.square_discrete
+#print axioms Gamma.Projection.squareProjection
+#print axioms Gamma.Projection.square_cover
+#print axioms Gamma.Projection.liftPoint
+#print axioms Gamma.Projection.liftChart
+#print axioms Gamma.Projection.lift_mem
+#print axioms Gamma.Projection.translations
+#print axioms Gamma.Projection.squareAtlas
+#print axioms Gamma.Projection.square_pure
+#print axioms Gamma.Projection.curveFamily
+#print axioms Gamma.Projection.curve_pure
+#print axioms Gamma.Projection.product_sections
+#print axioms Gamma.Projection.levelFrame
+#print axioms Gamma.Projection.level
+#print axioms Gamma.Projection.openFiber
+#print axioms Gamma.Projection.divisorFrame
+#print axioms Gamma.Projection.divisor_empty_interior
+#print axioms Gamma.Projection.patch_exists
+#print axioms Gamma.Projection.DefiningPatch.local_ratio
+#print axioms Gamma.Projection.DefiningPatch.cancel
+#print axioms Gamma.Projection.DefiningPatch.ratio
+#print axioms Gamma.Projection.DefiningPatch.ratio_eq
+#print axioms Gamma.Projection.DefiningPatch.ratio_good
+#print axioms Gamma.Projection.DefiningPatch.ratio_inv
+#print axioms Gamma.Projection.divisorEquations
+#print axioms Gamma.theorem_1_2_of_product
+#print axioms VersionSeven.CurveEquations.Transverse
+#print axioms VersionSeven.CurveEquations.factor_ne_of_transverse
+#print axioms VersionSeven.CurveEquations.quotient
+#print axioms VersionSeven.transverseOrder
+#print axioms VersionSeven.transverse_factor
+#print axioms VersionSeven.uedaOrder_iff_transverseOrder
+#print axioms VersionSeven.transverseType
+#print axioms VersionSeven.TransverseFormula
+#print axioms VersionSeven.CurveLocalFormula.transverse
+#print axioms VersionSeven.theorem_1_3_2_transverse_v7
+#print axioms VersionSeven.theorem_1_3_2_fixed_v7
+
+#print axioms Trace.localGradients
+#print axioms Trace.localGradients.complete
+#print axioms Trace.localTest
+#print axioms Trace.localTest_dense
+#print axioms Trace.localGradients.member
+#print axioms Trace.weightOperator
+#print axioms Trace.ErrorPairing.field
+#print axioms Trace.ErrorPairing.term
+#print axioms Trace.ErrorPairing.integral
+#print axioms Trace.ErrorPairing.integrable
+#print axioms Trace.ErrorPairing.cancellation
+#print axioms Trace.ErrorPairing.form
+#print axioms Trace.ErrorPairing.form_eq
+#print axioms Trace.MetricFrame.grad_cut_ae
+#print axioms Trace.ErrorPairing.cut
+#print axioms Trace.MetricFrame.coordinates
+#print axioms Trace.MetricFrame.covector
+#print axioms Trace.MetricFrame.covector_gradient
+#print axioms Trace.MetricFrame.errorDensity
+#print axioms Trace.MetricFrame.densityLinear
+#print axioms Trace.MetricFrame.densityOp
+#print axioms Trace.MetricFrame.densityOp_apply
+#print axioms Trace.MetricFrame.errorCoeff
+#print axioms Trace.MetricFrame.errorCoeff_gradient
+#print axioms Trace.MetricFrame.errorOp
+#print axioms Trace.MetricFrame.errors
+#print axioms Trace.PL.polarized_mixed
+#print axioms Trace.PL.Rows.zero
+#print axioms Trace.PL.Rows.congr
+#print axioms Trace.PL.Rows.sum
+#print axioms Trace.PL.Rows.directional
+#print axioms Trace.PL.Rows.mixed
+#print axioms Trace.PL.Patch.chartEmbedding
+#print axioms Trace.PL.Patch.chartSigmaFinite
+#print axioms Trace.PL.Patch.chart
+#print axioms Trace.PL.mixed_rows
+#print axioms Trace.PL.mixed_integrable
+#print axioms Trace.PL.rows_of_chart
+#print axioms Trace.PL.Patch.Volume.embedding
+#print axioms Trace.PL.Patch.Volume.absolute
+#print axioms Trace.PL.Patch.Volume.rows
+#print axioms Trace.PL.MixedCoordinates.chart_rows
+#print axioms Trace.PL.MixedCoordinates.rows
+#print axioms Trace.PL.MixedCoordinates.display
+#print axioms Trace.PL.TestData.localData
+#print axioms Trace.PL.TestData.of_resolution
+#print axioms Gamma.Projection.ParameterSections.submersive
+#print axioms Gamma.Projection.adapted
+#print axioms Gamma.Projection.parameter
+#print axioms Gamma.Projection.simultaneous
+#print axioms Gamma.Projection.fiber_chart
+#print axioms Gamma.Projection.fiberAtlas
+#print axioms Gamma.theorem_1_2_of_submersions
+#print axioms VersionSeven.UedaUpperLocal.uniform
+#print axioms VersionSeven.UedaLowerLocal.uniform
+#print axioms VersionSeven.UnitaryOnCurve.good_transition
+#print axioms VersionSeven.UnitaryOnCurve.locally_constant
+#print axioms VersionSeven.UnitaryOnCurve.cocycle
+#print axioms VersionSeven.UedaFormula.local_inputs
+#print axioms VersionSeven.theorem_1_3_2_local_data_v7
 
 #print axioms Trace.LocalInteriorRegularity.global
 #print axioms Trace.equation_2_8_frame_integral
@@ -205,7 +357,6 @@ open DivisorNeighborhoods
 #print axioms Trace.local_load
 #print axioms Trace.SteinData.boundary
 #print axioms Trace.SteinData.boundary_rhs
-#print axioms Trace.LocalEnergy.member
 #print axioms Trace.CutoffOperators.exhaustion
 #print axioms Trace.log_in_complex_chart
 #print axioms Trace.log_measure_near

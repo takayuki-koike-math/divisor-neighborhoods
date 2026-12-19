@@ -529,45 +529,42 @@ theorem local_load (ho : IsOpen U) (g : testsIn (H n) U →ₗ[ℝ] V) (h : Dens
 end LocalLoad
 
 /-- Input on U for Lemma 2.3. The test equation uses the scalar source
-F, recorded as rhs = F/(4π). The error field is the realization of
-ddᶜφ ∧ Bω in real orthonormal coordinates. The last field invokes the
+F, recorded as rhs = F/(4π). The bilinear form is fixed before
+choosing the smooth approximants and is evaluated at each solution. The last field invokes the
 boundary regularity step and the realizations of the smooth forms. -/
 structure SteinData (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
     (n : ℕ) [ChartedSpace (H n) X] [IsManifold 𝓘(ℂ,H n) ∞ X]
     (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (t : E →ₗ[ℝ] Lp ℝ 2 μ) (w : E →ₗ[ℝ] E) (p : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ)
-    (loc : E →ₗ[ℝ] D) (target : D) (err : ℝ) (U : Set X) (P : SteinPotential n U)
+    (loc : E →ₗ[ℝ] D) (target : D) (error : V →L[ℝ] V →L[ℝ] ℝ) (U : Set X) (P : SteinPotential n U)
     (rhs : Lp ℝ 2 μ) (g : testsIn (H n) U →ₗ[ℝ] V) (u : V) where
   test : Set E
   K : E → Set X
   compactTests : ∀ j ∈ test, IsCompact (K j) ∧ K j ⊆ U
   pairing : E → V →L[ℝ] ℝ
   identify : ∀ Z, (∀ j ∈ test, ⟪Z,j⟫_ℝ = pairing j u) → loc Z = target
-  field : ErrorField X (EuclideanSpace ℝ (Fin (2*n)))
-  grad : V →L[ℝ] Lp (EuclideanSpace ℝ (Fin (2*n))) 2 μ
-  limit : (∫ x, ⟪field.op x (grad u x),grad u x⟫_ℝ ∂μ) = err
   smooth : ∀ k (v : P.space g k),
     (∀ j : testsIn (H n) U, tsupport (j.val.val : X → ℝ) ⊆ P.sublevel k →
       ⟪(v : V),g j⟫_ℝ = -(∫ x in U, (4 * Real.pi * rhs x) * j.val.val x ∂μ)) →
     ∃ A : E, ⇑(t A) =ᵐ[μ] (P.sublevel k).indicator rhs ∧
       Nonempty (SublevelStokes P k (square t A) (‖p (t A)‖ ^ 2 - ‖w A‖ ^ 2)
-        (∫ x, ⟪field.op x (grad v x),grad v x⟫_ℝ ∂μ)) ∧
+        (error v v)) ∧
       ∀ j ∈ test, K j ⊆ P.sublevel k → ⟪A,j⟫_ℝ = pairing j v
 
 namespace SteinData
 
 variable [CompleteSpace V] {P : SteinPotential n U}
     {t : E →ₗ[ℝ] Lp ℝ 2 μ} {w : E →ₗ[ℝ] E} {p : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ}
-    {loc : E →ₗ[ℝ] D} {target : D} {err : ℝ}
+    {loc : E →ₗ[ℝ] D} {target : D} {error : V →L[ℝ] V →L[ℝ] ℝ}
     {rhs : Lp ℝ 2 μ} {g : testsIn (H n) U →ₗ[ℝ] V} {u : V}
-    (q : SteinData μ n V t w p loc target err U P rhs g u)
+    (q : SteinData μ n V t w p loc target error U P rhs g u)
     (hd : DenseRange g) (hp : ∃ C : ℝ, ∀ j, ‖testInclusion μ j.val‖ ≤ C * ‖g j‖)
     (hs : rhs ∈ zeroExtensions μ U)
     (hw : ∀ j, ⟪u,g j⟫_ℝ = -(∫ x in U, (4 * Real.pi * rhs x) * j.val.val x ∂μ))
 
 /-- Construct the local exhaustion used in the proof of Theorem 1.1.
 All auxiliary boundary charts come from the same exhaustion function. -/
-def boundary : BoundaryExhaustion μ n V t w p loc target err U :=
+def boundary : BoundaryExhaustion μ n V t w p loc target (error u u) U :=
   let h := local_load P.opened g hd hp.choose_spec rhs u hw
   { s := P.sublevel
     opened := P.sublevel_open
@@ -592,17 +589,15 @@ def boundary : BoundaryExhaustion μ n V t w p loc target err U :=
     compactTests := by rw [P.exhaust]; exact q.compactTests
     pairing := q.pairing
     identify := q.identify
-    error := q.field.integralForm q.grad
-    limit := (q.field.integralForm_eq q.grad u u).trans q.limit
+    error := error
+    limit := rfl
     smooth := by
       intro k v hv
       have he (j : testsIn (H n) U) (hj : tsupport (j.val.val : X → ℝ) ⊆ P.sublevel k) :
           ⟪(v : V),g j⟫_ℝ = -(∫ x in U, (4 * Real.pi * rhs x) * j.val.val x ∂μ) :=
         (hv ⟨g j,P.space_member g j k hj⟩).trans (congrArg Neg.neg (h.choose_spec.2 j))
       obtain ⟨A,ha,⟨s⟩,ht⟩ := q.smooth k v he
-      refine ⟨A,ha,?_,ht⟩
-      rw [q.field.integralForm_eq]
-      exact s.smooth_data }
+      exact ⟨A,ha,s.smooth_data,ht⟩ }
 
 theorem boundary_rhs : (q.boundary hd hp hs hw).rhs = rhs := rfl
 
