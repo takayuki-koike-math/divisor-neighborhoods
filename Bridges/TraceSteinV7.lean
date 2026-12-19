@@ -1,7 +1,7 @@
 module
 
 public import Bridges.TraceBoundsV7
-public import Bridges.TraceChartFormsV7
+public import Bridges.TraceTransportV7
 
 /-!
 # Theorem 1.1 from the local hypotheses of Section 2
@@ -182,7 +182,7 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, Nonempty (PL.FormData m (PL.frame h e i)),
+    ∀ _hdiv : ∀ i, Nonempty (PL.MetricData (PL.frame h e i) κ.toBackground ν),
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame h e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
@@ -223,7 +223,7 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
   intro ν
   let : IsFiniteMeasure ν := finite_volume μ Ω hkΩ
   intro L e κ N hd hv pair lift
-  obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,hdegree,htop⟩ :=
+  obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,hdegree,hder,hconj,htop⟩ :=
     theorem_1_1_of_kahler (Energy := fun j => ↥(localGradients F.grad (O j)))
       μ Ω h F.grad M C hn hpc hc hkΩ he
       (hr.global μ Ω h) hk hy cover J d
@@ -231,7 +231,10 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
   refine ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
   intro hdiv
   obtain ⟨TD,hact,pl⟩ := PL.divisor h cover e g m N κ.isKahler hv R₀ hR hK
-    (fun x hx => (hout x hx).1) (fun i => (hdiv i).map (fun D => (D.testData hdegree).localData))
+    (fun x hx => (hout x hx).1) (fun i => by
+      obtain ⟨D⟩ := hdiv i
+      obtain ⟨F⟩ := PL.MetricData.forms m N hder hconj (PL.frame_compatible h e i) D
+      exact ⟨(F.testData hdegree).localData⟩)
   obtain ⟨t,htest,heq⟩ :=
     equation_2_8 cover e g m TD pl R₀ hR hK (fun x hx => (hout x hx).1)
   refine ⟨TD,hact,⟨t,htest,heq⟩,?_⟩
