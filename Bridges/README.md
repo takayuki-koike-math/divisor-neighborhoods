@@ -51,6 +51,10 @@ All names below are relative to `DivisorNeighborhoods`. [Audit.lean](Audit.lean)
 
 [TraceChartFormsV7](TraceChartFormsV7.lean) derives the single-chart identity in (2.8). Wedge a chart form on the left by $dz_i\wedge d\bar z_j$ and take its ANNS density. Multiplication by $2^n i/(2\pi)$ gives the complementary scalar coefficient. Applying the ANNS formula for $dd^c$ to simple tensors and summing gives the mixed derivatives. Only the full exterior word contributes to the top degree. Normalizing against $\omega^n/n!$ gives the real volume density $2^n\det A$ for the chart matrix $A$. Its positivity and continuity follow from positive definiteness and the smooth chart form of $\omega^n$. The proof also checks compact support before treating the coefficients as ANNS test functions.
 
+[TracePatchV7](TracePatchV7.lean) compares the reconstructed atlas on each trivializing open with the restricted ambient atlas. The chart change is holomorphic and its real derivative is invertible. [TraceRealizeV7](TraceRealizeV7.lean) uses the complementary pairing in ANNS III.1 to recover the exterior coefficients. The resulting algebra isomorphism converts a smooth field of alternating forms into an ANNS chart form.
+
+[TraceDifferentialV7](TraceDifferentialV7.lean) splits the real differential into its Wirtinger components. For the action of $J$ on form arguments, the $d^c$ convention gives $d(Ja)=4\pi J(d^c a)$. [TraceTransportV7](TraceTransportV7.lean) passes to a real integration chart by the chain rule. The smooth local inverse gives smoothness of all components in the complex chart. Uniqueness of the derivative of a germ and injectivity of the realization give both first derivative rules in `PL.MetricChart.forms`. This constructs the test coordinates used in (2.8).
+
 [TraceMixedV7](TraceMixedV7.lean) starts with the coefficient of $dd^c$ on compact tests supported in one complex chart. Polarization and the directional splittings in ANNS convert the mixed derivatives to horizontal tests. The scalar multiples of the tests absorb the Haar factors. A positive chart density gives the reverse absolute continuity needed to transfer the identity. A partition of unity on the compact support then gives `PL.Display`. The integration sources may be supplied component by component or obtained from the desingularization input of ANNS via `PL.TestData.of_resolution`.
 
 [TraceEnergyV7](TraceEnergyV7.lean) takes the closure of the gradients of compactly supported smooth tests in each $\Omega\cap V_j$. The spaces can differ with $j$. The gradient of the cutoff solution belongs to this closure and agrees with the original weak gradient almost everywhere on the support of the weight. [TraceErrorV7](TraceErrorV7.lean) uses the inverse frame and the ANNS exterior algebra to form the coefficient of
@@ -61,7 +65,7 @@ relative to the Kähler volume. The corresponding operators are extended by zero
 
 [TraceSteinV7](TraceSteinV7.lean) glues local smooth representatives of the weak solution on a countable subcover by a smooth partition of unity. `Trace.theorem_1_1_of_local_pseudoconvexity` uses the constructions above for the sign, the equality criterion, a Levi-flat basis in the equality case, and the assertions for every smooth flat metric. The following inputs remain.
 
-- `PL.FormData` requires ANNS coordinates for forms respecting $d$ and $d^c$, their pointwise relation to the manifold forms by tangent pullback, the positive Hermitian matrix for $\omega$, the measurable chart and its volume law, and ANNS integration sources for the components of nonzero multiplicity.
+- `PL.MetricData` supplies the positive Hermitian matrix representing $\omega$ in each patch, measurability of the chart map, the volume law and ANNS integration sources for the components of nonzero multiplicity. These data are independent of the test forms.
 - The ambient volume and calculus and a measurable fiberwise bijective frame realizing the pointwise gradient pairing. The tensor space, the trace and its compatibility with weights, the geometric pairing, the curvature lift and the distributional identifications remain explicit.
 - The smooth-domain Poincaré estimate, local interior regularity, boundary regularity, existence of a smooth strictly plurisubharmonic exhaustion on Stein opens, and the Stokes formulas and test identifications for smooth approximants. The regular domains themselves are constructed in Lean.
 
@@ -87,7 +91,11 @@ For multipliers $1,\lambda$, `Gamma.torsionNormal_iff` tests a nowhere vanishing
 
 [GammaSubmersionV7](GammaSubmersionV7.lean) supplies both sets of charts to that argument. Local parameter sections on the divisor make the restricted projection submersive. ANNS III.2.7 completes the parameter and a normal equation to simultaneous coordinates. Away from the divisor only the parameter is prescribed. The holomorphic inverse function theorem in the two remaining coordinates supplies the open fiber charts. `Gamma.theorem_1_2_of_submersions` obtains local equations from the effective Weil divisor via `WeilFrames.choose`. It still takes the suspension family and its tube, a holomorphic submersion with the sections above, a smooth reduced divisor and holomorphic immersions onto the indicated open parts of the fibers. The normal tube, potential and classification inputs are unchanged.
 
-[GammaProductV7](GammaProductV7.lean) constructs the complex atlas of the square torus by descent along lattice translations. The product description $\mathcal C\simeq E\times S$ gives the dimension and the local sections of the parameter projection. Slice coordinates on its levels and the embedding of the open tubes give the fiber atlases and holomorphic immersions. ANNS III.2.8(i) supplies the local quotients of defining equations of the smooth divisor. Cancellation on its dense complement gives the transition functions. `Gamma.theorem_1_2_of_product` uses this construction directly. The suspension with its holomorphic submersion, the product isomorphism over the parameter, the topological tube with the stated image, the normal tube at finite type and the cited analytic and classification results remain inputs.
+[GammaProductV7](GammaProductV7.lean) constructs the complex atlas of the square torus by descent along lattice translations. The product description $\mathcal C\simeq E\times S$ gives the dimension and the local sections of the parameter projection. Slice coordinates on its levels and the embedding of the open tubes give the fiber atlases and holomorphic immersions. ANNS III.2.8(i) supplies the local quotients of defining equations of the smooth divisor. Cancellation on its dense complement gives the transition functions. `Gamma.theorem_1_2_of_product` uses this construction directly.
+
+[GammaGluingV7](GammaGluingV7.lean) starts with the topological suspension charts of §3. The base coordinates agree and the normal changes are locally the identity, $w\mapsto\lambda w+w^2$ or a branch of its inverse specified by the polynomial equation. Local injectivity rules out a critical point on these branches. ANNS atlas descent supplies a complex structure of dimension three. The parameter projection is a holomorphic submersion. The zero section and the base projection give a proper embedding by ANNS III.2.44, identifying its smooth image with $E\times S$ over $S$. `Gamma.theorem_1_2_of_gluing` passes these conclusions to the product argument.
+
+The Hausdorff, $\sigma$-compact space and its topological sheets, the covering and gluing of the zero section, the tube and its image, the normal tube at finite type and the cited analytic and classification inputs are still required. The overlap equations alone do not identify the holonomy of the two specified loops. The link between the polynomial and the fiberwise classification remains conditional.
 
 ## Theorem 1.3(1)
 
@@ -132,6 +140,8 @@ The conclusion is that for some $m\ge 1$ no generating section on $Y_m$ restrict
 
 [CurveComparisonV7](CurveComparisonV7.lean) uses the fixed transitions on the curve and transverse holomorphic defining equations on a finite cover. Equation (4.6) and the nonvanishing differential show that the local factors are units. Compactness gives a finite cover. `VersionSeven.uedaOrder_iff_transverseOrder` identifies this description with the order in the preceding comparison. `VersionSeven.theorem_1_3_2_fixed_v7` keeps the given flat extension and generator and relates order $m+1$ to the lift to $Y_m$. `VersionSeven.theorem_1_3_2_transverse_v7` also covers the construction from the curve data. The two finite-type growth results of Ueda are still cited in their local form.
 
+[CurveGrowthV7](CurveGrowthV7.lean) compares each transverse equation with the norm of the canonical section and with the Riemannian distance to the curve. `VersionSeven.theorem_1_3_2_growth_v7` uses the two finite-type inputs for the same order. For existence the local growth bounds are expressed in the absolute value of a transverse equation. The potential is still defined on a punctured neighborhood of the whole curve. For the lower bound, take $b<c<\ell$ as in v7. The ANNS smooth plurisubharmonicity criterion and the local comparisons yield the hypotheses of the cited constancy result in transverse coordinates. One constant germ contradicts blow-up. The proof also checks that the preceding distance-based inputs imply the two inputs used here.
+
 ## Coefficients and integrals
 
 [LectureMatrix](LectureMatrix.lean) derives the mixed coefficient from the determinant in the ANNS algebra. Relative to $\omega^n/n!$, for relative matrices $P,Q$ the coefficient of the mixed product with $\omega^{n-2}/(n-2)!$ is
@@ -144,20 +154,19 @@ $$
 
 ## Reproduce the optional build
 
-Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The input trees are read only. The ANNS sources used here are the development snapshot for v0.62.0 containing `ANNS/ChapterIII/LelongPoincare.lean`. The v0.61.0 release lacks this module. [sources.json](sources.json) pins the imported files by content. This repository contains no copies of the external sources.
+Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The ANNS v0.62.0 release includes `ANNS/ChapterIII/LelongPoincare.lean`. The same checkout supplies the Oka sources. [sources.json](sources.json) pins the imported files by content. The input trees are read only. This repository contains no copies of the external sources.
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS](https://github.com/takayuki-koike-math/anns-lean) snapshot with III.2.99 as specified above | 630 + 1,263 from Chapter III |
-| `--oka` | [Oka sources in ANNS v0.60.0](https://github.com/takayuki-koike-math/anns-lean/tree/c6c6ddde3e0459504fa86a7c6a89aad15d188898/Oka). Supply the directory containing `Oka`. | 974 |
-| `--ueda` | [Ueda round 84](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/0409621b26163ebdd4a39d6f710a0d99fa247510), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
+| `--anns` | [ANNS v0.62.0](https://github.com/takayuki-koike-math/anns-lean/tree/44dafc47b780bcb7eaf4807329a0874addb45e1d) including III.2.99 | 630 + 1,263 from Chapter III |
+| `--oka` (defaults to `--anns`) | [Oka in ANNS v0.62.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.62.0/Oka) | 974 |
+| `--ueda` | [Ueda at 93f9337](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
 
-Run from the repository root with the matching source trees. The locally archived `v7-flows-verified-inputs` directory contains `ANNS`, `Oka` and `LeanProjects` together. When using that archive, point all three input flags to the same extracted directory. Choose an unused destination outside every input tree.
+Run from the repository root with the two checkouts above. Choose an unused destination outside every input tree.
 
 ```sh
 python3 Bridges/prepare.py \
   --anns /sources/anns-lean \
-  --oka /sources/anns-lean-v0.60.0 \
   --ueda /sources/ueda-type-linearization-for-singular-curves \
   --dest "$HOME/v7-verification"
 cd "$HOME/v7-verification"

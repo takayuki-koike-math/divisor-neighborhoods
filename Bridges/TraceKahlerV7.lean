@@ -166,6 +166,9 @@ theorem theorem_1_1_of_kahler (hn : 2 ≤ n)
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
     (∀ x v, part (2*n) v = 0 → m.top x v = 0) ∧
+    (∀ v, (N.frames C).Derivative c (fun x => m.ev x v) (fun x => m.ev x (m.D.d v))) ∧
+    (∀ v, (N.frames C).Derivative c (turn Ω (H n) (fun x => m.ev x v))
+      (Kahler.scale • turn Ω (H n) (fun x => m.ev x (m.D.dc v)))) ∧
     ∀ TD t : m.B →+ ℝ,
     (∀ v, IsCompact (m.rep.support v) →
       TD v - m.rep.functional (R₀ * v) = t (m.D.ddc v)) →
@@ -214,7 +217,8 @@ theorem theorem_1_1_of_kahler (hn : 2 ≤ n)
     change part (r+1) v u / part (r+1) (Kahler.vol (κ.toBackground.frame b x)) u = 0
     rw [hz]
     exact zero_div _
-  refine ⟨m,g,K,a,R₀,hK,hY,hout,⟨hg,ha⟩,hR,hclosed,hs,htop,?_⟩
+  refine ⟨m,g,K,a,R₀,hK,hY,hout,⟨hg,ha⟩,hR,hclosed,hs,htop,
+    fun v => ((N.frames C).pair C).d_spec v,fun v => ((N.frames C).pair C).c_spec v,?_⟩
   intro TD t pl err hδ localData
   have hb : ∀ᵐ x ∂μ, x ∉ Ω → T ((2 * Real.pi) • a) x = 0 := by
     rw [map_smul]

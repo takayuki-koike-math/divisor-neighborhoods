@@ -18,6 +18,12 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.TraceRealizeV7
+import Bridges.TracePatchV7
+import Bridges.TraceDifferentialV7
+import Bridges.TraceTransportV7
+import Bridges.GammaGluingV7
+import Bridges.CurveGrowthV7
 import Bridges.TraceBoundsV7
 import Bridges.TraceChartFormsV7
 import Bridges.GammaProductV7
@@ -44,6 +50,19 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Lecture.smooth_field_exists
+#check Trace.PL.frame_compatible
+#check Trace.PL.ChartTest.read_d
+#check Trace.PL.ChartTest.read_dc
+#check Trace.PL.MetricChart.forms
+#check Trace.PL.MetricData.forms
+#check Gamma.SuspensionCharts.submersive
+#check Gamma.theorem_1_2_of_gluing
+#check VersionSeven.transverse_distance
+#check VersionSeven.UedaUpperLocal.transverse
+#check VersionSeven.UedaLowerLocal.transverse
+#check VersionSeven.theorem_1_3_2_growth_v7
 
 #check Trace.MetricFrame.error_bounds
 #check Trace.PL.ChartTest.coefficient
@@ -124,6 +143,74 @@ open DivisorNeighborhoods
 #check VersionSeven.curve_restriction_iso
 #check VersionSeven.curveType_iff_lifts
 #check VersionSeven.theorem_1_3_2_curve_v7
+
+#print axioms Lecture.realize_density
+#print axioms Lecture.realize_injective
+#print axioms Lecture.realize_surjective
+#print axioms Lecture.realizeEquiv
+#print axioms Lecture.realizeEquiv_apply
+#print axioms Lecture.realize_symm_apply
+#print axioms Lecture.realize_symm_realize
+#print axioms Lecture.smooth_field_exists
+#print axioms Trace.PL.Patch.coordinate
+#print axioms Trace.PL.Patch.coordinate_apply
+#print axioms Trace.PL.Patch.Compatible
+#print axioms Trace.PL.openPatch_compatible
+#print axioms Trace.PL.frame_compatible
+#print axioms Trace.PL.ChartTest.readForm
+#print axioms Trace.PL.ChartTest.scalar_times
+#print axioms Trace.PL.ChartTest.dz
+#print axioms Trace.PL.ChartTest.dbar
+#print axioms Trace.PL.ChartTest.real_split
+#print axioms Trace.PL.ChartTest.read_hol
+#print axioms Trace.PL.ChartTest.read_anti
+#print axioms Trace.PL.ChartTest.turn_dz
+#print axioms Trace.PL.ChartTest.turn_dbar
+#print axioms Trace.PL.ChartTest.read_d
+#print axioms Trace.PL.ChartTest.read_dc
+#print axioms Trace.PL.ChartTest.pull_germ
+#print axioms Trace.PL.Patch.tangent
+#print axioms Trace.PL.Patch.tangent_turn
+#print axioms Trace.PL.Patch.transition
+#print axioms Trace.PL.Patch.compare_derivative
+#print axioms Trace.PL.Patch.smooth_chart
+#print axioms Trace.PL.field_exists
+#print axioms Trace.PL.MetricChart.forms
+#print axioms Trace.PL.MetricData.forms
+#print axioms Gamma.SuspensionChange
+#print axioms Gamma.SuspensionCharts.model
+#print axioms Gamma.SuspensionCharts.regular_normal
+#print axioms Gamma.SuspensionCharts.compatible
+#print axioms Gamma.SuspensionCharts.atlas
+#print axioms Gamma.SuspensionCharts.pure
+#print axioms Gamma.SuspensionCharts.forward
+#print axioms Gamma.SuspensionCharts.backward
+#print axioms Gamma.SuspensionCharts.base
+#print axioms Gamma.SuspensionCharts.base_eq
+#print axioms Gamma.SuspensionCharts.base_symm
+#print axioms Gamma.SuspensionCharts.regular_base
+#print axioms Gamma.SuspensionCharts.projection
+#print axioms Gamma.SuspensionCharts.good_projection
+#print axioms Gamma.SuspensionCharts.zero
+#print axioms Gamma.SuspensionCharts.zero_eq
+#print axioms Gamma.SuspensionCharts.base_zero
+#print axioms Gamma.SuspensionCharts.regular_zero
+#print axioms Gamma.SuspensionCharts.embedding
+#print axioms Gamma.SuspensionCharts.smooth
+#print axioms Gamma.SuspensionCharts.product
+#print axioms Gamma.SuspensionCharts.projection_product
+#print axioms Gamma.SuspensionCharts.submersive
+#print axioms Gamma.theorem_1_2_of_gluing
+#print axioms VersionSeven.transverse_radius
+#print axioms VersionSeven.surfaceDistance_radius
+#print axioms VersionSeven.transverse_distance
+#print axioms VersionSeven.UedaUpperTransverse
+#print axioms VersionSeven.UedaLowerTransverse
+#print axioms VersionSeven.UedaUpperTransverse.distance
+#print axioms VersionSeven.UedaUpperLocal.transverse
+#print axioms VersionSeven.UedaLowerLocal.transverse
+#print axioms VersionSeven.UedaLowerTransverse.le_of_admissible
+#print axioms VersionSeven.theorem_1_3_2_growth_v7
 
 #print axioms Trace.MetricFrame.test_differential
 #print axioms Trace.MetricFrame.test_gradient
