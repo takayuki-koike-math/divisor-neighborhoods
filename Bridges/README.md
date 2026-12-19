@@ -41,9 +41,13 @@ All names below are relative to `DivisorNeighborhoods`. [Audit.lean](Audit.lean)
 
 [TraceCurrentV7](TraceCurrentV7.lean) uses Poincaré–Lelong for the local holomorphic equations with their multiplicities. It transfers the smooth metric term by Stokes and decomposes each compact test into a finite sum to prove (2.8). The initial logarithm has compact support. For a flat metric the proof of $dd^c v=T_D$ needs only compactness of the test support. The locally integrable representative agrees almost everywhere with the extended logarithm.
 
+[TraceLogMeasureV7](TraceLogMeasureV7.lean) applies ANNS III.2.89 and III.2.82 in a complex chart. The nonzero germ condition excludes identically polar neighborhoods. Real coordinate changes and continuous truncations transfer the result to the Kähler volume. Thus the support has measure zero and the logarithm of the squared modulus of each local equation is integrable on compact subsets. This works with multiplicities and singular support.
+
+[TracePoincareLelongV7](TracePoincareLelongV7.lean) applies ANNS III.2.99 to the integration current of the principal Weil divisor in each frame. The Cartier condition supplies a nonzero value on each connected component. The proof evaluates the chart formula on horizontal tests, takes the real part and transfers the density from Lebesgue measure to the chosen volume. The factor 2 in the horizontal action cancels the 2 from the normalization $i/(2\pi)$. Summation and the preceding measure argument give all three fields of `LocalPL` in `Trace.PL.localPL`.
+
 [TraceSteinV7](TraceSteinV7.lean) combines these steps in `Trace.theorem_1_1_of_local_pseudoconvexity`. Its conclusion gives the sign, the equality criterion, a Levi-flat basis in the equality case, and the assertions for every smooth flat metric. Inputs still include the following.
 
-- The divisor pairing and local Poincaré–Lelong, the volume nullity of the support and local integrability of the logarithms of the equations.
+- Identification of each trivialization and its equation in ANNS, the volume density in these charts, and the representation of smooth tests by finite sums of horizontal tests. `PL.Display.top` matches the smooth top coefficient of $dd^c$ of a test. `PL.IntegrationData` requires the integration current of the principal divisor and agreement of its action on the same tests. Producing these geometric identifications remains open.
 - The volume charts and geometric realizations of gradients, the cutoff operators, local energy spaces, tensor and scalar pairings, distributions and the error integral.
 - The smooth-domain Poincaré estimate, interior and boundary regularity, existence of a smooth strictly plurisubharmonic exhaustion on Stein opens, and the Stokes formulas and test identifications for smooth approximants. The regular domains themselves are constructed in Lean.
 
@@ -62,6 +66,8 @@ All names below are relative to `DivisorNeighborhoods`. [Audit.lean](Audit.lean)
 [GammaFamilyV7](GammaFamilyV7.lean) proves `Gamma.theorem_1_2_of_suspension_data`. The square lattice quotient gives compactness and connectedness of the curve. Unitary bundle charts identify the unit normal fibers with circles and give an open projection and a compact circle bundle. Restriction to an open disk bundle gives a connected noncompact surface. Uniform shrinking and transversality put the local formulas on Ueda's finite cover into the form used in Lemma 3.1.
 
 For multipliers $1,\lambda$, `Gamma.torsionNormal_iff` tests a nowhere vanishing holomorphic section of a tensor power on the universal cover. Its norm is periodic, so Liouville's theorem gives the root-of-unity criterion. The suspension, the identification of the actual normal bundle with these multipliers and its degree, tubular coordinates, smooth transport and its inverse, Ueda's local expressions and strict positivity, and the cited holonomy and classification implications remain inputs.
+
+[GammaSuspensionV7](GammaSuspensionV7.lean) gives `Gamma.theorem_1_2_of_family_tube`. Local closed disks over the square elliptic curve times the parameter circle give compactness of the family, the outer boundary and the fibers of the closed tube. The interior fibers are connected and noncompact. The divisor on the threefold supplies a smooth metric and its squared section norm. Compactness gives one rescaling for the family. Submersion charts and smooth local identifications in both directions give moving coordinates. Local preservation of the divisor gives equality of the corresponding curves. At finite type, the local expressions for Ueda's potential give a finite cover after shrinking. Inputs still include the suspension and its disk charts, identification of the normal bundle and its degree, local flow data, normal coordinates near the curve at finite type, Ueda's potential and the cited classification results.
 
 ## Theorem 1.3(1)
 
@@ -94,6 +100,10 @@ The conclusion is that for some $m\ge 1$ no generating section on $Y_m$ restrict
 
 `VersionSeven.curveType_iff_lifts` expresses the comparison type by the orders admitting lifts of that generator. Its identification with classical Ueda type still uses the comparison cited in v7. The two growth results of Ueda are needed only at positive finite type. A flat structure on the restricted divisor bundle and a Kähler neighborhood remain inputs.
 
+[CurveFlatV7](CurveFlatV7.lean) treats lines 319–324 with the fixed unitary transitions and generator of v7. Write $u_i=w_i/a_i$ for the defining functions with holomorphic units normalized by that generator. The order condition $t_{ij}u_j-u_i\in\mathcal I_Y^{m+2}$ is equivalent to lifting the generator to $Y_m$. Both directions use the reduced ideal equality in (4.6). Representatives may be chosen separately at each order. The supremum of the attainable positive orders equals the first failed lift, including the infinite case.
+
+`VersionSeven.theorem_1_3_2_system_v7` uses this comparison directly. It takes the flat structure on the curve and a Kähler neighborhood as in v7. The two cited Ueda results are inputs at positive finite type, stated for the normalized defining systems above. The proof makes no comparison with other definitions via obstruction classes.
+
 ## Coefficients and integrals
 
 [LectureMatrix](LectureMatrix.lean) derives the mixed coefficient from the determinant in the ANNS algebra. Relative to $\omega^n/n!$, for relative matrices $P,Q$ the coefficient of the mixed product with $\omega^{n-2}/(n-2)!$ is
@@ -106,18 +116,20 @@ $$
 
 ## Reproduce the optional build
 
-Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Both input trees are read only. The ANNS repository includes all the required Oka modules. This repository contains no copies of the external sources.
+Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The input trees are read only. The ANNS sources used here are the development snapshot for v0.62.0 containing `ANNS/ChapterIII/LelongPoincare.lean`. The v0.61.0 release lacks this module. [sources.json](sources.json) pins the imported files by content. This repository contains no copies of the external sources.
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS v0.60.0](https://github.com/takayuki-koike-math/anns-lean/tree/c6c6ddde3e0459504fa86a7c6a89aad15d188898), including `ANNS/ChapterIII` and [Oka](https://github.com/takayuki-koike-math/anns-lean/tree/c6c6ddde3e0459504fa86a7c6a89aad15d188898/Oka) | 425 + 649 from Chapter III + 974 from Oka |
+| `--anns` | [ANNS](https://github.com/takayuki-koike-math/anns-lean) snapshot with III.2.99 as specified above | 624 + 1,263 from Chapter III |
+| `--oka` | [Oka sources in ANNS v0.60.0](https://github.com/takayuki-koike-math/anns-lean/tree/c6c6ddde3e0459504fa86a7c6a89aad15d188898/Oka). Supply the directory containing `Oka`. | 974 |
 | `--ueda` | [Ueda round 84](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/0409621b26163ebdd4a39d6f710a0d99fa247510), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
 
-Run from the repository root. Replace the two example input paths with the directories containing the exact revisions linked above. Choose an unused destination outside every input tree.
+Run from the repository root with the matching source trees. The locally archived `v7-anns-verified-inputs` directory contains `ANNS`, `Oka` and `LeanProjects` together. When using that archive, point all three input flags to the same extracted directory. Choose an unused destination outside every input tree.
 
 ```sh
 python3 Bridges/prepare.py \
   --anns /sources/anns-lean \
+  --oka /sources/anns-lean-v0.60.0 \
   --ueda /sources/ueda-type-linearization-for-singular-curves \
   --dest "$HOME/v7-verification"
 cd "$HOME/v7-verification"

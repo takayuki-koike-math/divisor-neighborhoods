@@ -18,6 +18,8 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.GammaSuspensionV7
+import Bridges.CurveFlatV7
 import Bridges.GammaFamilyV7
 import Bridges.CurveTypeV7
 import Bridges.GammaStabilityV7
@@ -29,6 +31,18 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.log_measure
+#check Trace.PL.Row.chart_integral
+#check Trace.PL.IntegrationData.formula
+#check Trace.PL.localPL
+#check Gamma.FamilyTube.compact
+#check Gamma.TubeMap.localMotion
+#check Gamma.theorem_1_2_of_family_tube
+#check VersionSeven.CurveEquations.discrepancy_iff
+#check VersionSeven.curveOrder_iff_lift
+#check VersionSeven.comparisonType_eq_curveSystemType
+#check VersionSeven.theorem_1_3_2_system_v7
 
 #check Trace.stein_cover
 #check Trace.metric_current
@@ -127,6 +141,56 @@ open DivisorNeighborhoods
 #print axioms Trace.SteinData.boundary_rhs
 #print axioms Trace.LocalEnergy.member
 #print axioms Trace.CutoffOperators.exhaustion
+#print axioms Trace.log_in_complex_chart
+#print axioms Trace.log_measure_near
+#print axioms Trace.log_measure
+#print axioms Trace.PL.Patch
+#print axioms Trace.PL.Chart
+#print axioms Trace.PL.Row
+#print axioms Trace.PL.Row.test
+#print axioms Trace.PL.Row.horizontal
+#print axioms Trace.PL.Row.top
+#print axioms Trace.PL.Row.density
+#print axioms Trace.PL.Row.transport
+#print axioms Trace.PL.Row.chart_integral
+#print axioms Trace.PL.Row.integral
+#print axioms Trace.PL.Display
+#print axioms Trace.PL.Frame
+#print axioms Trace.PL.Frame.regular
+#print axioms Trace.PL.IntegrationData
+#print axioms Trace.PL.IntegrationData.formula
+#print axioms Trace.PL.localPL
+#print axioms Gamma.FamilyTube.continuous_base
+#print axioms Gamma.FamilyTube.continuous_length
+#print axioms Gamma.FamilyTube.compact
+#print axioms Gamma.FamilyTube.fiber
+#print axioms Gamma.FamilyTube.outer
+#print axioms Gamma.FamilyTube.square
+#print axioms Gamma.FamilyTube.surface
+#print axioms Gamma.smooth_section_sq
+#print axioms Gamma.TubeMap.section_zero
+#print axioms Gamma.TubeMap.closed
+#print axioms Gamma.TubeMap.curve
+#print axioms Gamma.TubeMap.metric
+#print axioms Gamma.TubeMap.LocalMotion.transport
+#print axioms Gamma.TubeMap.localMotion
+#print axioms Gamma.UedaPotential.localTube
+#print axioms Gamma.UedaExpressions.finite
+#print axioms Gamma.theorem_1_2_of_family_tube
+#print axioms VersionSeven.CurveEquations.cancel_equation
+#print axioms VersionSeven.CurveEquations.Matches.local_eq
+#print axioms VersionSeven.CurveEquations.extension_iff
+#print axioms VersionSeven.CurveEquations.coordinate_hol
+#print axioms VersionSeven.CurveEquations.coordinate_zero
+#print axioms VersionSeven.CurveEquations.coordinate_germ
+#print axioms VersionSeven.CurveEquations.coordinate_ideal
+#print axioms VersionSeven.CurveEquations.discrepancy_iff
+#print axioms VersionSeven.CurveEquations.flat_germ
+#print axioms VersionSeven.CurveEquations.order_iff
+#print axioms VersionSeven.curveOrder_iff_lift
+#print axioms VersionSeven.lt_curveSystemType_iff
+#print axioms VersionSeven.comparisonType_eq_curveSystemType
+#print axioms VersionSeven.theorem_1_3_2_system_v7
 #print axioms Trace.theorem_1_1_of_local_pseudoconvexity
 #print axioms Gamma.foot
 #print axioms Gamma.ray

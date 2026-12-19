@@ -43,11 +43,13 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 ## What remains conditional
 
-**Theorem 1.1.** [The local statement](Bridges/TraceSteinV7.lean) takes the boundary condition of v7. It constructs a finite Stein cover, localizes the weak equation and chooses regular sublevels from the cited exhaustion. [The current calculation](Bridges/TraceCurrentV7.lean) derives (2.8) from local Poincaré–Lelong and gives $dd^c v=T_D$ for every smooth flat metric. The sign, equality criterion, plurisubharmonicity and Levi-flat neighborhood basis use the [remaining analytic and geometric inputs](Bridges/README.md#theorem-11).
+**Theorem 1.1.** [The local statement](Bridges/TraceSteinV7.lean) constructs the finite Stein cover, localizes the weak equation and chooses regular sublevels from the cited exhaustion. [The measure argument](Bridges/TraceLogMeasureV7.lean) proves local log integrability and nullity of the support. [ANNS III.2.99](Bridges/TracePoincareLelongV7.lean) supplies the local formula used in (2.8). Identifying the two test form models and the divisor integrals remains necessary, alongside the [other analytic and geometric inputs](Bridges/README.md#theorem-11).
 
-**Theorem 1.2.** [The suspension argument](Bridges/GammaFamilyV7.lean) derives the topology of the fibers and their normal circle bundles, transversality and the torsion criterion for the specified multipliers. The family, the normal bundle identification, tubular coordinates, smooth transport, Ueda's potential and the classification results remain inputs.
+**Theorem 1.2.** [The tube argument](Bridges/GammaSuspensionV7.lean) derives compactness from closed disk charts, constructs the auxiliary metric on the threefold and derives moving coordinates and preservation of the curves from local identifications. The suspension, bundle identification, tubular charts, local flow data, Ueda's potential and the classification results remain inputs.
 
-**Theorem 1.3(2).** [The curve argument](Bridges/CurveTypeV7.lean) constructs a neighborhood retraction and extends the unitary flat structure given on the curve. It identifies the restriction on $Y_0$ and obtains a generator. The Kähler neighborhood, Ueda's two growth results and the cited comparison of classical type with the orders admitting lifts remain inputs.
+**Theorem 1.3(2).** [The curve argument](Bridges/CurveTypeV7.lean) constructs a retraction and extends the given flat structure. [The order comparison](Bridges/CurveFlatV7.lean) identifies the type of normalized defining systems with the first failed lift, including infinite type. The Kähler neighborhood and unitary flat structure are hypotheses in v7. Ueda's two growth results for positive finite type remain inputs.
+
+The [optional build](Bridges/README.md#reproduce-the-optional-build) uses the ANNS source snapshot containing III.2.99. Check the required source versions before running the manifold audit.
 
 ---
 
