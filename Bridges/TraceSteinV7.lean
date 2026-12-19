@@ -1,8 +1,7 @@
 module
 
-public import Bridges.TraceMultipliersV7
-public import Bridges.TraceDivisorV7
-public import Bridges.TraceExhaustionV7
+public import Bridges.TraceErrorV7
+public import Bridges.TraceMixedV7
 
 /-!
 # Theorem 1.1 from the local hypotheses of Section 2
@@ -77,66 +76,13 @@ theorem LocalInteriorRegularity.global [T2Space X] [SecondCountableTopology X]
         rw [hy i hΩ (hρ i (subset_tsupport _ hzero))]
 
 variable [ChartedSpace (H n) X] [IsManifold 𝓘(ℂ,H n) ∞ X] [T2Space X]
-    [SigmaCompactSpace X] [CompleteSpace B] (grad : smoothTests (H n) X →ₗ[ℝ] B)
+    [SigmaCompactSpace X]
 
 variable {I : Type} {U : I → Set Ω} {Y : Set Ω}
-    {E V D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [CompleteSpace V]
+    {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [AddCommGroup D] [Module ℝ D]
     [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
     {T : E →ₗ[ℝ] Lp ℝ 2 μ}
-
-/-- Identify the local gradient space with its zero-extended subspace.
-These are identifications of test gradients, independent of the solution. -/
-structure LocalEnergy (O : Set X) (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] where
-  test : testsIn (H n) O →ₗ[ℝ] V
-  dense : DenseRange test
-  embed : V →ₗᵢ[ℝ] B
-  agrees : ∀ v, embed (test v) = grad v.val
-
-omit [IsManifold 𝓘(ℂ,H n) ∞ X] [T2Space X] [SigmaCompactSpace X] [CompleteSpace B] in
-theorem LocalEnergy.member {O : Set X} (L : LocalEnergy grad O V) {u : Lp ℝ 2 μ × B}
-    (hu : u ∈ dirichletGraph μ grad O) : ∃ v, L.embed v = u.2 := by
-  have hi : IsClosed (Set.range L.embed) := L.embed.isometry.isClosedEmbedding.isClosed_range
-  suffices hh : (dirichletGraph μ grad O : Set (Lp ℝ 2 μ × B)) ⊆
-      Prod.snd ⁻¹' Set.range L.embed by exact hh hu
-  apply closure_minimal _ (hi.preimage continuous_snd)
-  rintro _ ⟨v,hv,rfl⟩
-  exact ⟨L.test ⟨v,hv⟩,L.agrees _⟩
-
-section Local
-variable {μ Ω grad} {s : SteinCover n Ω} {j : s.ι}
-    {w : E →ₗ[ℝ] E} {p : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ}
-    {loc : E →ₗ[ℝ] D} {target : D} {err : ℝ}
-    {b : Lp ℝ 2 μ} {u : Lp ℝ 2 μ × B}
-    (Q : CutoffOperators s j μ grad)
-    (L : LocalEnergy grad ((Ω : Set X) ∩ (s.V j : Set X)) V)
-    (P : SteinPotential n ((Ω : Set X) ∩ (s.V j : Set X)))
-
-omit [TopologicalSpace.SeparableSpace E] [CompleteSpace E] in
-/-- The input about the regularized problems is used only for the
-actual cutoff χf, the computed F/(4π) and the chosen regular sublevels. -/
-theorem CutoffOperators.exhaustion
-    (hpc : SmoothPoincare μ grad) (hc : IsConnected (Ω : Set X))
-    (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty)
-    (hu : WeakPoisson (dirichletGraph μ grad Ω) ((2 : ℝ) • b) u)
-    (hreg : ∀ v, L.embed v = (Q.cut u).2 →
-      Nonempty (SteinData μ n V T w p loc target err ((Ω : Set X) ∩ (s.V j : Set X)) P
-        (Q.rhs ((2 : ℝ) • b) u) L.test v)) :
-    ∃ d : BoundaryExhaustion μ n V T w p loc target err ((Ω : Set X) ∩ (s.V j : Set X)),
-      ∀ᵐ x ∂μ, x ∈ Ω → s.weights.φ j x ≠ 0 → (4 * Real.pi) * d.rhs x = 2 * b x := by
-  obtain ⟨v,hv⟩ := L.member μ grad (Q.graph hu.1)
-  obtain ⟨q⟩ := hreg v hv
-  have hp := local_poincare (μ := μ) inter_subset_left hc hkΩ he grad hpc L.test
-    (fun z => (L.embed.norm_map _).symm.trans (congrArg norm (L.agrees z)))
-  refine ⟨q.boundary L.dense hp (Q.supported _ _) ?_,Q.agrees_on_weight b u⟩
-  intro z
-  rw [← L.embed.inner_map_map,hv,L.agrees]
-  exact Q.test_equation hu z
-
-end Local
 
 variable {r : ℕ} [ChartedSpace (ANNS.BoxFormStokes.Model r) Ω]
     [IsManifold 𝓘(ℝ, ANNS.BoxFormStokes.Model r) ∞ Ω]
@@ -151,15 +97,54 @@ variable {Z : Type} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [CompleteSp
     {kX : Kahler.Background (H n) X}
     {mX : Kahler.Model CX (id : X → X) μ kX (LinearEquiv.refl ℂ (H n))}
 
+section Local
+variable {μ Ω} {s : SteinCover n Ω} {j : s.ι}
+    {w : E →ₗ[ℝ] E} {p : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ}
+    {loc : E →ₗ[ℝ] D} {target : D}
+    {b : Lp ℝ 2 μ} {u : Lp ℝ 2 μ × Lp Z 2 μ}
+    (F : MetricFrame mX Z) (H : ErrorPairing s μ Z)
+    (P : SteinPotential n ((Ω : Set X) ∩ (s.V j : Set X)))
+
+omit [TopologicalSpace.SeparableSpace E] [CompleteSpace E] in
+/-- The weak problem uses the actual closed space of gradients on the
+local Stein open. The bilinear form on this space already accounts for
+the error term of the limit solution. -/
+theorem CutoffOperators.exhaustion
+    (hpc : SmoothPoincare μ F.grad) (hc : IsConnected (Ω : Set X))
+    (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty)
+    (hu : WeakPoisson (dirichletGraph μ F.grad Ω) ((2 : ℝ) • b) u) :
+    let O := (Ω : Set X) ∩ (s.V j : Set X)
+    let Q := F.operators s j
+    (∀ v : localGradients F.grad O, v.val = (Q.cut u).2 →
+      Nonempty (SteinData μ n (localGradients F.grad O) T w p loc target (H.form F.grad j)
+        O P (Q.rhs ((2 : ℝ) • b) u) (localTest F.grad O) v)) →
+    ∃ d : BoundaryExhaustion μ n (localGradients F.grad O) T w p loc target (H.term u.2 j) O,
+      ∀ᵐ x ∂μ, x ∈ Ω → s.weights.φ j x ≠ 0 → (4 * Real.pi) * d.rhs x = 2 * b x := by
+  intro O Q hreg
+  let v : localGradients F.grad O :=
+    ⟨(Q.cut u).2,localGradients.member F.grad O (Q.graph hu.1)⟩
+  obtain ⟨q⟩ := hreg v rfl
+  have hp := local_poincare (μ := μ) (U := O) inter_subset_left hc hkΩ he F.grad hpc
+    (localTest F.grad O) (fun _ => rfl)
+  have hid : H.form F.grad j v v = H.term u.2 j := H.cut F j u
+  rw [← hid]
+  exact ⟨q.boundary (localTest_dense F.grad O) hp (Q.supported _ _)
+    (fun z => Q.test_equation hu z),Q.agrees_on_weight b u⟩
+
+end Local
+
+variable [FiniteDimensional ℝ Z]
+
 /-- The local pseudoconvexity hypothesis selects the finite Stein cover.
 The ambient frame and compact Stokes give all the cutoff operators.
 Demailly I (6.18) supplies the strictly plurisubharmonic exhaustions.
 ANNS III.2.99 constructs the local divisor integrals from sources for
-the active components. Given the smooth test decompositions, the
-conclusion identifies the global action on every trivialization and
-records the metric current identity before passing to the intersection
-number. -/
-theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z) (hn : 2 ≤ n)
+the active components. The single-chart mixed coefficient formula
+gives the horizontal tests for the current identity. Each local
+energy space is a closure of gradients. The error operators come
+from the exterior product in Lemma 2.2. -/
+theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
+    (hF : ∀ x, Function.Bijective (F.frame x)) (hn : 2 ≤ n)
     (hpc : SmoothPoincare μ F.grad) (hc : IsConnected (Ω : Set X))
     (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty)
     (hr : LocalInteriorRegularity μ Ω h (dirichletGraph μ F.grad Ω))
@@ -174,8 +159,8 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z) (hn : 2 ≤ 
     let w := s.weights
     let j₀ := s.first
     let Q := F.operators s
-    ∀ (W : s.ι → E →ₗ[ℝ] E) (M : HessianPartition D W)
-      (G : ∀ j, LocalEnergy F.grad ((Ω : Set X) ∩ (s.V j : Set X)) V),
+    let O := fun j => (Ω : Set X) ∩ (s.V j : Set X)
+    ∀ (W : s.ι → E →ₗ[ℝ] E) (M : HessianPartition D W),
     (∀ j x y, ⟪W j x,y⟫_ℝ = ⟪x,W j y⟫_ℝ) →
     (∀ j z, T (W j z) = w.weight μ j₀ j (T z)) →
     letI := h.charted
@@ -198,18 +183,21 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z) (hn : 2 ≤ 
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, Nonempty (PL.LocalData m (PL.frame h e i)),
+    ∀ _hdiv : ∀ i, Nonempty (PL.TestData m (PL.frame h e i)),
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame h e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
         TD v - m.rep.functional (R₀ * v) = t (m.D.ddc v)) ∧
-    ∀ R : (Ω → Piece (H n) 2) →ₗ[ℝ] ℝ,
+    ∀ (hm : ∀ j, AEStronglyMeasurable (F.errorOp s hF j) μ)
+      (hb : ∀ j, ∃ L, ∀ x, ‖F.errorOp s hF j x‖ ≤ L),
+    let err := F.errors s hF hm hb
     (∀ u f, WeakPoisson (dirichletGraph μ F.grad Ω) ((2 : ℝ) • T ((2 * Real.pi) • a)) u →
       SmoothRepresentative μ Ω h u.1 f →
-      ∃ hreg : levi (H n) f ∈ J, ∀ j v, (G j).embed v = ((Q j).cut u).2 →
-        Nonempty (SteinData μ n V T (W j) (w.weight μ j₀ j) ((M.weight j).comp M.into)
-          (M.weight j (d ⟨levi (H n) f,hreg⟩)) (R (w.errorForm j)) ((Ω : Set X) ∩ (s.V j : Set X))
-          (P j) ((Q j).rhs ((2 : ℝ) • T ((2 * Real.pi) • a)) u) (G j).test v)) →
+      ∃ hreg : levi (H n) f ∈ J, ∀ j (v : localGradients F.grad (O j)),
+        v.val = ((Q j).cut u).2 →
+        Nonempty (SteinData μ n (localGradients F.grad (O j)) T (W j) (w.weight μ j₀ j) ((M.weight j).comp M.into)
+          (M.weight j (d ⟨levi (H n) f,hreg⟩)) (err.form F.grad j) (O j)
+          (P j) ((Q j).rhs ((2 : ℝ) • T ((2 * Real.pi) • a)) u) (localTest F.grad (O j)) v)) →
     let q := TD (R₀ * m.Ω ^ (n-2)) / (n-2).factorial
     q ≤ 0 ∧ (q = 0 ↔ Nonempty (UnitaryFrames L)) ∧
       (q = 0 → (𝓝ˢ Y).HasBasis (fun O : Set Ω => IsOpen O ∧ IsConnected O ∧ Y ⊆ O ∧
@@ -228,7 +216,7 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z) (hn : 2 ≤ 
   obtain ⟨s⟩ := stein_cover hp hkΩ hc.nonempty
   let P := fun j => (demailly (Ω ⊓ s.V j) (s.localStein j)).some
   refine ⟨s,P,?_⟩
-  intro w j₀ Q W M G hw ht
+  intro w j₀ Q O W M hw ht
   let := h.charted
   let := h.complex ∞
   let : SecondCountableTopology X := ChartedSpace.secondCountable_of_sigmaCompact (H n) X
@@ -238,22 +226,23 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z) (hn : 2 ≤ 
   let : IsFiniteMeasure ν := finite_volume μ Ω hkΩ
   intro L e κ N hd hv pair lift
   obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,htop⟩ :=
-    theorem_1_1_of_kahler (V := V) μ Ω h F.grad M C hn hpc hc hkΩ he
+    theorem_1_1_of_kahler (Energy := fun j => ↥(localGradients F.grad (O j)))
+      μ Ω h F.grad M C hn hpc hc hkΩ he
       (hr.global μ Ω h) hk hy cover J d
       hinj hT hw w j₀ ht e κ N hd hv pair lift
   refine ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
   intro hdiv
   obtain ⟨TD,hact,pl⟩ := PL.divisor h cover e g m N κ.isKahler hv R₀ hR hK
-    (fun x hx => (hout x hx).1) hdiv
+    (fun x hx => (hout x hx).1) (fun i => (hdiv i).map PL.TestData.localData)
   obtain ⟨t,htest,heq⟩ :=
     equation_2_8 cover e g m TD pl R₀ hR hK (fun x hx => (hout x hx).1)
   refine ⟨TD,hact,⟨t,htest,heq⟩,?_⟩
-  intro R hdata
-  have hprev := htop TD t heq R (by
+  intro hm hb err hdata
+  have hprev := htop TD t heq err.term err.cancellation (by
     intro u f hu hf
     obtain ⟨hreg,hlocal⟩ := hdata u f hu hf
     choose ex hex using fun j =>
-      (Q j).exhaustion (G j) (P j) hpc hc hkΩ he hu (hlocal j)
+      CutoffOperators.exhaustion (j := j) F err (P j) hpc hc hkΩ he hu (hlocal j)
     exact ⟨hreg,ex,hex⟩)
   obtain ⟨hq,hequiv,hbasis,hflat⟩ := hprev
   refine ⟨hq,hequiv,hbasis,?_,?_⟩

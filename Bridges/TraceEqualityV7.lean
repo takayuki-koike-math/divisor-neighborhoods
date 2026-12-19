@@ -139,15 +139,17 @@ theorem initial_metric (cover : ∀ x : X, ∃ i, x ∈ U i) (D : Equations Y L)
 
 end Initial
 
-variable {E F V G ι D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E F G ι D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [AddCommGroup G] [Module ℝ G] [Fintype ι]
     [AddCommGroup D] [Module ℝ D]
     [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
     {T : E →ₗ[ℝ] F} {W : ι → E →ₗ[ℝ] E} {P : ι → F →ₗ[ℝ] F}
     (M : HessianPartition D W) [T2Space X] [SigmaCompactSpace X]
     {A : Atlas X} (h : A.Pure n)
+
+variable {Energy : ι → Type*} [∀ j, NormedAddCommGroup (Energy j)]
+    [∀ j, InnerProductSpace ℝ (Energy j)]
 
 /-- The sign, the unitary flatness equivalence and the Levi-flat basis
 in Theorem 1.1. The inputs include the smooth Poisson solution, the local
@@ -174,7 +176,7 @@ theorem theorem_1_1_v7
     (∀ u : X → ℝ, ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ u →
       ∀ (hu : levi (H n) u ∈ J) (z : E), M.into z = d ⟨levi (H n) u,hu⟩ →
         mixed T ((2 * Real.pi) • a) z = 0) →
-    ∀ (ex : ∀ j, LocalDirichlet V T (W j) (P j)
+    ∀ (ex : ∀ j, LocalDirichlet (Energy j) T (W j) (P j)
       ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (R (δ j))),
     (∀ j, (4 * Real.pi) • P j (ex j).rhs = (2 : ℝ) • P j (T ((2 * Real.pi) • a))) →
     q ≤ 0 ∧ (q = 0 ↔ Nonempty (UnitaryFrames L)) ∧

@@ -30,13 +30,15 @@ variable [ChartedSpace (H n) X] [IsManifold 𝓘(ℂ,H n) ∞ X] [T2Space X]
     [SigmaCompactSpace X] [CompleteSpace B] (grad : smoothTests (H n) X →ₗ[ℝ] B)
 
 variable {I : Type} {U : I → Set Ω} {Y : Set Ω}
-    {E V G ι D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [AddCommGroup G] [Module ℝ G] [Fintype ι]
+    {E ι D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [Fintype ι]
     [AddCommGroup D] [Module ℝ D]
     [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
     {T : E →ₗ[ℝ] Lp ℝ 2 μ} {W : ι → E →ₗ[ℝ] E}
     {P : ι → Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ} (M : HessianPartition D W)
+
+variable {Energy : ι → Type*} [∀ j, NormedAddCommGroup (Energy j)]
+    [∀ j, InnerProductSpace ℝ (Energy j)]
 
 variable {Z : Type} [TopologicalSpace Z] [MeasurableSpace Z] [OpensMeasurableSpace Z]
     [T2Space Z] [SigmaCompactSpace Z] {r : ℕ} [ChartedSpace (ANNS.BoxFormStokes.Model r) Z]
@@ -60,7 +62,7 @@ theorem theorem_1_1_of_currents (hn : 2 ≤ n)
     (hp : ∀ j x y, ⟪P j x,y⟫_ℝ = ⟪x,P j y⟫_ℝ)
     (hP : ∀ x, ∑ j, P j (P j x) = x)
     (ht : ∀ j z, T (W j z) = P j (T z))
-    (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0) :
+    (err : B → ι → ℝ) (hδ : ∀ z, ∑ j, err z j = 0) :
     letI := h.charted
     letI := h.complex ∞
     ∀ {L : DivisorNeighborhoods.Flat.LineCocycle (E := H n) U}
@@ -78,8 +80,8 @@ theorem theorem_1_1_of_currents (hn : 2 ≤ n)
       mixed T a z = ∫ x, traceIntegrand k b (g.curvature cover) β.val (p x) ∂ν) →
     (∀ u f, WeakPoisson (dirichletGraph μ grad Ω) ((2 : ℝ) • T ((2 * Real.pi) • a)) u →
       SmoothRepresentative μ Ω h u.1 f →
-      ∃ (hreg : levi (H n) f ∈ J) (ex : ∀ j, LocalDirichlet V T (W j) (P j)
-        ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (R (δ j))),
+      ∃ (hreg : levi (H n) f ∈ J) (ex : ∀ j, LocalDirichlet (Energy j) T (W j) (P j)
+        ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (err u.2 j)),
         ∀ j, (4 * Real.pi) • P j (ex j).rhs = (2 : ℝ) • P j (T ((2 * Real.pi) • a))) →
     let q := TD (R₀ * m.Ω ^ (n-2)) / (n-2).factorial
     q ≤ 0 ∧ (q = 0 ↔ Nonempty (UnitaryFrames L)) ∧
@@ -97,7 +99,7 @@ theorem theorem_1_1_of_currents (hn : 2 ≤ n)
   obtain ⟨hq,hm⟩ := equation_2_9 m M J d T hn _ hg (g.curvature_real cover) a ha
     R₀ hv hd hK hvan TD t pl pairing
   obtain ⟨h₁,h₂,h₃⟩ := theorem_1_1_of_poisson μ Ω h grad M hpc hc hkΩ he hr hk hy cover J d
-    hinj hT hw hp hP ht δ R hδ _ e g hg a ha hs hq hm hloc
+    hinj hT hw hp hP ht err hδ _ e g hg a ha hs hq hm hloc
   refine ⟨h₁,h₂,h₃,fun hzero => ?_⟩
   obtain ⟨g',hg'⟩ := (unitary_iff_flat_metric cover).mp (h₂.mp hzero)
   exact ⟨g',hg',sectionLog_psh h cover e g' hg',sectionLog_poles cover e g',

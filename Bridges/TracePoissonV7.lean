@@ -423,13 +423,15 @@ theorem smooth_poisson (hp : SmoothPoincare μ grad)
 
 
 variable {I : Type} {U : I → Set Ω} {Y : Set Ω}
-    {E V G ι D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [AddCommGroup G] [Module ℝ G] [Fintype ι]
+    {E ι D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [Fintype ι]
     [AddCommGroup D] [Module ℝ D]
     [TopologicalSpace.SeparableSpace E] [CompleteSpace E]
     {T : E →ₗ[ℝ] Lp ℝ 2 μ} {W : ι → E →ₗ[ℝ] E}
     {P : ι → Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ} (M : HessianPartition D W)
+
+variable {Energy : ι → Type*} [∀ j, NormedAddCommGroup (Energy j)]
+    [∀ j, InnerProductSpace ℝ (Energy j)]
 
 /-- Theorem 1.1 with the Poisson solution constructed by Lemma 2.1.
 The geometric inputs include the test differential and its smooth-domain
@@ -446,7 +448,7 @@ theorem theorem_1_1_of_poisson
     (hp : ∀ j x y, ⟪P j x,y⟫_ℝ = ⟪x,P j y⟫_ℝ)
     (hP : ∀ x, ∑ j, P j (P j x) = x)
     (ht : ∀ j z, T (W j z) = P j (T z))
-    (δ : ι → G) (R : G →ₗ[ℝ] ℝ) (hδ : ∑ j, δ j = 0) (q : ℝ) :
+    (err : B → ι → ℝ) (hδ : ∀ z, ∑ j, err z j = 0) (q : ℝ) :
     letI := h.charted
     ∀ {L : DivisorNeighborhoods.Flat.LineCocycle (E := H n) U}
       (_D : Equations Y L) (g : Reference L) (hg : g.curvature cover ∈ J)
@@ -458,8 +460,8 @@ theorem theorem_1_1_of_poisson
         mixed T ((2 * Real.pi) • a) z = 0) →
     (∀ u f, WeakPoisson (dirichletGraph μ grad Ω) ((2 : ℝ) • T ((2 * Real.pi) • a)) u →
       SmoothRepresentative μ Ω h u.1 f →
-      ∃ (hreg : levi (H n) f ∈ J) (ex : ∀ j, LocalDirichlet V T (W j) (P j)
-        ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (R (δ j))),
+      ∃ (hreg : levi (H n) f ∈ J) (ex : ∀ j, LocalDirichlet (Energy j) T (W j) (P j)
+        ((M.weight j).comp M.into) (M.weight j (d ⟨levi (H n) f,hreg⟩)) (err u.2 j)),
         ∀ j, (4 * Real.pi) • P j (ex j).rhs = (2 : ℝ) • P j (T ((2 * Real.pi) • a))) →
     q ≤ 0 ∧ (q = 0 ↔ Nonempty (UnitaryFrames L)) ∧
       (q = 0 → (𝓝ˢ Y).HasBasis (fun O : Set Ω => IsOpen O ∧ IsConnected O ∧ Y ⊆ O ∧
@@ -473,7 +475,7 @@ theorem theorem_1_1_of_poisson
   obtain ⟨u,f,hu,hf⟩ := smooth_poisson μ Ω h grad hpc hc hkΩ he hr (T a) hs
   rw [← map_smul] at hu
   obtain ⟨hreg,ex,heq⟩ := hloc u f hu hf
-  obtain ⟨h₁,h₂,_,h₃⟩ := theorem_1_1_v7 M h hk hy cover J d hinj hT hw hp hP ht δ R hδ q
+  obtain ⟨h₁,h₂,_,h₃⟩ := theorem_1_1_v7 M h hk hy cover J d hinj hT hw hp hP ht (err u.2) LinearMap.id (hδ u.2) q
     e g f hf.1 hg hreg a ha hq hm ex heq
   exact ⟨h₁,h₂,h₃⟩
 
