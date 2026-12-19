@@ -1,7 +1,8 @@
 module
 
-public import Bridges.TraceEllipticV7
-public import Bridges.TraceVolumeV7
+public import Bridges.TraceFramesV7
+public import Bridges.TraceOperatorV7
+public import Bridges.TracePotentialV7
 
 /-!
 # Theorem 1.1 from the local hypotheses of Section 2
@@ -123,27 +124,64 @@ theorem CutoffOperators.exhaustion
 
 end Local
 
-variable [FiniteDimensional ℝ Z]
+omit [IsManifold 𝓘(ℂ,H n) ∞ X] [IsFiniteMeasureOnCompacts μ] in
+/-- The measurable inverses of the real coordinates of Lemma 2.1
+already force the Borel structure on Ω. Thus (2.8) needs no separate
+measurability assumptions on the complex charts. -/
+theorem LocalOperatorCharts.borel (hr : LocalOperatorCharts μ Ω h mX) : BorelSpace Ω := by
+  classical
+  let : SecondCountableTopology X := ChartedSpace.secondCountable_of_sigmaCompact (H n) X
+  constructor
+  apply le_antisymm _ (OpensMeasurableSpace.borel_le (α := Ω))
+  intro s hs
+  have hloc (x : Ω) : ∃ W ∈ 𝓝 x, MeasurableSet[_root_.borel Ω] (s ∩ W) := by
+    let D := (hr x).some
+    let W := (Subtype.val : Ω → X) ⁻¹' D.e.source
+    have ho : IsOpen W := D.e.open_source.preimage continuous_subtypeVal
+    have hm : Measurable D.point := D.point_meas.subtype_mk
+    have hS := hm hs
+    refine ⟨W,ho.mem_nhds D.mem,?_⟩
+    let := _root_.borel Ω
+    let : BorelSpace Ω := ⟨rfl⟩
+    have hf : Measurable (fun y : Ω => D.coord y.val) :=
+      (D.e.continuousOn.comp continuous_subtypeVal.continuousOn
+        (show MapsTo (Subtype.val : Ω → X) W D.e.source from fun _ h => h)).measurable_piecewise
+          continuousOn_const ho.measurableSet
+    have he : s ∩ W = (fun y : Ω => D.coord y.val) ⁻¹' (D.point ⁻¹' s) ∩ W := by
+      ext y
+      apply and_congr_left
+      intro hy
+      have he' : D.point (D.coord y.val) = y := by
+        apply Subtype.ext
+        rw [OperatorChart.coord,ite_eq_left (show y.val ∈ D.e.source from hy),
+          D.point_val (D.e.map_source hy),D.e.left_inv hy]
+      simp only [mem_preimage,he']
+    rw [he]
+    exact (hf hS).inter ho.measurableSet
+  choose W hW hM using hloc
+  obtain ⟨D,hD,hcov⟩ := TopologicalSpace.countable_cover_nhds hW
+  have : Countable D := hD.to_subtype
+  rw [← inter_univ s,← hcov,biUnion_eq_iUnion,inter_iUnion]
+  exact MeasurableSet.iUnion fun x : D => hM x.val
 
 /-- The local pseudoconvexity hypothesis selects the finite Stein cover.
-The ambient frame and compact Stokes give all the cutoff operators.
-Demailly I (6.18) supplies the strictly plurisubharmonic exhaustions.
+The exterior pairing determines the gradient norm. Construct the measurable
+frame and the strictly plurisubharmonic exhaustions on the Stein sets.
 ANNS III.2.99 constructs the local divisor integrals from sources for
 the active components. The real atlas volume determines the metric
 and volume in every test chart. ANNS I.8.40 gives interior regularity
-from the coordinate expression on smooth tests. The error operators
+from the real divergence formula on smooth tests. The error operators
 of Lemma 2.2 are measurable and bounded by the local frame argument. -/
-theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
-    (hF : ∀ x, Function.Bijective (F.frame x)) (hn : 2 ≤ n)
-    (hpc : SmoothPoincare μ F.grad) (hc : IsConnected (Ω : Set X))
+theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
+    (hpc : MetricFrame.EnergyPoincare mX) (hc : IsConnected (Ω : Set X))
     (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty)
-    (hr : LocalEllipticCharts μ Ω h mX)
+    (hr : LocalOperatorCharts μ Ω h mX)
     (hk : IsCompact Y) (hy : IsConnected Y) (cover : ∀ x : Ω, ∃ i, x ∈ U i)
     (J : Submodule ℝ (Ω → Piece (H n) 2)) (d : J →ₗ[ℝ] D)
     (hinj : Function.Injective d) (hT : Continuous T)
-    (hp : LocallyPseudoconvex n Ω)
-    (demailly : ∀ O : TopologicalSpace.Opens X, Oka.Stein.SteinManifold (H n) O n →
-      Nonempty (SteinPotential n (O : Set X))) :
+    (hp : LocallyPseudoconvex n Ω) :
+    ∃ F : MetricFrame mX (MetricFrame.Tangent n),
+    ∃ hF : ∀ x, Function.Bijective (F.frame x),
     ∃ s : SteinCover n Ω,
     ∃ P : ∀ j, SteinPotential n ((Ω : Set X) ∩ (s.V j : Set X)),
     let w := s.weights
@@ -173,7 +211,7 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, (PL.frame h e i).MeasurableCharts ∧ (PL.frame h e i).Sources,
+    ∀ _hdiv : ∀ i, (PL.frame h e i).Sources,
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame h e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
@@ -202,9 +240,11 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
         (∀ x, sectionLog cover e g' x = ⊥ ↔ x ∈ Y) ∧
         ∀ x ∉ Y, ∃ F : H n → ℂ, AnalyticAt ℂ F (chartAt (H n) x x) ∧
           ∀ᶠ y in 𝓝 x, sectionLog cover e g' y = ↑(F (chartAt (H n) x y)).re) := by
+  obtain ⟨F,hF⟩ := MetricFrame.exists_frame mX (le_trans (by decide : 1 ≤ 2) hn)
+  have hpc := MetricFrame.poincare mX F hpc
   obtain ⟨s⟩ := stein_cover hp hkΩ hc.nonempty
-  let P := fun j => (demailly (Ω ⊓ s.V j) (s.localStein j)).some
-  refine ⟨s,P,?_⟩
+  let P := fun j => (SteinPotential.of_stein (s.localStein j)).some
+  refine ⟨F,hF,s,P,?_⟩
   intro w j₀ Q O W M hw ht
   let := h.charted
   let := h.complex ∞
@@ -217,17 +257,17 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
   obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,hdegree,hder,hconj,htop⟩ :=
     theorem_1_1_of_kahler (Energy := fun j => ↥(localGradients F.grad (O j)))
       μ Ω h F.grad M C hn hpc hc hkΩ he
-      ((LocalEllipticCharts.regularity μ Ω h F hr).global μ Ω h) hk hy cover J d
+      ((LocalEllipticCharts.regularity μ Ω h F (LocalOperatorCharts.elliptic μ Ω h mX hr)).global μ Ω h) hk hy cover J d
       hinj hT hw w j₀ ht e κ N hd hv pair lift
   refine ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
   intro hdiv
-  let : BorelSpace Ω := PL.borel_of_charts cover (PL.frame h e) (fun i => (hdiv i).1)
+  let : BorelSpace Ω := LocalOperatorCharts.borel μ Ω h hr
   have hdim : 2 * n = r+1 := by simpa only [Fintype.card_fin] using hd
   obtain ⟨TD,hact,pl⟩ := PL.divisor h cover e g m N κ.isKahler hv R₀ hR hK
     (fun x hx => (hout x hx).1) (fun i => by
       let D : PL.MetricData (PL.frame h e i) κ.toBackground ν :=
         ⟨PL.Patch.metricChart (PL.frame_compatible h e i) κ.toBackground C N
-          κ.isKahler hdim hv,(hdiv i).2⟩
+          κ.isKahler hdim hv,hdiv i⟩
       obtain ⟨F⟩ := PL.MetricData.forms m N hder hconj (PL.frame_compatible h e i) D
       exact ⟨(F.testData hdegree).localData⟩)
   obtain ⟨t,htest,heq⟩ :=
