@@ -43,11 +43,11 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 ## What remains conditional
 
-**Theorem 1.1.** [The local statement](Bridges/TraceSteinV7.lean) constructs the finite Stein cover, localizes the weak equation and chooses regular sublevels from the cited exhaustion. [The measure argument](Bridges/TraceLogMeasureV7.lean) proves local log integrability and nullity of the support. [ANNS III.2.99](Bridges/TracePoincareLelongV7.lean) supplies the local formula used in (2.8). Identifying the two test form models and the divisor integrals remains necessary, alongside the [other analytic and geometric inputs](Bridges/README.md#theorem-11).
+**Theorem 1.1.** [The local statement](Bridges/TraceSteinV7.lean) glues the local smooth representatives in Lemma 2.1. [The cutoff calculation](Bridges/TraceMultipliersV7.lean) constructs the three operators in Lemma 2.3 using compact Stokes. [The divisor action](Bridges/TraceDivisorV7.lean) agrees with the ANNS III.2.99 integrals on compact tests. The smooth test decomposition, integration sources, metric frame, elliptic estimates and [other inputs](Bridges/README.md#theorem-11) remain explicit.
 
-**Theorem 1.2.** [The tube argument](Bridges/GammaSuspensionV7.lean) derives compactness from closed disk charts, constructs the auxiliary metric on the threefold and derives moving coordinates and preservation of the curves from local identifications. The suspension, bundle identification, tubular charts, local flow data, Ueda's potential and the classification results remain inputs.
+**Theorem 1.2.** [The flow argument](Bridges/GammaHolonomyV7.lean) uses adapted submersion charts, a partition of unity and ANNS I.8 to transport nearby fibers and their curves in Lemma 3.1. The suspension and compatible charts, normal bundle data, Ueda's potential and the classification results remain inputs.
 
-**Theorem 1.3(2).** [The curve argument](Bridges/CurveTypeV7.lean) constructs a retraction and extends the given flat structure. [The order comparison](Bridges/CurveFlatV7.lean) identifies the type of normalized defining systems with the first failed lift, including infinite type. The Kähler neighborhood and unitary flat structure are hypotheses in v7. Ueda's two growth results for positive finite type remain inputs.
+**Theorem 1.3(2).** [The order comparison](Bridges/CurveUedaV7.lean) uses local defining equations with the fixed flat transitions. A constant rescaling on the compact connected curve gives the required normalization for any generator. The Kähler neighborhood and unitary flat structure are hypotheses in v7. Ueda's two growth results remain inputs at positive finite type.
 
 The [optional build](Bridges/README.md#reproduce-the-optional-build) uses the ANNS source snapshot containing III.2.99. Check the required source versions before running the manifold audit.
 
