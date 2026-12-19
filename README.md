@@ -43,11 +43,11 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 ## What remains conditional
 
-**Theorem 1.1.** [The Kähler statement](Bridges/TraceKahlerV7.lean) constructs the initial metric, closed curvature form and smooth trace. It uses the [partition calculation](Bridges/TracePartitionV7.lean) and [boundary estimates](Bridges/TraceBoundaryV7.lean) for Lemmas 2.2 and 2.3. It proves the sign, the equality criterion, the Levi-flat neighborhood basis and the assertions on the logarithm. Remaining inputs include (2.8), volume and Hilbert space identifications, regularity results, boundary Stokes and local exhaustion data. See the [detailed assumptions](Bridges/README.md#theorem-11).
+**Theorem 1.1.** [The local statement](Bridges/TraceSteinV7.lean) takes the boundary condition of v7. It constructs a finite Stein cover, localizes the weak equation and chooses regular sublevels from the cited exhaustion. [The current calculation](Bridges/TraceCurrentV7.lean) derives (2.8) from local Poincaré–Lelong and gives $dd^c v=T_D$ for every smooth flat metric. The sign, equality criterion, plurisubharmonicity and Levi-flat neighborhood basis use the [remaining analytic and geometric inputs](Bridges/README.md#theorem-11).
 
-**Theorem 1.2.** [Smooth motion in Lemma 3.1](Bridges/GammaMotionV7.lean) supplies continuity of the radial derivatives, the moving differential and Levi form, and the compact radius sublevels. The construction of the suspension and the local identifications, the tubular chart, Ueda's potential and the cited classification results remain inputs.
+**Theorem 1.2.** [The suspension argument](Bridges/GammaFamilyV7.lean) derives the topology of the fibers and their normal circle bundles, transversality and the torsion criterion for the specified multipliers. The family, the normal bundle identification, tubular coordinates, smooth transport, Ueda's potential and the classification results remain inputs.
 
-**Theorem 1.3(2).** [The smooth reduced curve](Bridges/CurveGeometryV7.lean) gives regular local equations and a smooth ambient Riemannian metric. A neighborhood retraction lets us extend the flat cocycle. Its restriction is identified with the divisor bundle by the given isomorphism. The two local Ueda results and the interpretation of the first failed lift as classical Ueda type remain external.
+**Theorem 1.3(2).** [The curve argument](Bridges/CurveTypeV7.lean) constructs a neighborhood retraction and extends the unitary flat structure given on the curve. It identifies the restriction on $Y_0$ and obtains a generator. The Kähler neighborhood, Ueda's two growth results and the cited comparison of classical type with the orders admitting lifts remain inputs.
 
 ---
 
