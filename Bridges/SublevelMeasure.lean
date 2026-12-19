@@ -66,14 +66,14 @@ theorem approach_integral [MeasurableSpace X] {ν : Measure X}
       simp only [approach_zero _ (sub_nonpos.mpr (le_of_not_gt h)),zero_smul]
       exact tendsto_const_nhds
 
-variable [MeasurableSpace X] [OpensMeasurableSpace X] {ν : Measure X} [IsFiniteMeasure ν]
+variable [MeasurableSpace X] [OpensMeasurableSpace X] {ν : Measure X} [IsFiniteMeasureOnCompacts ν]
     [T2Space X] [SigmaCompactSpace X] [ChartedSpace (Box n) X] [IsManifold 𝓘(ℝ,Box n) ∞ X]
     {v : A → Box n → ℂ} {K : TopologicalSpace.Compacts X}
     {g : X → ℂ} {f : X → ℝ} {t : ℝ}
 
 omit [ChartedSpace (Box n) X] [IsManifold 𝓘(ℝ,Box n) ∞ X] [SigmaCompactSpace X] in
 theorem approach_global (hf : Continuous f) (hg : Continuous g)
-    (hs : ∀ x ∉ K, f x < t → g x = 0) (ν : Measure X) [IsFiniteMeasure ν] :
+    (hs : ∀ x ∉ K, f x < t → g x = 0) (ν : Measure X) [IsFiniteMeasureOnCompacts ν] :
     IntegrableOn g {x | f x < t} ν ∧
     Tendsto (fun l => ∫ x, approach l (t - f x) • g x ∂ν) atTop
       (𝓝 (∫ x in {z | f z < t}, g x ∂ν)) := by
@@ -147,3 +147,4 @@ theorem strict_measure (C : OrientedCover c) (hv : VolumeCharts c volume ν v)
 
 end Boundary
 end DivisorNeighborhoods.Kahler
+

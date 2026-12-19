@@ -97,14 +97,16 @@ structure Restriction (k : Kahler.Background (H n) X) (κ : Kahler.Form (H n) Ω
     (k.coeff y.val y.val).compContinuousLinearMap
       (fderiv ℝ (inclusionChart y) (chartAt (H n) y y))
 
-theorem Restriction.restrict_test (hr : Restriction k κ) (hn : 1 ≤ n)
+theorem Restriction.restrict_levi (hr : Restriction k κ)
     {g : X → ℝ} (hg : ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g) :
     ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ (g ∘ (Subtype.val : Ω → X)) ∧
-    ∀ y : Ω, curvatureTrace κ.toBackground (levi (H n) (g ∘ Subtype.val)) y =
-      curvatureTrace k (levi (H n) g) y.val := by
+    ∀ y : Ω, levi (H n) (g ∘ Subtype.val) y =
+        (levi (H n) g y.val).compContinuousLinearMap
+          (fderiv ℝ (inclusionChart y) (chartAt (H n) y y)) := by
   suffices h : ∀ y : Ω, ContMDiffAt 𝓘(ℝ,H n) 𝓘(ℝ) ∞ (g ∘ Subtype.val) y ∧
-      curvatureTrace κ.toBackground (levi (H n) (g ∘ Subtype.val)) y =
-        curvatureTrace k (levi (H n) g) y.val from ⟨fun y => (h y).1,fun y => (h y).2⟩
+      levi (H n) (g ∘ Subtype.val) y =
+        (levi (H n) g y.val).compContinuousLinearMap
+          (fderiv ℝ (inclusionChart y) (chartAt (H n) y y)) from ⟨fun y => (h y).1,fun y => (h y).2⟩
   intro y
   let c := chartAt (H n) y
   let d := chartAt (H n) y.val
@@ -126,9 +128,19 @@ theorem Restriction.restrict_test (hr : Restriction k κ) (hn : 1 ≤ n)
   · rw [contMDiffAt_iff]
     exact ⟨(hg.continuous.comp continuous_subtypeVal).continuousAt,
       (show ContDiffAt ℝ ∞ _ _ from hu).contDiffWithinAt⟩
-  · apply congrArg Complex.re
-    apply single_change hn (κ.toBackground.pos y) (k.pos y.val) hu.real hs.real (hr.metric y)
-    unfold levi
+  · unfold levi
     rw [Connection.ddc_congr eq,Connection.ddc_pullback (hr.holo y) (hv.of_le (by simp)),he]
 
+theorem Restriction.restrict_test (hr : Restriction k κ) (hn : 1 ≤ n)
+    {g : X → ℝ} (hg : ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ g) :
+    ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ (g ∘ (Subtype.val : Ω → X)) ∧
+    ∀ y : Ω, curvatureTrace κ.toBackground (levi (H n) (g ∘ Subtype.val)) y =
+      curvatureTrace k (levi (H n) g) y.val := by
+  obtain ⟨hu,he⟩ := hr.restrict_levi hg
+  refine ⟨hu,fun y => ?_⟩
+  exact congrArg Complex.re (single_change hn (κ.toBackground.pos y) (k.pos y.val)
+    (SmoothAt.real (Coordinates.smooth_pull (hu y))) (SmoothAt.real (Coordinates.smooth_pull (hg y.val)))
+    (hr.metric y) (he y))
+
 end DivisorNeighborhoods.Trace.Tensor
+

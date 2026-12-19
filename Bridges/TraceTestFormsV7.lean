@@ -60,8 +60,9 @@ variable {r : ℕ} [ChartedSpace (ANNS.BoxFormStokes.Model r) Y]
     {C : ANNS.OrientedAtlasIntegral.OrientedCover c}
     (m : Kahler.Model C (id : Y → Y) ν κ.toBackground (LinearEquiv.refl ℂ (H n)))
 
-omit [OpensMeasurableSpace Y] [IsFiniteMeasure ν] in
-theorem dc_power (k : ℕ) : m.D.dc (m.Ω ^ k) = 0 := by
+omit [OpensMeasurableSpace Y] [IsFiniteMeasure ν] [IsManifold 𝓘(ℂ,H n) ∞ Y] in
+theorem dc_power {a : Kahler.Background (H n) Y}
+    (m : Kahler.Model C (id : Y → Y) ν a (LinearEquiv.refl ℂ (H n))) (k : ℕ) : m.D.dc (m.Ω ^ k) = 0 := by
   induction k with
   | zero =>
     rw [pow_zero]
@@ -177,3 +178,4 @@ theorem mixed_test (hn : 2 ≤ n) (v : Y → ℝ) (hv : ContMDiff 𝓘(ℝ,H n) 
     rw [m.D.dc_mul,m.D.dc_ddc,dc_power m,zero_mul,mul_zero,zero_add]
 
 end DivisorNeighborhoods.Trace.Tensor
+
