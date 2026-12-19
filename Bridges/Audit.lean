@@ -17,6 +17,9 @@ import Bridges.TracePartitionV7
 import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
+import Bridges.TraceSteinV7
+import Bridges.GammaFamilyV7
+import Bridges.CurveTypeV7
 import Bridges.GammaStabilityV7
 import Bridges.CurveChartsV7
 import Bridges.LectureFirstTransfer
@@ -26,6 +29,140 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.stein_cover
+#check Trace.metric_current
+#check Trace.flat_log_current
+#check Trace.equation_2_8
+#check Trace.CutoffOperators.weak_cut
+#check Trace.CutoffOperators.agrees_on_weight
+#check Trace.SteinPotential.compactly_contained
+#check Trace.SteinPotential.frontier_eq
+#check Trace.ErrorField.integralForm_eq
+#check Trace.SublevelStokes.smooth_data
+#check Trace.ErrorField.cutoff_error
+#check Trace.local_poincare
+#check Trace.local_load
+#check Trace.CutoffOperators.exhaustion
+#check Trace.theorem_1_1_of_local_pseudoconvexity
+#check Gamma.LineTube.transverse
+#check Gamma.SquareCurve.geometry
+#check Gamma.torsionNormal_iff
+#check Gamma.HasLineTube.surface
+#check Gamma.UedaPotential.tubular
+#check Gamma.theorem_1_2_of_suspension_data
+#check VersionSeven.curve_retraction
+#check VersionSeven.curve_restriction_iso
+#check VersionSeven.curveType_iff_lifts
+#check VersionSeven.theorem_1_3_2_curve_v7
+
+#print axioms Trace.LocallyPseudoconvex
+#print axioms Trace.stein_inter
+#print axioms Trace.stein_coordinate
+#print axioms Trace.stein_at_closure
+#print axioms Trace.stein_cover
+#print axioms Trace.metricLog
+#print axioms Trace.metricLog_frame
+#print axioms Trace.metricLog_support
+#print axioms Trace.metricLog_local
+#print axioms Trace.metricLog_integrable
+#print axioms Trace.logCurrent
+#print axioms Trace.metricLog_test
+#print axioms Trace.equation_2_8_frame
+#print axioms Trace.localize_test
+#print axioms Trace.metric_current
+#print axioms Trace.flat_log_current
+#print axioms Trace.equation_2_8
+#print axioms Trace.SteinCover.cutTest
+#print axioms Trace.SteinCover.cutTest_in
+#print axioms Trace.SteinCover.cutScalar
+#print axioms Trace.SteinCover.cutScalar_ae
+#print axioms Trace.SteinCover.cutScalar_continuous
+#print axioms Trace.SteinCover.cut_test_val
+#print axioms Trace.SteinCover.cut_symmetric
+#print axioms Trace.CutoffOperators.cut
+#print axioms Trace.CutoffOperators.graph
+#print axioms Trace.CutoffOperators.source
+#print axioms Trace.CutoffOperators.weak_cut
+#print axioms Trace.CutoffOperators.rhs
+#print axioms Trace.CutoffOperators.rhs_ae
+#print axioms Trace.CutoffOperators.supported
+#print axioms Trace.CutoffOperators.test_equation
+#print axioms Trace.CutoffOperators.agrees_on_weight
+#print axioms Trace.SteinPotential.levels
+#print axioms Trace.SteinPotential.levels_spec
+#print axioms Trace.SteinPotential.sublevel
+#print axioms Trace.SteinPotential.sublevel_open
+#print axioms Trace.SteinPotential.sublevel_mono
+#print axioms Trace.SteinPotential.exhaust
+#print axioms Trace.SteinPotential.closed_sublevel
+#print axioms Trace.SteinPotential.compactly_contained
+#print axioms Trace.SteinPotential.frontier_regular
+#print axioms Trace.SteinPotential.frontier_eq
+#print axioms Trace.SteinPotential.defining
+#print axioms Trace.SteinPotential.boundary_density
+#print axioms Trace.ErrorField.bounded
+#print axioms Trace.ErrorField.apply_memLp
+#print axioms Trace.ErrorField.applyLinear
+#print axioms Trace.ErrorField.multiply
+#print axioms Trace.ErrorField.integralForm
+#print axioms Trace.ErrorField.integralForm_eq
+#print axioms Trace.ErrorField.integrable
+#print axioms Trace.SteinPotential.center
+#print axioms Trace.SteinPotential.normal
+#print axioms Trace.SublevelStokes.level_zero
+#print axioms Trace.SublevelStokes.zero
+#print axioms Trace.SublevelStokes.rules
+#print axioms Trace.SublevelStokes.smooth_data
+#print axioms Trace.SteinPotential.space
+#print axioms Trace.SteinPotential.space_mono
+#print axioms Trace.SteinPotential.space_complete
+#print axioms Trace.SteinPotential.space_member
+#print axioms Trace.ErrorField.of_weight
+#print axioms Trace.ErrorField.cutoff_error
+#print axioms Trace.local_poincare
+#print axioms Trace.local_inclusion
+#print axioms Trace.local_load
+#print axioms Trace.SteinData.boundary
+#print axioms Trace.SteinData.boundary_rhs
+#print axioms Trace.LocalEnergy.member
+#print axioms Trace.CutoffOperators.exhaustion
+#print axioms Trace.theorem_1_1_of_local_pseudoconvexity
+#print axioms Gamma.foot
+#print axioms Gamma.ray
+#print axioms Gamma.NormalFrames.continuous_foot
+#print axioms Gamma.NormalFrames.continuous_length
+#print axioms Gamma.NormalFrames.unitChart
+#print axioms Gamma.NormalFrames.open_foot
+#print axioms Gamma.NormalFrames.fiber
+#print axioms Gamma.NormalFrames.compact
+#print axioms Gamma.NormalFrames.hausdorff
+#print axioms Gamma.NormalFrames.continuous_ray
+#print axioms Gamma.LineTube.center
+#print axioms Gamma.LineTube.smoothTube
+#print axioms Gamma.LineTube.transverse
+#print axioms Gamma.UedaCover.smoothOff
+#print axioms Gamma.LineTube.potential
+#print axioms Gamma.squareLattice
+#print axioms Gamma.SquareCurve
+#print axioms Gamma.SquareCurve.geometry
+#print axioms Gamma.TorsionNormal
+#print axioms Gamma.torsionNormal_iff
+#print axioms Gamma.HasLineTube
+#print axioms Gamma.HasLineTube.surface
+#print axioms Gamma.UedaPotential
+#print axioms Gamma.UedaPotential.tubular
+#print axioms Gamma.theorem_1_2_of_suspension_data
+#print axioms VersionSeven.curve_retraction
+#print axioms VersionSeven.curve_frames_of_unitary
+#print axioms VersionSeven.curve_representative
+#print axioms VersionSeven.curve_identification
+#print axioms VersionSeven.curve_restriction_iso
+#print axioms VersionSeven.curveType_iff_lifts
+#print axioms VersionSeven.surfaceDistance
+#print axioms VersionSeven.CurveTypeFormula
+#print axioms VersionSeven.CurveTypeFormula.of_ueda_type
+#print axioms VersionSeven.theorem_1_3_2_curve_v7
 
 #check Trace.dirichlet_boundary_jet
 #check Trace.dirichlet_boundary_sign
