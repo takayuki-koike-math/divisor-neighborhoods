@@ -1,7 +1,7 @@
 module
 
-public import Bridges.TraceErrorV7
-public import Bridges.TraceMixedV7
+public import Bridges.TraceBoundsV7
+public import Bridges.TraceChartFormsV7
 
 /-!
 # Theorem 1.1 from the local hypotheses of Section 2
@@ -139,10 +139,9 @@ variable [FiniteDimensional ℝ Z]
 The ambient frame and compact Stokes give all the cutoff operators.
 Demailly I (6.18) supplies the strictly plurisubharmonic exhaustions.
 ANNS III.2.99 constructs the local divisor integrals from sources for
-the active components. The single-chart mixed coefficient formula
-gives the horizontal tests for the current identity. Each local
-energy space is a closure of gradients. The error operators come
-from the exterior product in Lemma 2.2. -/
+the active components. First-order chart data give the mixed
+derivative identity and horizontal tests. The error operators
+of Lemma 2.2 are measurable and bounded by the local frame argument. -/
 theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
     (hF : ∀ x, Function.Bijective (F.frame x)) (hn : 2 ≤ n)
     (hpc : SmoothPoincare μ F.grad) (hc : IsConnected (Ω : Set X))
@@ -183,14 +182,13 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, Nonempty (PL.TestData m (PL.frame h e i)),
+    ∀ _hdiv : ∀ i, Nonempty (PL.FormData m (PL.frame h e i)),
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame h e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
         TD v - m.rep.functional (R₀ * v) = t (m.D.ddc v)) ∧
-    ∀ (hm : ∀ j, AEStronglyMeasurable (F.errorOp s hF j) μ)
-      (hb : ∀ j, ∃ L, ∀ x, ‖F.errorOp s hF j x‖ ≤ L),
-    let err := F.errors s hF hm hb
+    let err := F.errors s hF (fun j => (F.error_bounds s hF hkΩ j).1)
+      (fun j => (F.error_bounds s hF hkΩ j).2)
     (∀ u f, WeakPoisson (dirichletGraph μ F.grad Ω) ((2 : ℝ) • T ((2 * Real.pi) • a)) u →
       SmoothRepresentative μ Ω h u.1 f →
       ∃ hreg : levi (H n) f ∈ J, ∀ j (v : localGradients F.grad (O j)),
@@ -225,7 +223,7 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
   intro ν
   let : IsFiniteMeasure ν := finite_volume μ Ω hkΩ
   intro L e κ N hd hv pair lift
-  obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,htop⟩ :=
+  obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,hdegree,htop⟩ :=
     theorem_1_1_of_kahler (Energy := fun j => ↥(localGradients F.grad (O j)))
       μ Ω h F.grad M C hn hpc hc hkΩ he
       (hr.global μ Ω h) hk hy cover J d
@@ -233,11 +231,11 @@ theorem theorem_1_1_of_local_pseudoconvexity (F : MetricFrame mX Z)
   refine ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
   intro hdiv
   obtain ⟨TD,hact,pl⟩ := PL.divisor h cover e g m N κ.isKahler hv R₀ hR hK
-    (fun x hx => (hout x hx).1) (fun i => (hdiv i).map PL.TestData.localData)
+    (fun x hx => (hout x hx).1) (fun i => (hdiv i).map (fun D => (D.testData hdegree).localData))
   obtain ⟨t,htest,heq⟩ :=
     equation_2_8 cover e g m TD pl R₀ hR hK (fun x hx => (hout x hx).1)
   refine ⟨TD,hact,⟨t,htest,heq⟩,?_⟩
-  intro hm hb err hdata
+  intro err hdata
   have hprev := htop TD t heq err.term err.cancellation (by
     intro u f hu hf
     obtain ⟨hreg,hlocal⟩ := hdata u f hu hf

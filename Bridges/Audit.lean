@@ -18,6 +18,10 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.TraceBoundsV7
+import Bridges.TraceChartFormsV7
+import Bridges.GammaProductV7
+import Bridges.CurveComparisonV7
 import Bridges.TraceEnergyV7
 import Bridges.GammaSubmersionV7
 import Bridges.CurveLocalDataV7
@@ -40,6 +44,18 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check Trace.MetricFrame.error_bounds
+#check Trace.PL.ChartTest.coefficient
+#check Trace.PL.FormChart.mixed
+#check Trace.PL.FormData.testData
+#check Gamma.Projection.product_sections
+#check Gamma.Projection.openFiber
+#check Gamma.Projection.divisorEquations
+#check Gamma.theorem_1_2_of_product
+#check VersionSeven.uedaOrder_iff_transverseOrder
+#check VersionSeven.theorem_1_3_2_transverse_v7
+#check VersionSeven.theorem_1_3_2_fixed_v7
 
 #check Trace.ErrorPairing.cancellation
 #check Trace.ErrorPairing.cut
@@ -108,6 +124,67 @@ open DivisorNeighborhoods
 #check VersionSeven.curve_restriction_iso
 #check VersionSeven.curveType_iff_lifts
 #check VersionSeven.theorem_1_3_2_curve_v7
+
+#print axioms Trace.MetricFrame.test_differential
+#print axioms Trace.MetricFrame.test_gradient
+#print axioms Trace.MetricFrame.error_entry
+#print axioms Trace.MetricFrame.error_bounds
+#print axioms Trace.PL.ChartTest.complement
+#print axioms Trace.PL.ChartTest.coefficient
+#print axioms Trace.PL.ChartTest.component_value
+#print axioms Trace.PL.ChartTest.toTest
+#print axioms Trace.PL.ChartTest.tests
+#print axioms Trace.PL.ChartTest.word_degree
+#print axioms Trace.PL.ChartTest.top_degree
+#print axioms Trace.PL.ChartTest.top_density
+#print axioms Trace.PL.FormChart.jac
+#print axioms Trace.PL.FormChart.jac_complex
+#print axioms Trace.PL.FormChart.jac_pos
+#print axioms Trace.PL.FormChart.read_density
+#print axioms Trace.PL.FormChart.scaled_top
+#print axioms Trace.PL.FormChart.jac_continuous
+#print axioms Trace.PL.FormChart.volume
+#print axioms Trace.PL.FormChart.complement_zero
+#print axioms Trace.PL.FormChart.mixed
+#print axioms Trace.PL.chartCoordinates
+#print axioms Trace.PL.FormData.testData
+#print axioms Gamma.Projection.square_discrete
+#print axioms Gamma.Projection.squareProjection
+#print axioms Gamma.Projection.square_cover
+#print axioms Gamma.Projection.liftPoint
+#print axioms Gamma.Projection.liftChart
+#print axioms Gamma.Projection.lift_mem
+#print axioms Gamma.Projection.translations
+#print axioms Gamma.Projection.squareAtlas
+#print axioms Gamma.Projection.square_pure
+#print axioms Gamma.Projection.curveFamily
+#print axioms Gamma.Projection.curve_pure
+#print axioms Gamma.Projection.product_sections
+#print axioms Gamma.Projection.levelFrame
+#print axioms Gamma.Projection.level
+#print axioms Gamma.Projection.openFiber
+#print axioms Gamma.Projection.divisorFrame
+#print axioms Gamma.Projection.divisor_empty_interior
+#print axioms Gamma.Projection.patch_exists
+#print axioms Gamma.Projection.DefiningPatch.local_ratio
+#print axioms Gamma.Projection.DefiningPatch.cancel
+#print axioms Gamma.Projection.DefiningPatch.ratio
+#print axioms Gamma.Projection.DefiningPatch.ratio_eq
+#print axioms Gamma.Projection.DefiningPatch.ratio_good
+#print axioms Gamma.Projection.DefiningPatch.ratio_inv
+#print axioms Gamma.Projection.divisorEquations
+#print axioms Gamma.theorem_1_2_of_product
+#print axioms VersionSeven.CurveEquations.Transverse
+#print axioms VersionSeven.CurveEquations.factor_ne_of_transverse
+#print axioms VersionSeven.CurveEquations.quotient
+#print axioms VersionSeven.transverseOrder
+#print axioms VersionSeven.transverse_factor
+#print axioms VersionSeven.uedaOrder_iff_transverseOrder
+#print axioms VersionSeven.transverseType
+#print axioms VersionSeven.TransverseFormula
+#print axioms VersionSeven.CurveLocalFormula.transverse
+#print axioms VersionSeven.theorem_1_3_2_transverse_v7
+#print axioms VersionSeven.theorem_1_3_2_fixed_v7
 
 #print axioms Trace.localGradients
 #print axioms Trace.localGradients.complete
