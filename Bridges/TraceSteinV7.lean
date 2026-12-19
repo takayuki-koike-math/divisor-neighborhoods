@@ -1,7 +1,7 @@
 module
 
 public import Bridges.TraceCutoffV7
-public import Bridges.TraceCurrentV7
+public import Bridges.TracePoincareLelongV7
 public import Bridges.TraceExhaustionV7
 
 /-!
@@ -95,8 +95,9 @@ variable {r : ℕ} [ChartedSpace (ANNS.BoxFormStokes.Model r) Ω]
 
 /-- The local pseudoconvexity hypothesis selects the finite Stein cover.
 Demailly I (6.18) supplies the strictly plurisubharmonic exhaustions.
-The cited local Poincaré–Lelong formula is used only for the equations
-of the divisor. The conclusion records the metric current identity before
+ANNS III.2.99 gives the local Poincaré–Lelong formula once the smooth
+tests and divisor integrals are identified on each trivialization.
+The conclusion records the metric current identity before
 passing to the intersection number. -/
 theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
     (hpc : SmoothPoincare μ grad) (hc : IsConnected (Ω : Set X))
@@ -137,7 +138,7 @@ theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ TD : m.B →+ ℝ, LocalPL m TD e →
+    ∀ TD : m.B →+ ℝ, (∀ i, ∃ F : PL.Frame e i, Nonempty (PL.IntegrationData m TD F)) →
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
         TD v - m.rep.functional (R₀ * v) = t (m.D.ddc v)) ∧
@@ -179,7 +180,8 @@ theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
     theorem_1_1_of_kahler (V := V) μ Ω h grad M C hn hpc hc hkΩ he hr hk hy cover J d
       hinj hT hw w j₀ ht e κ N hd hv pair lift
   refine ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
-  intro TD pl
+  intro TD hdiv
+  have pl := PL.localPL cover e N κ.isKahler hv hdiv
   obtain ⟨t,htest,heq⟩ :=
     equation_2_8 cover e g m TD pl R₀ hR hK (fun x hx => (hout x hx).1)
   refine ⟨⟨t,htest,heq⟩,?_⟩
