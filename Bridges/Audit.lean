@@ -18,6 +18,10 @@ import Bridges.TraceKahlerV7
 import Bridges.GammaMotionV7
 import Bridges.CurveGeometryV7
 import Bridges.TraceSteinV7
+import Bridges.TraceEllipticV7
+import Bridges.TraceVolumeV7
+import Bridges.GammaFlatV7
+import Bridges.CurveIntrinsicV7
 import Bridges.TraceRealizeV7
 import Bridges.TracePatchV7
 import Bridges.TraceDifferentialV7
@@ -50,6 +54,21 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+#check ANNS.EllipticLocal.smooth_L2_of_duality
+#check Trace.MetricFrame.weak_laplace
+#check Trace.EllipticChart.duality
+#check Trace.LocalEllipticCharts.regularity
+#check Trace.PL.Patch.matrix_metric
+#check Trace.PL.Patch.volume_eq
+#check Trace.PL.Patch.metricChart
+#check Trace.PL.borel_of_charts
+#check Gamma.FlatNeighborhood.exclusion
+#check Gamma.SuspensionCharts.fiber_retraction
+#check Gamma.theorem_1_2_of_suspension
+#check VersionSeven.intrinsicOrder_iff_lift
+#check VersionSeven.theorem_1_3_2_intrinsic_v7
+#check VersionSeven.theorem_1_3_2_on_curve_v7
 
 #check Lecture.smooth_field_exists
 #check Trace.PL.frame_compatible
@@ -143,6 +162,73 @@ open DivisorNeighborhoods
 #check VersionSeven.curve_restriction_iso
 #check VersionSeven.curveType_iff_lifts
 #check VersionSeven.theorem_1_3_2_curve_v7
+
+#print axioms Trace.LocalInteriorRegularity
+#print axioms Trace.MetricFrame.laplaceTest
+#print axioms Trace.MetricFrame.laplaceTest_ae
+#print axioms Trace.MetricFrame.green_graph
+#print axioms Trace.MetricFrame.weak_laplace
+#print axioms Trace.LocalEllipticCharts
+#print axioms Trace.EllipticChart.chartMeasure
+#print axioms Trace.EllipticChart.domination
+#print axioms Trace.EllipticChart.pull_mem
+#print axioms Trace.EllipticChart.read
+#print axioms Trace.EllipticChart.read_ae
+#print axioms Trace.EllipticChart.read_pair
+#print axioms Trace.EllipticChart.rhs
+#print axioms Trace.EllipticChart.rhs_smooth
+#print axioms Trace.EllipticChart.rhs_pair
+#print axioms Trace.EllipticChart.duality
+#print axioms Trace.EllipticChart.local_regular
+#print axioms Trace.LocalEllipticCharts.regularity
+#print axioms Trace.PL.Patch.complexChart
+#print axioms Trace.PL.Patch.inverseFrame
+#print axioms Trace.PL.Patch.inverseFrame_I
+#print axioms Trace.PL.Patch.inChart
+#print axioms Trace.PL.Patch.inChart_pos
+#print axioms Trace.PL.Patch.matrix
+#print axioms Trace.PL.Patch.matrix_pos
+#print axioms Trace.PL.Patch.matrix_metric
+#print axioms Trace.PL.Patch.realChart
+#print axioms Trace.PL.Patch.real_target
+#print axioms Trace.PL.Patch.real_source
+#print axioms Trace.PL.Patch.real_derivative
+#print axioms Trace.PL.Patch.realDomain
+#print axioms Trace.PL.Patch.density
+#print axioms Trace.PL.Patch.density_pos
+#print axioms Trace.PL.Patch.read_top
+#print axioms Trace.PL.Patch.density_cont
+#print axioms Trace.PL.Patch.continuous_top
+#print axioms Trace.PL.Patch.positive_volume
+#print axioms Trace.PL.Patch.integral_chart
+#print axioms Trace.PL.Patch.volume_eq
+#print axioms Trace.PL.Patch.metricChart
+#print axioms Trace.PL.Frame.Sources
+#print axioms Trace.PL.Frame.MeasurableCharts
+#print axioms Trace.PL.Frame.measurableCharts
+#print axioms Trace.PL.borel_of_charts
+#print axioms Gamma.FlatNeighborhood.leaf_minimum
+#print axioms Gamma.FlatNeighborhood.regular_near
+#print axioms Gamma.FlatNeighborhood.no_maximum
+#print axioms Gamma.FlatNeighborhood
+#print axioms Gamma.FlatNeighborhood.exclusion
+#print axioms Gamma.pshRestriction
+#print axioms Gamma.bound_of_finite
+#print axioms Gamma.SquareRetraction
+#print axioms Gamma.SuspensionCharts.fiber_retraction
+#print axioms Gamma.theorem_1_2_of_suspension
+#print axioms VersionSeven.intrinsicOrder
+#print axioms VersionSeven.intrinsicType
+#print axioms VersionSeven.transverseOrder.intrinsic
+#print axioms VersionSeven.CurveEquations.Transverse.normal
+#print axioms VersionSeven.CurveEquations.Transverse.normal_mul
+#print axioms VersionSeven.CurveEquations.Transverse.normal_transition
+#print axioms VersionSeven.intrinsicOrder.fixed
+#print axioms VersionSeven.intrinsicType_eq_transverseType
+#print axioms VersionSeven.intrinsicOrder_iff_lift
+#print axioms VersionSeven.UedaGrowthAtType
+#print axioms VersionSeven.theorem_1_3_2_intrinsic_v7
+#print axioms VersionSeven.theorem_1_3_2_on_curve_v7
 
 #print axioms Lecture.realize_density
 #print axioms Lecture.realize_injective
