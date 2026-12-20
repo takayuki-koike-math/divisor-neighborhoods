@@ -29,6 +29,8 @@ import Bridges.TracePoincareProofV7
 import Bridges.TraceDegreeProofV7
 import Bridges.TraceSurfaceProofV7
 import Bridges.TraceResolutionProofV7
+import Bridges.TraceGTProofV7
+import Bridges.TraceGTSurfaceV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -72,8 +74,8 @@ Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
 
-/- Check the argument list as well as the axioms. Keep the full v7
-conclusion, including the separate implication for boundary regularity. -/
+/- Check the argument list as well as the axioms. Keep the earlier
+interface and check the v7 conclusion with boundary regularity discharged. -/
 section
 open ANNS.ChapterIII ComplexGeometry AnalyticGeometry
 example {n : ℕ} {X : Type} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]
@@ -85,6 +87,15 @@ example {n : ℕ} {X : Type} [TopologicalSpace X] [T2Space X] [SecondCountableTo
     (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty) :
     Trace.ResolvedConclusion p D Ω hn hdD hc :=
   Trace.theorem_1_1_direct_v7 p D Ω hn hdD hk hy hi hc hkΩ he
+example {n : ℕ} {X : Type} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]
+    [ConnectedSpace X] {A : ComplexGeometry.Atlas X} (p : A.Pure n)
+    (D : Weil.Divisor A.object) (Ω : TopologicalSpace.Opens X)
+    (hn : 2 ≤ n) (hdD : Weil.Effective D)
+    (hk : IsCompact (Lecture.supportOf A D)) (hy : IsConnected (Lecture.supportOf A D))
+    (hi : Lecture.supportOf A D ⊆ Ω) (hc : IsConnected (Ω : Set X))
+    (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty) :
+    Trace.DegreeAndNeighborhoods p D Ω hn hdD hc :=
+  Trace.theorem_1_1_v7_complete p D Ω hn hdD hk hy hi hc hkΩ he
 end
 
 /- Theorem 1.1 in dimension two and ANNS III.2.144. -/
@@ -131,6 +142,164 @@ end
 #check Trace.PL.unique_of_integration
 #check Trace.ResolvedConclusion
 #check Trace.theorem_1_1_direct_v7
+
+/- Lemma 2.3 and Theorem 1.1 with boundary regularity. -/
+#check Trace.Tensor.HalfBallProblem
+#check Trace.Tensor.HalfBallProblem.second_weak
+#check Trace.Tensor.HalfBallProblem.boundary_regular
+#check Trace.Tensor.HalfBallProblem.representative
+#check Trace.Tensor.frontier_smoothness_v7
+#check Trace.DegreeAndNeighborhoods
+#check Trace.theorem_1_1_v7_complete
+#check Trace.theorem_1_1_surface_v7_complete
+
+#print axioms Trace.Tensor.HalfBallProblem.NearTest.mul
+#print axioms Trace.Tensor.HalfBallProblem.Regular.add
+#print axioms Trace.Tensor.HalfBallProblem.Regular.mul
+#print axioms Trace.Tensor.HalfBallProblem.Regular.sub
+#print axioms Trace.Tensor.HalfBallProblem.Regular.smooth
+#print axioms Trace.Tensor.HalfBallProblem.Regular.sum
+#print axioms Trace.Tensor.HalfBallProblem.tangential_approx
+#print axioms Trace.Tensor.HalfBallProblem.tangential_bound
+#print axioms Trace.Tensor.OrientedLevel.hasVolume
+#print axioms Trace.Tensor.OrientedLevel.half_ball
+#print axioms Trace.Tensor.HalfBallProblem.forward_partial
+#print axioms Trace.Tensor.HalfBallProblem.weighted_partial
+#print axioms Trace.Tensor.HalfBallProblem.uniform_bounds
+#print axioms Trace.Tensor.HalfBallProblem.young_bound
+#print axioms Trace.Tensor.HalfBallProblem.coercive
+#print axioms Trace.Tensor.HalfBallProblem.convex_sequence
+#print axioms Trace.Tensor.HalfBallProblem.weighted_strong
+#print axioms Trace.Tensor.HalfBallProblem.tangential_diagonal
+#print axioms Trace.Tensor.HalfBallProblem.differentiatedLoad
+#print axioms Trace.Tensor.HalfBallProblem.differentiatedLoad_memLp
+#print axioms Trace.Tensor.HalfBallProblem.differentiated_equation
+#print axioms Trace.Tensor.HalfBallProblem.differentiated_load_exists
+#print axioms Trace.Tensor.HalfBallProblem.smooth_of_closed_derivatives
+#print axioms Trace.Tensor.ball_duality
+#print axioms Trace.Tensor.ball_graph_bound
+#print axioms Trace.Tensor.HalfBallProblem.tangential_estimate
+#print axioms Trace.Tensor.HalfBallProblem.reflection_series
+#print axioms Trace.Tensor.HalfBallProblem.translated_inside
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.on_shift
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.on_forward
+#print axioms Trace.Tensor.HalfBallProblem.scalar_strong
+#print axioms Trace.Tensor.HalfBallProblem.partial_strong
+#print axioms Trace.Tensor.HalfBallProblem.flux_strong
+#print axioms Trace.Tensor.HalfBallProblem.NearTest
+#print axioms Trace.Tensor.HalfBallProblem.NearEq
+#print axioms Trace.Tensor.HalfBallProblem.NearD
+#print axioms Trace.Tensor.HalfBallProblem.NearL2
+#print axioms Trace.Tensor.HalfBallProblem.Regular
+#print axioms Trace.Tensor.HalfBallProblem.NearTest.mono
+#print axioms Trace.Tensor.HalfBallProblem.NearTest.partial
+#print axioms Trace.Tensor.HalfBallProblem.NearTest.pair
+#print axioms Trace.Tensor.HalfBallProblem.Regular.base
+#print axioms Trace.Tensor.HalfBallProblem.Regular.down
+#print axioms Trace.Tensor.HalfBallProblem.NearD.unique
+#print axioms Trace.Tensor.HalfBallProblem.NearD.congr_left
+#print axioms Trace.Tensor.HalfBallProblem.Regular.of_eq
+#print axioms Trace.Tensor.HalfBallProblem.Regular.derivative
+#print axioms Trace.Tensor.HalfBallProblem.NearD.commute
+#print axioms Trace.Tensor.HalfBallProblem.mixed_eq
+#print axioms Trace.Tensor.HalfBallProblem.normal_formula
+#print axioms Trace.Tensor.HalfBallProblem.hessian_bound
+#print axioms Trace.Tensor.HalfBallProblem.load_regular
+#print axioms Trace.Tensor.HalfBallProblem.boundary_regular
+#print axioms Trace.Tensor.HalfBallProblem.all_orders
+#print axioms Trace.Tensor.HalfBallProblem.all_orders_at
+#print axioms Trace.Tensor.HalfBallProblem.Jets
+#print axioms Trace.Tensor.HalfBallProblem.jets
+#print axioms Trace.Tensor.HalfBallProblem.value_l2
+#print axioms Trace.Tensor.HalfBallProblem.Jets.d₁
+#print axioms Trace.Tensor.HalfBallProblem.Jets.d₂
+#print axioms Trace.Tensor.HalfBallProblem.Jets.regular_one
+#print axioms Trace.Tensor.HalfBallProblem.Jets.regular_two
+#print axioms Trace.Tensor.HalfBallProblem.regular_two
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.congr
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.add
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.sub
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.sum
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.mono
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.translate
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.mul
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.pair
+#print axioms Trace.Tensor.HalfBallProblem.StrongLimit.integrable
+#print axioms Trace.Tensor.HalfBallProblem.load_bound
+#print axioms Trace.Tensor.HalfBallProblem.localized_memLp
+#print axioms Trace.Tensor.HalfBallProblem.localize_derivative
+#print axioms Trace.Tensor.HalfBallProblem.side
+#print axioms Trace.Tensor.HalfBallProblem.mirror
+#print axioms Trace.Tensor.HalfBallProblem.mirror_apply
+#print axioms Trace.Tensor.HalfBallProblem.mirror_inverse
+#print axioms Trace.Tensor.HalfBallProblem.mirror_face
+#print axioms Trace.Tensor.HalfBallProblem.mirror_compact
+#print axioms Trace.Tensor.HalfBallProblem.mirror_partial
+#print axioms Trace.Tensor.HalfBallProblem.mirror_map
+#print axioms Trace.Tensor.HalfBallProblem.reflected
+#print axioms Trace.Tensor.HalfBallProblem.reflected_mem
+#print axioms Trace.Tensor.HalfBallProblem.mirror_integral
+#print axioms Trace.Tensor.HalfBallProblem.reflected_pair
+#print axioms Trace.Tensor.HalfBallProblem.mixed_step
+#print axioms Trace.Tensor.HalfBallProblem.mixed_bound
+#print axioms Trace.Tensor.normal_test
+#print axioms Trace.Tensor.normal_test_identity
+#print axioms Trace.Tensor.normal_pair_limit
+#print axioms Trace.Tensor.HalfBallProblem
+#print axioms Trace.DegreeAndNeighborhoods
+#print axioms Trace.theorem_1_1_v7_complete
+#print axioms Trace.Tensor.HalfBallProblem.recover
+#print axioms Trace.Tensor.HalfBallProblem.Extends
+#print axioms Trace.Tensor.HalfBallProblem.extends_derivative
+#print axioms Trace.Tensor.HalfBallProblem.of_limit
+#print axioms Trace.Tensor.HalfBallProblem.restrict_ball
+#print axioms Trace.Tensor.HalfBallProblem.shrink
+#print axioms Trace.Tensor.HalfBallProblem.recenter
+#print axioms Trace.Tensor.ball_ae
+#print axioms Trace.Tensor.ball_representative
+#print axioms Trace.Tensor.HalfBallProblem.hessian_representatives
+#print axioms Trace.Tensor.HalfBallProblem.mixed_weak_bound
+#print axioms Trace.Tensor.HalfBallProblem.second_weak
+#print axioms Trace.Tensor.ball_graph_sequence
+#print axioms Trace.Tensor.HalfBallProblem.translated_integral_le
+#print axioms Trace.Tensor.HalfBallProblem.forward_integral_le
+#print axioms Trace.Tensor.HalfBallProblem.uniform_shift_bound
+#print axioms Trace.Tensor.HalfBallProblem.smooth_extension
+#print axioms Trace.Tensor.HalfBallProblem.representative
+#print axioms Trace.Tensor.HalfBallProblem.smooth_tempered
+#print axioms Trace.Tensor.HalfBallProblem.Jets.tangent
+#print axioms Trace.Tensor.HalfBallProblem.local_load
+#print axioms Trace.Tensor.half_ball_problem
+#print axioms Trace.Tensor.frontier_smoothness_v7
+#print axioms Trace.theorem_1_1_surface_v7_complete
+#print axioms Trace.Tensor.HalfBallProblem.forward
+#print axioms Trace.Tensor.HalfBallProblem.backward
+#print axioms Trace.Tensor.HalfBallProblem.weightedDifference
+#print axioms Trace.Tensor.HalfBallProblem.tangentialTest
+#print axioms Trace.Tensor.HalfBallProblem.weighted_smooth
+#print axioms Trace.Tensor.HalfBallProblem.weighted_support
+#print axioms Trace.Tensor.HalfBallProblem.tangential_admissible
+#print axioms Trace.Tensor.HalfBallProblem.tangential_dual
+#print axioms Trace.Tensor.HalfBallProblem.integrate_partial
+#print axioms Trace.Tensor.HalfBallProblem.difference_pair
+#print axioms Trace.Tensor.HalfBallProblem.tangential_transfer
+#print axioms Trace.Tensor.HalfBallProblem.memLp_ball
+#print axioms Trace.Tensor.HalfBallProblem.limit_sq
+#print axioms Trace.Tensor.HalfBallProblem.ae_subsequence
+#print axioms Trace.Tensor.HalfBallProblem.memLp
+#print axioms Trace.Tensor.HalfBallProblem.partial_memLp
+#print axioms Trace.Tensor.HalfBallProblem.scalar_limit
+#print axioms Trace.Tensor.HalfBallProblem.zero_ae
+#print axioms Trace.Tensor.HalfBallProblem.partial_limit
+#print axioms Trace.Tensor.HalfBallProblem.pairing_limit
+#print axioms Trace.Tensor.HalfBallProblem.op_support
+#print axioms Trace.Tensor.HalfBallProblem.op_memLp
+#print axioms Trace.Tensor.HalfBallProblem.dual_limit
+#print axioms Trace.Tensor.HalfBallProblem.weak_partial
+#print axioms Trace.Tensor.HalfBallProblem.reflection_weights
+#print axioms Trace.Tensor.HalfBallProblem.face_test
+
 #check Trace.PL.Frame.divisor_eq_regular_sum
 #check Trace.PL.IntegrationData.action_regular
 #check ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Integration.theorem_2_96_direct
