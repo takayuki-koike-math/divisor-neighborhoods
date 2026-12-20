@@ -248,6 +248,16 @@ The Hausdorff, $\sigma$-compact space and its topological sheets, the covering a
 
 ## Theorem 1.3(1)
 
+### Extension from compactness
+
+[FlatCompactV7](Compact/FlatCompactV7.lean) proves `VersionSeven.theorem_1_3_1_of_compact_v7` and `VersionSeven.corollary_4_3_of_compact_v7`. Both start with the flat structure on $[D]|_Y$ in ANNS III.2.123. Compactness of $Y$ is part of the original hypotheses. Neither theorem assumes a retraction or a triangulation.
+
+1. The ANNS module `ANNS.ChapterIII.UnitaryLineExtension` uses the cocycle form of [II.3.117](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterII/FlatExtensionData.lean) (`extend_data`). It refines the cover where each change of frame is constant and descends the circle transitions to a holomorphic line on the neighborhood using III.2.130.
+2. `CompactFlat.trace_eq` identifies its restriction with the transitions in the quotient sheaf of $Y_0$. Reducedness is used only at order zero. The isomorphism in the prescribed frames fixes $\tau_0$ before choosing any growth exponent or order of extension.
+3. The proofs apply `theorem_1_3_1_v7` and `corollary_4_3_v7` to these data. Only the existence step in lines 288–296 changes. In the corollary, infinite type is assumed for this same comparison line and generator.
+
+### Extension using the retraction cited in v7
+
 [FlatExtensionV7.lean](FlatExtensionV7.lean) proves `VersionSeven.theorem_1_3_1_of_retraction_v7` and `VersionSeven.corollary_4_3_of_retraction_v7`. The input is the chosen unitary flat structure on $[D]|_Y$ in ANNS III.2.123 and the continuous retraction $r:N\to Y$ supplied by the deformation retraction cited in v7. The existence of the deformation retraction is left as cited. The construction works for singular and reducible reduced supports and retains the multiplicities in $D$.
 
 ### The flat extension and the section on the reduced support
@@ -345,3 +355,19 @@ lake env lean Bridges/Audit.lean
 [prepare.py](prepare.py) follows imports, checks the five groups against [sources.json](sources.json) and stages copies in the new workspace. It never runs Lake in an input tree. The optional flags `--third` and `--oka` select separate roots for Chapter III and Oka, respectively. The imported modules must still match the verified sources. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
 Inspect the types as well as the dependencies reported by the [core audit](../Audit.lean) and the [manifold audit](Audit.lean). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.
+
+### Additional check for the extension from compactness
+
+The four ANNS modules submitted for inclusion are not in v0.64.0. To include [the additional audit](Compact/Audit.lean), supply their source root, containing `ANNS/ChapterIII/UnitaryLineExtension.lean` and its three companions `UnitaryLineDescent`, `UnitaryScalarCocycle` and `UnitaryTraceExtension`. All other modules still come from the pinned checkouts above. [Compact/sources.json](Compact/sources.json) pins the two affected groups, including the twelve additional Chapter II dependencies. Without `--unitary`, preparation uses the original snapshot and excludes `Bridges/Compact`.
+
+```sh
+python3 Bridges/prepare.py \
+  --anns /sources/anns-lean \
+  --ueda /sources/ueda-type-linearization-for-singular-curves \
+  --unitary /sources/anns-handoff \
+  --dest "$HOME/v7-compact-verification"
+cd "$HOME/v7-compact-verification"
+lake exe cache get
+lake build DivisorNeighborhoods Bridges.Audit Bridges.Compact.Audit
+lake env lean Bridges/Compact/Audit.lean
+```

@@ -48,18 +48,29 @@ name = "{lib}"
         })
 
 
-def sources(anns, third, oka, ueda):
+def proofs(unitary):
+    yield from (ROOT / "Bridges").glob("*.lean")
+    if unitary is not None:
+        yield from (ROOT / "Bridges/Compact").glob("*.lean")
+
+
+def sources(anns, third, oka, ueda, unitary=None):
     roots = {"ANNS": anns, "Oka": oka,
              "SiegelMajorant": ueda / "LeanProjects/SiegelMajorant",
              "UedaTypeLinearization": ueda / "LeanProjects/UedaTypeLinearization"}
     result = {}
-    queue = [p.read_text(encoding="utf-8") for p in (ROOT / "Bridges").glob("*.lean")]
+    queue = [p.read_text(encoding="utf-8") for p in proofs(unitary)]
     while queue:
         for module in IMPORT.findall(queue.pop()):
             top = module.split(".")[0]
             if top not in roots or module in result:
                 continue
             folder = third if module.startswith("ANNS.ChapterIII.") else roots[top]
+            if unitary is not None and module in {
+                "ANNS.ChapterIII.UnitaryLineExtension", "ANNS.ChapterIII.UnitaryLineDescent",
+                "ANNS.ChapterIII.UnitaryScalarCocycle", "ANNS.ChapterIII.UnitaryTraceExtension",
+            }:
+                folder = unitary
             path = folder.joinpath(*module.split(".")).with_suffix(".lean")
             if not path.resolve().is_relative_to(folder.resolve()):
                 raise ValueError(f"outside source root: {path}")
@@ -88,18 +99,25 @@ def main():
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--third", type=Path, help="Chapter III source root (defaults to --anns)")
     parser.add_argument("--oka", type=Path, help="Oka source root (defaults to --anns)")
+    parser.add_argument("--unitary", type=Path,
+                        help="Include Bridges.Compact using the ANNS line extension source root")
     args = parser.parse_args()
     if args.third is None:
         args.third = args.anns
     if args.oka is None:
         args.oka = args.anns
-    src = sources(args.anns, args.third, args.oka, args.ueda)
+    src = sources(args.anns, args.third, args.oka, args.ueda, args.unitary)
     actual = fingerprint(src)
     print(json.dumps(actual, indent=2))
-    if actual != json.loads((ROOT / "Bridges/sources.json").read_text()):
+    expected = json.loads((ROOT / "Bridges/sources.json").read_text())
+    if args.unitary is not None:
+        expected.update(json.loads((ROOT / "Bridges/Compact/sources.json").read_text()))
+    if actual != expected:
         raise SystemExit("Dependency snapshot differs from the verified sources.")
     dest = args.dest.resolve()
-    for path in (ROOT, args.anns, args.third, args.oka, args.ueda):
+    for path in (ROOT, args.anns, args.third, args.oka, args.ueda, args.unitary):
+        if path is None:
+            continue
         if dest.is_relative_to(path.resolve()):
             raise SystemExit("Choose an empty location outside every input tree.")
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
@@ -113,10 +131,10 @@ def main():
         path = root.joinpath(*name.split(".")).with_suffix(".lean")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(value, encoding="utf-8")
-    for name in ("DivisorNeighborhoods", "Bridges"):
-        (dest / name).mkdir()
-        for path in (ROOT / name).glob("*.lean"):
-            (dest / name / path.name).write_bytes(path.read_bytes())
+    for path in [*(ROOT / "DivisorNeighborhoods").glob("*.lean"), *proofs(args.unitary)]:
+        out = dest / path.relative_to(ROOT)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(path.read_bytes())
     for name in ("lean-toolchain", "DivisorNeighborhoods.lean", "Audit.lean"):
         (dest / name).write_bytes((ROOT / name).read_bytes())
     (dest / "lake-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -125,7 +143,8 @@ def main():
     for name in ("ANNS", "Oka", "Bridges"):
         config += f'\n[[lean_lib]]\nname = "{name}"\n'
     (dest / "lakefile.toml").write_text(config, encoding="utf-8")
-    print(f"Prepared {dest}. Run lake build Bridges.Audit there.")
+    extra = " Bridges.Compact.Audit" if args.unitary is not None else ""
+    print(f"Prepared {dest}. Run lake build Bridges.Audit{extra} there.")
 
 
 if __name__ == "__main__":
