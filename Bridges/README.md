@@ -190,7 +190,18 @@ The Hausdorff, $\sigma$-compact space and its topological sheets, the covering a
 
 ## Theorem 1.3(1)
 
-[ProofV7Statement.lean](ProofV7Statement.lean) states `VersionSeven.theorem_1_3_1_v7`. The data include a complex manifold of dimension at least two, an effective nonzero divisor $D$ with compact connected support $Y$, a Kähler neighborhood of $Y$, the flat extension on an open cover and a fixed generator $\tau_0$ of the comparison line on $Y$. The argument in Lean starts with the choice of flat extension made in §4.
+[FlatExtensionV7.lean](FlatExtensionV7.lean) proves `VersionSeven.theorem_1_3_1_of_retraction_v7` and `VersionSeven.corollary_4_3_of_retraction_v7`. The input is the chosen unitary flat structure on $[D]|_Y$ in ANNS III.2.123 and the continuous retraction $r:N\to Y$ supplied by the deformation retraction cited in v7. The existence of the deformation retraction is left as cited. The construction works for singular and reducible reduced supports and retains the multiplicities in $D$.
+
+### The flat extension and the section on the reduced support
+
+1. [FlatScalarsV7](FlatScalarsV7.lean) takes the single entry of each unitary transition matrix in the given frames. [FlatRetractionV7](FlatRetractionV7.lean) pulls back the locally constant circle-valued transitions by $r$. The inverse images cover all of $N$ and cut out the original opens on $Y$. This step only uses continuity and $r|_Y=\mathrm{id}$.
+2. [FlatAmbientV7](FlatAmbientV7.lean) descends the holomorphic transitions using ANNS II.3.103–104. [FlatRankV7](FlatRankV7.lean) writes the descended frames in rank one. [FlatOverlapV7](FlatOverlapV7.lean) and [FlatBundleV7](FlatBundleV7.lean) verify ANNS III.2.123 on $N$ for this same cocycle.
+3. [FlatReducedV7](FlatReducedV7.lean) identifies the ideal at order zero with $\mathcal I_Y$. Reducedness turns equality of values into equality of sections even at singular points. [FlatCenterV7](FlatCenterV7.lean) and [FlatFrameIsoV7](FlatFrameIsoV7.lean) glue the identity in the prescribed frames to obtain $\widetilde N_D|_Y\simeq[D]|_Y$. The argument by values is used only on reduced spaces.
+4. [FlatRatioGeneratorV7](FlatRatioGeneratorV7.lean) and [FlatDivisorV7](FlatDivisorV7.lean) use this identification to produce the generator $\tau_0$ of $[D]\otimes\widetilde N_D^{-1}$ on $Y$. Higher orders still use the quotient by $\mathcal I_Y^{m+1}$.
+
+`VersionSeven.flat_extension_v7` gives the existence statement. The new versions of Theorem 1.3(1) and Corollary 4.3 use the constructed extension and section. Infinite type remains a hypothesis of the corollary. [ProofV7Statement](ProofV7Statement.lean) and [OpenCriterion](OpenCriterion.lean) still allow any fixed extension and generator as in v7.
+
+### Growth hypotheses and conclusion
 
 The function $\Phi$ is smooth and plurisubharmonic on $U\setminus Y$, tends to infinity at $Y$, has complex Hessian of rank at least two and satisfies the upper growth estimate for the norm of the canonical section of $[D]$. The smooth reference metric enters through that norm. The positive exponent $b$ of the paper is called `β` in Lean.
 
