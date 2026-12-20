@@ -42,11 +42,47 @@ normalization already proved for v7. The main declarations are in
   inputs on non-linearizability and plurisubharmonic functions.
   The local chart expression `UedaExpressions` is now a conclusion.
 
-The existence of the potential from finite type belongs to ANNS. The
-bridge consumes a positive integer $\ell$ with the two properties above.
-It does not identify the two libraries' definitions of type. In particular
-the existence of a function satisfying a growth estimate alone would
-not supply the smooth normalized factor.
+## Comparing the two definitions of Ueda type
+
+The comparison is for the suspended elliptic curve with the retraction
+used in Lemma 3.1. For every positive integer $n$,
+[Order](Order.lean) proves
+
+```lean
+intrinsicOrder k C n ↔ HasOrder C n
+```
+
+* [Generator](Generator.lean) shows that a transverse equation generates
+  the whole point ideal. [Transverse](Transverse.lean) recovers the
+  nonzero differential of an ANNS defining equation using its product chart.
+* [Germ](Germ.lean) identifies membership in $I_{C,x}^{n+1}$ with the
+  germ of $c u_j-u_i=u_i^{n+1}g$ for a holomorphic $g$.
+* On the curve, the normal differentials uniquely determine each scalar
+  $c$. The germ identity then makes the scalars locally constant and
+  gives the cocycle law. Pull them back by the suspension retraction
+  after shrinking the patches. In the other direction compactness gives
+  a finite subcover of the ANNS system.
+
+[GammaOrdersV7](../GammaOrdersV7.lean) gives order one on **every** fiber
+using the original equations and the unitary multiplier. Thus the
+supremum cannot be zero. [Type](Type.lean) identifies both possible
+values, including the indexing of the first obstruction.
+
+```lean
+FiniteType C m ↔ intrinsicType k C = (m : ℕ∞)
+InfiniteType C ↔ intrinsicType k C = ⊤
+```
+
+The same comparison with a fixed first-order system uses the ANNS results
+`System.attains_iff` and `System.infinite_iff` from `ANNSUeda.GaugeSystem`.
+
+[SuspensionType](SuspensionType.lean) gives `lemma_3_1_of_anns` and
+`theorem_1_2_of_anns`. The latter obtains the comparison on every fiber
+before using the remaining hypotheses. It expresses class gamma by
+`InfiniteType` and the absence of a flat neighborhood. In the finite
+case the ANNS construction still has to supply `Strong` and
+`NormalizedAt C m Φ` for the same function at the actual type $m$.
+The other geometric and Koike–Ogawa inputs listed above remain.
 
 ## Reproducing the optional verification
 
@@ -74,6 +110,6 @@ lake env lean Bridges/Normalized/Audit.lean
 [stage.py](stage.py) checks [sources.json](sources.json) for the additional
 33 ANNS, 20 ANNSUeda and 377 Ueda modules, using the base hash convention.
 It delegates base verification and staging to [prepare.py](../prepare.py).
-[Audit](Audit.lean) displays the hypotheses and checks all 17 additional
+[Audit](Audit.lean) displays the hypotheses and checks all 37 additional
 declarations. Their axiom dependencies are confined to `propext`,
 `Classical.choice` and `Quot.sound`.
