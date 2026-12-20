@@ -72,6 +72,9 @@ theorem theorem_1_1_of_boundary_data (hn : 2 ≤ n)
     let O := fun j => (Ω : Set X) ∩ (s.V j : Set X)
     let T := Tensor.trace μ n
     ∃ m : Kahler.Model C (id : Ω → Ω) ν κ.toBackground (LinearEquiv.refl ℂ (H n)),
+    (∀ v : ((N.frames C).pair C).forms,
+      ∃ w : m.B, (∀ x, m.ev x w = v.val x) ∧
+        ∀ x, m.ev x (m.D.d w) = (((N.frames C).pair C).calculus.d v).val x) ∧
     ∃ (g : Reference L) (K : Set Ω) (a : Tensor.Space μ n) (R₀ : m.B),
     IsCompact K ∧ Y ⊆ interior K ∧ (∀ x ∉ K, g.radius cover e x ^ 2 = 1 ∧ g.curvature cover x = 0) ∧
     a.val = R.field μ ⟨g.curvature cover,Tensor.curvature_mem cover g⟩ ∧
@@ -120,12 +123,12 @@ theorem theorem_1_1_of_boundary_data (hn : 2 ≤ n)
   refine ⟨R,hR,F,hF,s,P,?_⟩
   intro w Q O T
   let j₀ := s.first
-  obtain ⟨m,g,K,a,R₀,hK,hY,hout,⟨_,ha⟩,hcurv,hclosed,hs,hdist⟩ :=
+  obtain ⟨m,hforms,g,K,a,R₀,hK,hY,hout,⟨_,ha⟩,hcurv,hclosed,hs,hdist⟩ :=
     htop (Tensor.weight μ w j₀) (Tensor.partition μ w j₀)
       (Tensor.weight_symm μ w j₀) (Tensor.trace_weight μ w j₀) e κ N hd hv
       (R.pairing μ w j₀ hn) (fun g K hk h0 =>
         ⟨Tensor.curvature_mem cover g,R.lift μ hn _ hk h0⟩)
-  refine ⟨m,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,?_⟩
+  refine ⟨m,hforms,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,?_⟩
   intro hdiv
   obtain ⟨TD,hact,heq,hfinal⟩ := hdist hdiv
   refine ⟨TD,hact,heq,?_⟩

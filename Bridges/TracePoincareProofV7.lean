@@ -69,6 +69,9 @@ theorem theorem_1_1_of_frontier_smoothness {kX : Kahler.Background (H n) X}
     let Q := F.operators s
     let T := Tensor.trace μ n
     ∃ m : Kahler.Model C (id : Ω → Ω) ν κ.toBackground (LinearEquiv.refl ℂ (H n)),
+    (∀ v : (((OnOpen.restrict_domain hne G.domain).frames C).pair C).forms,
+      ∃ w : m.B, (∀ x, m.ev x w = v.val x) ∧
+        ∀ x, m.ev x (m.D.d w) = ((((OnOpen.restrict_domain hne G.domain).frames C).pair C).calculus.d v).val x) ∧
     ∃ (g : Reference L) (K : Set Ω) (a : Tensor.Space μ n) (R₀ : m.B),
     IsCompact K ∧ Y ⊆ interior K ∧ (∀ x ∉ K, g.radius cover e x ^ 2 = 1 ∧ g.curvature cover x = 0) ∧
     a.val = R.field μ ⟨g.curvature cover,Tensor.curvature_mem cover g⟩ ∧
@@ -122,8 +125,8 @@ theorem theorem_1_1_of_frontier_smoothness {kX : Kahler.Background (H n) X}
   obtain ⟨R,hR,F,hF,s,P,h⟩ := hκ e
   refine ⟨R,hR,F,hF,s,P,?_⟩
   intro Q T
-  obtain ⟨m,g,K,a,R₀,hK,hY,hg,ha,hR₀,hdR,hT,hs⟩ := h
-  refine ⟨m,g,K,a,R₀,hK,hY,hg,ha,hR₀,hdR,hT,?_⟩
+  obtain ⟨m,hforms,g,K,a,R₀,hK,hY,hg,ha,hR₀,hdR,hT,hs⟩ := h
+  refine ⟨m,hforms,g,K,a,R₀,hK,hY,hg,ha,hR₀,hdR,hT,?_⟩
   intro hdiv
   obtain ⟨TD,hTD,ht,hfinal⟩ := hs
     (fun i => (PL.frame hΩ e i).sources_of_dimension hn (fun h => hdiv h i))

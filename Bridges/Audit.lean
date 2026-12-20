@@ -26,6 +26,7 @@ import Bridges.TraceAmbientProofV7
 import Bridges.TraceRestrictionProofV7
 import Bridges.TraceLaplacianProofV7
 import Bridges.TracePoincareProofV7
+import Bridges.TraceDegreeProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -68,6 +69,75 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+/- Theorem 1.1, the degree in the introduction and (2.9). -/
+#check Trace.ambientCurvature
+#check Trace.ambientCurvature_eval
+#check Trace.ambientCurvature_closed
+#check Trace.qOmega
+#check Trace.qOmega_independent
+#check Trace.divisor_closed
+#check Trace.divisor_ddc_zero
+#check Trace.OnOpen.restrict_coord
+#check Trace.OnOpen.restrict_derivative
+#check Trace.OnOpen.restrict_forms
+#check Trace.OnOpen.restrictForm
+#check Trace.OnOpen.restrictForm_d
+#check Trace.DivisorPush
+#check Trace.DivisorPush.unique
+#check Trace.DivisorPush.vanish
+#check Trace.DivisorPush.closed
+#check Trace.ambient_divisor
+#check Trace.qOmega_eq
+#check Trace.ratio_near_support
+#check Trace.degree_test
+#check Trace.inside_connected
+#check Trace.theorem_1_1_degree_v7
+#check Trace.divisor_test
+#check Trace.push_divisor
+#check Trace.localize_derivative
+#check Trace.OnOpen.inclusionHolomorphic
+#check Trace.OnOpen.inclusionSmooth
+#check Trace.OnOpen.restrictLine
+#check Trace.OnOpen.restrictEquations
+#check Trace.OnOpen.restrictCover
+#check Trace.OnOpen.restrictReference
+#check Trace.OnOpen.restrict_curvature
+#check Trace.divisor_vanish
+
+#print axioms Trace.ambientCurvature
+#print axioms Trace.ambientCurvature_eval
+#print axioms Trace.ambientCurvature_closed
+#print axioms Trace.qOmega
+#print axioms Trace.qOmega_independent
+#print axioms Trace.divisor_closed
+#print axioms Trace.divisor_ddc_zero
+#print axioms Trace.OnOpen.restrict_coord
+#print axioms Trace.OnOpen.restrict_derivative
+#print axioms Trace.OnOpen.restrict_forms
+#print axioms Trace.OnOpen.restrictForm
+#print axioms Trace.OnOpen.restrictForm_d
+#print axioms Trace.DivisorPush
+#print axioms Trace.DivisorPush.unique
+#print axioms Trace.DivisorPush.vanish
+#print axioms Trace.DivisorPush.closed
+#print axioms Trace.ambient_divisor
+#print axioms Trace.qOmega_eq
+#print axioms Trace.ratio_near_support
+#print axioms Trace.degree_test
+#print axioms Trace.inside_connected
+#print axioms Trace.theorem_1_1_degree_v7
+#print axioms Trace.divisor_test
+#print axioms Trace.push_divisor
+#print axioms Trace.localize_derivative
+#print axioms Trace.OnOpen.inclusionHolomorphic
+#print axioms Trace.OnOpen.inclusionSmooth
+#print axioms Trace.OnOpen.restrictLine
+#print axioms Trace.OnOpen.restrictEquations
+#print axioms Trace.OnOpen.restrictCover
+#print axioms Trace.OnOpen.restrictReference
+#print axioms Trace.OnOpen.restrict_curvature
+#print axioms Trace.divisor_vanish
 
 /- Unitary flat extension on a neighborhood of the reduced support. -/
 #check Lecture.Line.Unitary.phase

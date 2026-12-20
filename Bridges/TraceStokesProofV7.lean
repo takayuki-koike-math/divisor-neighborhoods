@@ -70,6 +70,9 @@ theorem theorem_1_1_of_level_charts (hn : 2 ≤ n)
     let Q := F.operators s
     let T := Tensor.trace μ n
     ∃ m : Kahler.Model C (id : Ω → Ω) ν κ.toBackground (LinearEquiv.refl ℂ (H n)),
+    (∀ v : ((N.frames C).pair C).forms,
+      ∃ w : m.B, (∀ x, m.ev x w = v.val x) ∧
+        ∀ x, m.ev x (m.D.d w) = (((N.frames C).pair C).calculus.d v).val x) ∧
     ∃ (g : Reference L) (K : Set Ω) (a : Tensor.Space μ n) (R₀ : m.B),
     IsCompact K ∧ Y ⊆ interior K ∧ (∀ x ∉ K, g.radius cover e x ^ 2 = 1 ∧ g.curvature cover x = 0) ∧
     a.val = R.field μ ⟨g.curvature cover,Tensor.curvature_mem cover g⟩ ∧
@@ -112,8 +115,8 @@ theorem theorem_1_1_of_level_charts (hn : 2 ≤ n)
   refine ⟨R,hR,F,hF,s,P,?_⟩
   intro Q T
   let O := fun j => (Ω : Set X) ∩ (s.V j : Set X)
-  obtain ⟨m,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,hdist⟩ := htop
-  refine ⟨m,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,?_⟩
+  obtain ⟨m,hforms,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,hdist⟩ := htop
+  refine ⟨m,hforms,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,?_⟩
   intro hdiv
   obtain ⟨TD,hact,heq,hfinal⟩ := hdist hdiv
   refine ⟨TD,hact,heq,?_⟩

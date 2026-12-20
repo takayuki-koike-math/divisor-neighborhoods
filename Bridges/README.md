@@ -147,9 +147,28 @@ $$
 
 [TracePoincareGlobalV7](TracePoincareGlobalV7.lean) starts on the nonempty open complement of the closure of the auxiliary domain. The extended tests vanish there. An overlap of positive volume controls the local constant by the previous bound and the oscillation. The points with a neighborhood estimate form a nonempty open and closed set. Connectedness of $X$, as in Theorem 1.1, and compactness of the closure give [`Poincare.energy_poincare`](TracePoincareV7.lean). The estimate passes to the Dirichlet graph by the zero extension in v7.
 
+### The degree in the introduction
+
+[TraceDegreeProofV7](TraceDegreeProofV7.lean) states `Trace.theorem_1_1_degree_v7` for local equations of $D$ on $X$. It constructs the current with multiplicities on $\Omega$, extends its action to forms on $X$ and proves the following equality for every smooth Hermitian metric $h$ on $[D]$.
+
+$$
+q_\omega(D;h)
+=\frac{1}{(n-2)!}\,T_D^X\!\left(\frac{i}{2\pi}\Theta_h\wedge\omega^{n-2}\right)
+=\frac{1}{(n-2)!}\,T_D^\Omega\!\left(\frac{i}{2\pi}\Theta_{h_0}\wedge(\omega|_\Omega)^{n-2}\right).
+$$
+
+Here $h_0$ is the metric on $\Omega$ from the proof of (2.9). Its curvature has compact support. No extension of $h_0$ to $X$ is needed.
+
+1. [TraceDegreeClosedV7](TraceDegreeClosedV7.lean) tests (2.8) on exact forms and applies compact Stokes to prove closedness. [TraceDegreeSupportV7](TraceDegreeSupportV7.lean) uses the local Poincaré–Lelong formula to prove vanishing on compact tests that vanish near $Y$.
+2. [TraceDegreeRestrictionV7](TraceDegreeRestrictionV7.lean) restricts the divisor equations and metric and identifies the curvature. [TraceDegreeFormsV7](TraceDegreeFormsV7.lean) proves that restriction commutes with the exterior derivative. The construction beginning in [TraceKahlerV7](TraceKahlerV7.lean) now retains the representatives of forms and their derivatives in the resulting model.
+3. [TraceDegreePushV7](TraceDegreePushV7.lean) multiplies a restriction by a cutoff equal to one near $Y$. [TraceDegreeIdentificationV7](TraceDegreeIdentificationV7.lean) shows that every compact test with the same germ there gives the same action. This determines $T_D^X$ uniquely from $T_D^\Omega$. Localizing a primitive proves $T_D^X(dv)=0$ even for noncompactly supported $v$.
+4. [TraceDegreeAmbientV7](TraceDegreeAmbientV7.lean) defines `Trace.qOmega` and proves independence of $h$ using $d\omega=0$ and the exact change of curvature. [TraceDegreeMetricV7](TraceDegreeMetricV7.lean) cuts off the log ratio of $h|_\Omega$ to $h_0$ near $Y$. Its $dd^c$ term pairs to zero, giving the equality above in `Trace.qOmega_eq`.
+
+The identification and metric independence precede the boundary regularity input. The comparison with the classical self-intersection number for $n=2$ is outside this proof.
+
 ### Remaining inputs for Theorem 1.1
 
-[`Trace.theorem_1_1_of_frontier_smoothness`](TracePoincareProofV7.lean) retains two inputs beyond the geometric data and the local equations of the divisor.
+[`Trace.theorem_1_1_degree_v7`](TraceDegreeProofV7.lean) retains two inputs beyond the geometric data and the local equations of the divisor.
 
 - **Lemma 2.3.** [`Tensor.FrontierSmoothness`](TraceFrontierSmoothV7.lean) asks for a smooth local representative at each boundary point of each regular sublevel $U_k$ for the actual weak solutions. This is the boundary regularity used at lines 668–669. [TraceSublevelWeakV7](TraceSublevelWeakV7.lean) proves the weak equation on the full Dirichlet graph. On each $U_k$ the load is $4\pi$ times the normalized right hand side. [TraceCutTestV7](TraceCutTestV7.lean) identifies it almost everywhere with the Laplacian of a compactly supported smooth function that agrees with $\chi f$ near $\overline{U_k}$. [TraceTestLaplaceSmoothV7](TraceTestLaplaceSmoothV7.lean) gives smoothness by (2.1), so the load extends smoothly across the frontier. In the interior, subtracting the [cut solution](TraceCutSmoothV7.lean) from the sublevel solution cancels the load in the [two weak equations](TraceSublevelHarmonicV7.lean). ANNS I.8.40 gives smoothness of the difference. [TraceSublevelGlueV7](TraceSublevelGlueV7.lean) glues the local representatives up to the boundary.
 - **Equation (2.8).** [`PL.Frame.SingularSources`](TracePLSourceV7.lean) asks for an ANNS integration source for each singular irreducible component of the reduced support on a patch, only when $n\geq 3$. At a smooth point of the support the component germ is the full support germ. Each smooth component has an identity source, including when it meets another component. For $n=2$, [TracePLSurfaceV7](TracePLSurfaceV7.lean) uses [ANNS `DivisorCurrent.small_sources`](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/NormalizedSurfaceCurrents.lean) to supply even the singular components by normalization.
