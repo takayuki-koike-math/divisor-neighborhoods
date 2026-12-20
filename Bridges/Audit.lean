@@ -27,6 +27,7 @@ import Bridges.TraceRestrictionProofV7
 import Bridges.TraceLaplacianProofV7
 import Bridges.TracePoincareProofV7
 import Bridges.TraceDegreeProofV7
+import Bridges.TraceSurfaceProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -69,6 +70,79 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+/- Theorem 1.1 in dimension two and ANNS III.2.144. -/
+#check Trace.Surface.curvature_of_unit
+#check Trace.Surface.adapted_inside
+#check Trace.Surface.integral_chart
+#check Trace.chern_weight
+#check Trace.chern_value
+#check Trace.Surface.square_integral
+#check Trace.Surface.selfIntersection
+#check Trace.Surface.selfIntersection_components
+#check Trace.Surface.currentDegree
+#check Trace.Surface.currentDegree_eq
+#check Trace.Surface.currentDegree_realized
+#check Trace.Surface.chern_square
+#check Trace.Surface.density_eq
+#check Trace.Surface.qOmega_selfIntersection
+#check Trace.surfaceDensity
+#check Trace.surface_integral_chart
+#check Trace.surface_integral
+#check Trace.Surface.equation
+#check Trace.Surface.divisorDisplay
+#check Trace.Surface.coefficient_eq
+#check Trace.Surface.normSq
+#check Trace.Surface.normSq_eq
+#check Trace.Surface.normSq_smooth
+#check Trace.Surface.reference
+#check Trace.Surface.reference_weight
+#check Trace.pairing_second_metric
+#check Trace.theorem_1_1_surface_v7
+#check Trace.pairing_closed_test
+#check Trace.surface_square
+#check Trace.qOmega_surface
+#check Trace.Surface.scalar_square
+#check Trace.Surface.chart_square
+#check Trace.Surface.chart_volume_real
+#check Trace.square_on_open
+#check Trace.qOmega_adapted
+
+#print axioms Trace.Surface.curvature_of_unit
+#print axioms Trace.Surface.adapted_inside
+#print axioms Trace.Surface.integral_chart
+#print axioms Trace.chern_weight
+#print axioms Trace.chern_value
+#print axioms Trace.Surface.square_integral
+#print axioms Trace.Surface.selfIntersection
+#print axioms Trace.Surface.selfIntersection_components
+#print axioms Trace.Surface.currentDegree
+#print axioms Trace.Surface.currentDegree_eq
+#print axioms Trace.Surface.currentDegree_realized
+#print axioms Trace.Surface.chern_square
+#print axioms Trace.Surface.density_eq
+#print axioms Trace.Surface.qOmega_selfIntersection
+#print axioms Trace.surfaceDensity
+#print axioms Trace.surface_integral_chart
+#print axioms Trace.surface_integral
+#print axioms Trace.Surface.equation
+#print axioms Trace.Surface.divisorDisplay
+#print axioms Trace.Surface.coefficient_eq
+#print axioms Trace.Surface.normSq
+#print axioms Trace.Surface.normSq_eq
+#print axioms Trace.Surface.normSq_smooth
+#print axioms Trace.Surface.reference
+#print axioms Trace.Surface.reference_weight
+#print axioms Trace.pairing_second_metric
+#print axioms Trace.theorem_1_1_surface_v7
+#print axioms Trace.pairing_closed_test
+#print axioms Trace.surface_square
+#print axioms Trace.qOmega_surface
+#print axioms Trace.Surface.scalar_square
+#print axioms Trace.Surface.chart_square
+#print axioms Trace.Surface.chart_volume_real
+#print axioms Trace.square_on_open
+#print axioms Trace.qOmega_adapted
 
 /- Theorem 1.1, the degree in the introduction and (2.9). -/
 #check Trace.ambientCurvature
