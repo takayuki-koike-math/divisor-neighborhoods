@@ -147,6 +147,23 @@ $$
 
 [TracePoincareGlobalV7](TracePoincareGlobalV7.lean) starts on the nonempty open complement of the closure of the auxiliary domain. The extended tests vanish there. An overlap of positive volume controls the local constant by the previous bound and the oscillation. The points with a neighborhood estimate form a nonempty open and closed set. Connectedness of $X$, as in Theorem 1.1, and compactness of the closure give [`Poincare.energy_poincare`](TracePoincareV7.lean). The estimate passes to the Dirichlet graph by the zero extension in v7.
 
+### Integration over singular components in (2.8)
+
+[TraceResolutionProofV7](TraceResolutionProofV7.lean) starts with the effective Weil divisor $D$ on $X$. In `Trace.theorem_1_1_resolved_v7`, connectedness of the support includes nonemptiness. The ANNS local equations give the line bundle and the section. The theorem constructs the integration data, the logarithmic current in (2.8) and the ambient action in the introduction.
+
+[TraceResolutionV7](TraceResolutionV7.lean) applies resolution to the reduced space of a singular irreducible component on a trivializing open. The local equation makes the component a prime divisor of pure dimension $n-1$. Properness makes the image closed. It contains the dense regular part, so the map is surjective. ANNS III.2.52 supplies analyticity of the singular locus. These facts give the modification used by ANNS integration. The [identity](TracePLSourceV7.lean) suffices on a smooth component even if other components meet it.
+
+[TraceResolvedIntegralV7](TraceResolvedIntegralV7.lean) uses [ANNS III.2.96](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/AnalyticIntegration.lean) to obtain a unique component current. Formula (172) includes absolute convergence in regular-locus charts and holds for every resolution. For each ANNS test form $\eta$ on a patch, [III.2.98](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/DivisorIntegral.lean) gives
+
+$$
+T_D(\eta)=\sum_{P\,\cap\,\operatorname{supp}\eta\ne\varnothing}
+m_P\int_{\widetilde P}\pi_P^*\eta .
+$$
+
+Here $\pi_P$ denotes the chosen map followed by inclusion. The sum runs over the finitely many components of nonzero multiplicity meeting the support. `PL.IntegrationData.action_components` applies this formula to the horizontal tests used for the $dd^c$ coefficient in (2.8).
+
+The local Poincaré–Lelong formula identifies the action for each decomposition. A partition of unity then gives agreement on every compact test in $\Omega$. Restriction and a cutoff near $Y$ give agreement on **all** ambient forms in the fixed model on $X$, including the form defining $q_\omega(D)$. There is no claim of uniqueness for arbitrary extensions to noncompact tests on $\Omega$.
+
 ### The degree in the introduction
 
 [TraceDegreeProofV7](TraceDegreeProofV7.lean) states `Trace.theorem_1_1_degree_v7` for local equations of $D$ on $X$. It constructs the current with multiplicities on $\Omega$, extends its action to forms on $X$ and proves the following equality for every smooth Hermitian metric $h$ on $[D]$.
@@ -190,10 +207,10 @@ The proof for general $n$ now retains the logarithmic current in (2.8) that it a
 
 ### Remaining inputs for Theorem 1.1
 
-[`Trace.theorem_1_1_degree_v7`](TraceDegreeProofV7.lean) retains two inputs beyond the geometric data and the local equations of the divisor.
+[`Trace.theorem_1_1_resolved_v7`](TraceResolutionProofV7.lean) has the following inputs beyond the geometric hypotheses of v7.
 
 - **Lemma 2.3.** [`Tensor.FrontierSmoothness`](TraceFrontierSmoothV7.lean) asks for a smooth local representative at each boundary point of each regular sublevel $U_k$ for the actual weak solutions. This is the boundary regularity used at lines 668–669. [TraceSublevelWeakV7](TraceSublevelWeakV7.lean) proves the weak equation on the full Dirichlet graph. On each $U_k$ the load is $4\pi$ times the normalized right hand side. [TraceCutTestV7](TraceCutTestV7.lean) identifies it almost everywhere with the Laplacian of a compactly supported smooth function that agrees with $\chi f$ near $\overline{U_k}$. [TraceTestLaplaceSmoothV7](TraceTestLaplaceSmoothV7.lean) gives smoothness by (2.1), so the load extends smoothly across the frontier. In the interior, subtracting the [cut solution](TraceCutSmoothV7.lean) from the sublevel solution cancels the load in the [two weak equations](TraceSublevelHarmonicV7.lean). ANNS I.8.40 gives smoothness of the difference. [TraceSublevelGlueV7](TraceSublevelGlueV7.lean) glues the local representatives up to the boundary.
-- **Equation (2.8).** [`PL.Frame.SingularSources`](TracePLSourceV7.lean) asks for an ANNS integration source for each singular irreducible component of the reduced support on a patch, only when $n\geq 3$. At a smooth point of the support the component germ is the full support germ. Each smooth component has an identity source, including when it meets another component. For $n=2$, [TracePLSurfaceV7](TracePLSurfaceV7.lean) uses [ANNS `DivisorCurrent.small_sources`](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/NormalizedSurfaceCurrents.lean) to supply even the singular components by normalization.
+- **Equation (2.8).** For $n\geq 3$, [`PL.SingularResolution`](TraceResolutionV7.lean) assumes existence of a proper holomorphic map from a smooth space to each singular reduced irreducible complex space of pure dimension $n-1$, isomorphic over the regular locus with dense preimage there. The [ANNS III.2.72 input](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/DesingularizationInput.lean) implies this statement and can be used directly in `Trace.theorem_1_1_of_anns_resolution`. This constructs the [component sources](TracePLSourceV7.lean) used by the local-equation proof. For $n=2$, [TracePLSurfaceV7](TracePLSurfaceV7.lean) uses [ANNS normalization](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/NormalizedSurfaceCurrents.lean) without a resolution hypothesis.
 
 The zero boundary value in Lemma 2.3 is a consequence. If a smooth extension were nonzero at a boundary point, multiplying by a local reciprocal would give a [Dirichlet pair](TraceZeroGraphV7.lean) whose scalar is locally the indicator of $U_k$ and whose gradient vanishes there. Green's formula and [ANNS interior regularity](TraceZeroTraceLocalV7.lean) give a continuous representative near the point. The [two open sides of the regular level](TraceZeroTraceWindowV7.lean) force incompatible limits. [TraceZeroTraceV7](TraceZeroTraceV7.lean) concludes that the extension vanishes on the frontier.
 
@@ -307,7 +324,7 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The ANNS v0.64.0 
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/29d4d35b21f086919f5fda7cd1581f209ef8f6f6) including OrderedEigenvalues, I.8.40, III.2.99, III.2.144–146 and curve normalization | 1,664 + 3,048 from Chapter III |
+| `--anns` | [ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/29d4d35b21f086919f5fda7cd1581f209ef8f6f6) including OrderedEigenvalues, I.8.40, III.2.72, III.2.96–99, III.2.144–146 and curve normalization | 1,664 + 3,048 from Chapter III |
 | `--oka` (defaults to `--anns`) | [Oka in ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.64.0/Oka) | 2,002 |
 | `--ueda` | [Ueda at 93f9337](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
 

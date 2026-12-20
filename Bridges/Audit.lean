@@ -28,6 +28,7 @@ import Bridges.TraceLaplacianProofV7
 import Bridges.TracePoincareProofV7
 import Bridges.TraceDegreeProofV7
 import Bridges.TraceSurfaceProofV7
+import Bridges.TraceResolutionProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -99,6 +100,23 @@ open DivisorNeighborhoods
 #check Trace.Surface.reference_weight
 #check Trace.pairing_second_metric
 #check Trace.theorem_1_1_surface_v7
+#check Trace.PL.SingularResolution
+#check Trace.PL.SingularResolution.of_anns
+#check Trace.PL.modification_of_resolution
+#check Trace.PL.Frame.singularSources_of_resolution
+#check Trace.PL.Frame.sources_of_resolution
+#check Trace.PL.Frame.ComponentMaps
+#check Trace.PL.Frame.componentMaps
+#check Trace.PL.Frame.component_integral
+#check Trace.PL.Frame.resolvedSum
+#check Trace.PL.Frame.divisor_eq_sum
+#check Trace.PL.Frame.resolvedSum_independent
+#check Trace.PL.IntegrationData.unique_current
+#check Trace.PL.IntegrationData.action_components
+#check Trace.PL.unique_of_integration
+#check Trace.ResolvedConclusion
+#check Trace.theorem_1_1_resolved_v7
+#check Trace.theorem_1_1_of_anns_resolution
 #check Trace.pairing_closed_test
 #check Trace.surface_square
 #check Trace.qOmega_surface
@@ -135,6 +153,23 @@ open DivisorNeighborhoods
 #print axioms Trace.Surface.reference_weight
 #print axioms Trace.pairing_second_metric
 #print axioms Trace.theorem_1_1_surface_v7
+#print axioms Trace.PL.SingularResolution
+#print axioms Trace.PL.SingularResolution.of_anns
+#print axioms Trace.PL.modification_of_resolution
+#print axioms Trace.PL.Frame.singularSources_of_resolution
+#print axioms Trace.PL.Frame.sources_of_resolution
+#print axioms Trace.PL.Frame.ComponentMaps
+#print axioms Trace.PL.Frame.componentMaps
+#print axioms Trace.PL.Frame.component_integral
+#print axioms Trace.PL.Frame.resolvedSum
+#print axioms Trace.PL.Frame.divisor_eq_sum
+#print axioms Trace.PL.Frame.resolvedSum_independent
+#print axioms Trace.PL.IntegrationData.unique_current
+#print axioms Trace.PL.IntegrationData.action_components
+#print axioms Trace.PL.unique_of_integration
+#print axioms Trace.ResolvedConclusion
+#print axioms Trace.theorem_1_1_resolved_v7
+#print axioms Trace.theorem_1_1_of_anns_resolution
 #print axioms Trace.pairing_closed_test
 #print axioms Trace.surface_square
 #print axioms Trace.qOmega_surface
