@@ -164,7 +164,29 @@ Here $h_0$ is the metric on $\Omega$ from the proof of (2.9). Its curvature has 
 3. [TraceDegreePushV7](TraceDegreePushV7.lean) multiplies a restriction by a cutoff equal to one near $Y$. [TraceDegreeIdentificationV7](TraceDegreeIdentificationV7.lean) shows that every compact test with the same germ there gives the same action. This determines $T_D^X$ uniquely from $T_D^\Omega$. Localizing a primitive proves $T_D^X(dv)=0$ even for noncompactly supported $v$.
 4. [TraceDegreeAmbientV7](TraceDegreeAmbientV7.lean) defines `Trace.qOmega` and proves independence of $h$ using $d\omega=0$ and the exact change of curvature. [TraceDegreeMetricV7](TraceDegreeMetricV7.lean) cuts off the log ratio of $h|_\Omega$ to $h_0$ near $Y$. Its $dd^c$ term pairs to zero, giving the equality above in `Trace.qOmega_eq`.
 
-The identification and metric independence precede the boundary regularity input. The comparison with the classical self-intersection number for $n=2$ is outside this proof.
+The identification and metric independence precede the boundary regularity input.
+
+### Self-intersection on a surface
+
+[TraceSurfaceProofV7](TraceSurfaceProofV7.lean) specializes Theorem 1.1 to an effective Weil divisor $D$ with compact connected support on a complex surface. For every smooth reference metric $h$ on $[D]$, it proves
+
+$$
+q_\omega(D;h) = D\cdot D =
+\sum_{P\subset\operatorname{Supp}D} m_P\deg_{\widetilde P}(\nu_P^*[D]).
+$$
+
+The sum is over the prime components, with $\nu_P$ the normalization map followed by inclusion into $X$. The degree on each normalized curve already uses the full divisor line bundle. In particular, multiplicities enter both arguments of the pairing. The integer on the right is [ANNS III.2.144](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/IntersectionPair.lean), with [normalization](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/CurveNormalizedIntersection.lean) supplying the smooth models. The surface itself need not be compact.
+
+[TraceSurfaceCycleV7](TraceSurfaceCycleV7.lean) evaluates the ANNS global integration current on any cutoff of the Chern form equal to that form near the support. In dimension two the divided power of $\omega$ in the introduction is one. The proof uses the ANNS geometric current and the integer pairing independently defined by degrees. This comparison needs neither a pseudoconvex neighborhood nor boundary regularity.
+
+[TraceSurfaceIdentificationV7](TraceSurfaceIdentificationV7.lean) proves the same equality for `Trace.qOmega` in the manifold proof. The steps follow the compact curvature calculation in (2.9).
+
+1. [TraceSurfaceMetricV7](TraceSurfaceMetricV7.lean) identifies the local metric weights using the Weil equations. [TraceSurfaceAdaptedV7](TraceSurfaceAdaptedV7.lean) chooses a metric on $X$ whose curvature is supported on a compact subset of $\Omega$.
+2. [TraceSurfaceSquareV7](TraceSurfaceSquareV7.lean) and [TraceSurfacePairingV7](TraceSurfacePairingV7.lean) test (2.8) on closed forms and use compact Stokes to change the first curvature factor. [TraceSurfaceTransferV7](TraceSurfaceTransferV7.lean) transfers the square integral to $X$.
+3. [TraceSurfaceChernV7](TraceSurfaceChernV7.lean) uses the local weight formula for the Chern form. [TraceSurfaceTopV7](TraceSurfaceTopV7.lean) and [TraceSurfaceDensityV7](TraceSurfaceDensityV7.lean) compare the top coefficients, including the real volume factor $2^2$.
+4. [TraceSurfaceChartV7](TraceSurfaceChartV7.lean), [TraceSurfaceIntegralV7](TraceSurfaceIntegralV7.lean) and [TraceSurfaceCompareV7](TraceSurfaceCompareV7.lean) identify the two integrals chart by chart. The [ANNS integral formula](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/SurfaceGeometricPair.lean) then yields the classical integer.
+
+The proof for general $n$ now retains the logarithmic current in (2.8) that it already constructs. The surface specialization uses it before applying the boundary regularity input to deduce $D^2\leq 0$ and the equality criterion.
 
 ### Remaining inputs for Theorem 1.1
 
@@ -285,8 +307,8 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The ANNS v0.64.0 
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/29d4d35b21f086919f5fda7cd1581f209ef8f6f6) including OrderedEigenvalues, I.8.40, III.2.99 and curve normalization | 1,375 + 2,333 from Chapter III |
-| `--oka` (defaults to `--anns`) | [Oka in ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.64.0/Oka) | 1,995 |
+| `--anns` | [ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/29d4d35b21f086919f5fda7cd1581f209ef8f6f6) including OrderedEigenvalues, I.8.40, III.2.99, III.2.144–146 and curve normalization | 1,664 + 3,048 from Chapter III |
+| `--oka` (defaults to `--anns`) | [Oka in ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.64.0/Oka) | 2,002 |
 | `--ueda` | [Ueda at 93f9337](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
 
 Run from the repository root with the two checkouts above. Choose an unused destination outside every input tree.

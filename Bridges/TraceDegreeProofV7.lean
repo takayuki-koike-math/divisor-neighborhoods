@@ -94,6 +94,9 @@ theorem theorem_1_1_degree_v7 {kX : Kahler.Background (H n) X}
     SmoothRepresentative μ Ω hΩ (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
     ∀ _hdiv : 3 ≤ n → ∀ i, (PL.frame hΩ e i).SingularSources,
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame hΩ e i))) ∧
+    (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
+      ∀ v, IsCompact (m.rep.support v) →
+        TD v - m.rep.functional (R₀ * v) = t (m.D.ddc v)) ∧
     ∃ TX : mX.B →+ ℝ, DivisorPush G.domain G.cover hkX hd G.volume hne m Y TD TX ∧
     (∀ v, TX (mX.D.d v) = 0) ∧ Nonempty (Reference Lₓ) ∧
     let q := qOmega G.domain G.cover hkX hd G.volume coverX TX
@@ -144,7 +147,7 @@ theorem theorem_1_1_degree_v7 {kX : Kahler.Background (H n) X}
   obtain ⟨m,hforms,g,K,a,R₀,hK,hY,hg,_,hR₀,hdR,hT,hs⟩ := h
   refine ⟨m,g,K,a,R₀,hK,hY,hg,hR₀,hdR,hT,?_⟩
   intro hdiv
-  obtain ⟨TD,hTD,⟨t,_,ht⟩,hfinal⟩ := hs hdiv
+  obtain ⟨TD,hTD,⟨t,htLog,ht⟩,hfinal⟩ := hs hdiv
   have pl : LocalPL m TD e := PL.localPL cover e (OnOpen.restrict_domain hne G.domain)
     κ.isKahler hv (fun i => ⟨_,hTD i⟩)
   obtain ⟨TX,hpush⟩ := ambient_divisor G.domain G.cover hkX hd G.volume hne m
@@ -157,7 +160,7 @@ theorem theorem_1_1_degree_v7 {kX : Kahler.Background (H n) X}
     exact ⟨w,fun x => (hw x).trans (OnOpen.restrictForm_d hne G.domain G.cover v x)⟩
   have hq := qOmega_eq G.domain G.cover hkX hd G.volume hne m coverX hω hk' g hK
     (fun x hx => (hg x hx).2) TD t R₀ hR₀ hdR ht TX hpush
-  refine ⟨TD,hTD,TX,hpush,hcl,Lₓ.exists_reference coverX,hq,
+  refine ⟨TD,hTD,⟨t,htLog,ht⟩,TX,hpush,hcl,Lₓ.exists_reference coverX,hq,
     qOmega_independent G.domain G.cover hkX hd G.volume coverX TX hcl,?_⟩
   intro hb h'
   rw [hq h']
