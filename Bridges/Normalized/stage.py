@@ -25,6 +25,9 @@ MARKED = {
     "StripTest", "StripIndices", "Invariance", "HedgehogOrbit", "Recurrence",
     "StripPull", "StripBounds", "PuncturedDisc", "CylinderMaximum", "LeafCylinder",
     "Propagate", "CurveFiniteness", "KOExample", "KOAudit",
+    "AffineCylinder", "AffineLeaf", "CyclePair", "CycleExit", "CycleTrap",
+    "CycleChoice", "SmallCycles", "TranscendentalCycle", "CycleSegments",
+    "CycleBound", "ForumFiniteness", "CycleExample", "CycleAudit",
 }
 
 
@@ -106,7 +109,7 @@ def main():
         f.write('\n[[lean_lib]]\nname = "ANNSUeda"\n')
         if marked:
             f.write('\n[[lean_lib]]\nname = "ANNSUedaBridge"\n')
-    targets = ["MarkedAudit", "FamilyAudit", "TubeAudit", "KOAudit"] if marked else ["Audit"]
+    targets = ["MarkedAudit", "FamilyAudit", "TubeAudit", "KOAudit", "CycleAudit"] if marked else ["Audit"]
     for target in targets:
         print(f"Also run lake build Bridges.Normalized.{target} in the new workspace.")
 

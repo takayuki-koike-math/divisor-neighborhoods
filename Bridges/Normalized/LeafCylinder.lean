@@ -22,14 +22,16 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1600000
 
-/-- Comparison between the two end circles of a finite orbit, away from
-the zero section. No bound is required at the intermediate orbit points. -/
-theorem leaf_bound {z : Circle} (T : StripTest z) {w : ℕ → ℂ} {m n : ℕ} (hm : m < n)
+/-- The pullback to a finite leaf cylinder, including both boundary
+circles and every seam. -/
+theorem leaf_cylinder {z : Circle} (T : StripTest z) {w : ℕ → ℂ} {n : ℕ}
     (hw : ∀ j, j < n → holonomy z (w j) = w (j + 1))
     (hn : ∀ j, j ≤ n → w j ≠ 0)
     (hu : ∀ j, j ≤ n → ∀ a : ℂ, a.im ∈ Icc (0 : ℝ) 1 → (a,w j) ∈ T.U)
-    {M : ℝ} (h0 : ∀ a : ℂ, a.im = 0 → T.f (a,w 0) ≤ M)
-    (ht : ∀ a : ℂ, a.im = 0 → T.f (a,w n) ≤ M) : T.f (0,w m) ≤ M := by
+    : ∃ F : ℂ → ℝ, ContinuousOn F {p : ℂ | 0 ≤ p.im ∧ p.im ≤ (n : ℝ)} ∧
+      Function.Periodic F 1 ∧
+      SubharmonicOn (Disc.finite F) {p : ℂ | 0 < p.im ∧ p.im < (n : ℝ)} ∧
+      ∀ {p : ℂ} {j : ℕ}, j ≤ n → p.im = j → F p = T.f (band j p,w j) := by
   let S := {p : ℂ | 0 ≤ p.im ∧ p.im ≤ (n : ℝ)}
   let D := {p : ℂ | 0 < p.im ∧ p.im < (n : ℝ)}
   have hD : IsOpen D := isOpen_Ioo.preimage Complex.continuous_im
@@ -97,6 +99,17 @@ theorem leaf_bound {z : Circle} (T : StripTest z) {w : ℕ → ℂ} {m n : ℕ} 
     apply lift hS hj
     apply hu j hj
     simp [band_im,h]
+  exact ⟨F,hc,hp,hs,@level⟩
+
+/-- Comparison between the two end circles of a finite orbit, away from
+the zero section. No bound is required at the intermediate orbit points. -/
+theorem leaf_bound {z : Circle} (T : StripTest z) {w : ℕ → ℂ} {m n : ℕ} (hm : m < n)
+    (hw : ∀ j, j < n → holonomy z (w j) = w (j + 1))
+    (hn : ∀ j, j ≤ n → w j ≠ 0)
+    (hu : ∀ j, j ≤ n → ∀ a : ℂ, a.im ∈ Icc (0 : ℝ) 1 → (a,w j) ∈ T.U)
+    {M : ℝ} (h0 : ∀ a : ℂ, a.im = 0 → T.f (a,w 0) ≤ M)
+    (ht : ∀ a : ℂ, a.im = 0 → T.f (a,w n) ≤ M) : T.f (0,w m) ≤ M := by
+  obtain ⟨F,hc,hp,hs,level⟩ := leaf_cylinder T hw hn hu
   have ha (p : ℂ) (h : p.im = 0) : F p ≤ M := by
     rw [level (Nat.zero_le n) (by simpa using h)]
     exact h0 _ (by simp [band_im,h])
