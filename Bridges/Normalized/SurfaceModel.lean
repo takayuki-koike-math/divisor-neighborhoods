@@ -40,7 +40,7 @@ theorem manifold [IsManifold 𝓘(ℂ,H 2) ∞ X] : IsManifold 𝓘(ℂ,ℂ × �
   have hf (y : X) : ContMDiffOn 𝓘(ℂ,H 2) 𝓘(ℂ,ℂ × ℂ) ∞ (coord y) (coord y).source :=
     e.contDiff.contMDiff.comp_contMDiffOn contMDiffOn_chart
   have hi (x : X) : ContMDiffOn 𝓘(ℂ,ℂ × ℂ) 𝓘(ℂ,H 2) ∞ (coord x).symm (coord x).target :=
-    contMDiffOn_chart_symm.comp e.symm.contDiff.contMDiffOn (fun _ h => h)
+    contMDiffOn_chart_symm.comp e.symm.contDiff.contMDiff.contMDiffOn (fun _ h => h)
   apply isManifold_of_contDiffOn
   rintro _ _ ⟨x,rfl⟩ ⟨y,rfl⟩ z hz
   have h := (hf y).comp ((hi x).mono inter_subset_left) (fun _ h => h.2)
