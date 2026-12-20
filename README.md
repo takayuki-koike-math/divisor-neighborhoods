@@ -2,9 +2,9 @@
 
 A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory* by Takayuki Koike and Masakazu Takakura.
 
-The [manifold proofs](Bridges/README.md) cover steps in §§2–4. The most complete result is [`VersionSeven.theorem_1_3_1_v7`](Bridges/ProofV7Statement.lean). It treats a nonzero effective divisor with compact connected support in a Kähler neighborhood. The support may be singular and multiplicities are allowed.
+The [manifold proofs](Bridges/README.md) cover steps in §§2–4. The most complete result is [`VersionSeven.theorem_1_3_1_of_retraction_v7`](Bridges/FlatExtensionV7.lean). It treats a nonzero effective divisor with compact connected support in a Kähler neighborhood. The support may be singular and multiplicities are allowed.
 
-The flat extension and the generating section on the reduced support are fixed as in the manuscript. The function is defined on the punctured neighborhood. The conclusion is that the section fails to lift as a generator at some positive order.
+From the chosen unitary flat structure on $[D]|_Y$ and the continuous retraction supplied by the deformation retraction in v7, [the flat extension](Bridges/FlatExtensionV7.lean), its identification on $Y$ and the initial generating section are constructed in Lean. The existence of the retraction is assumed. Under the rank and growth hypotheses on the punctured neighborhood the section fails to lift as a generator at some positive order. The same construction applies to Corollary 4.3 under its infinite-type hypothesis.
 
 1. [Lemma 4.1](Bridges/OpenCriterion.lean) restricts a lift to the required thickening of the divisor, glues the metric, and obtains both curvature estimates for that metric.
 2. [Lemma 4.2](Bridges/Lemma42.lean) uses the strict inequality $\mu>b+1$ and the cutoff integral estimates. [Equation (4.17)](Bridges/Equation417.lean) separates equality of the limits from vanishing by (4.7).
