@@ -16,6 +16,9 @@ MARKED = {
     "CenterProjection", "ChartPull", "FlatSystem", "LiftChart", "MarkedModel",
     "MarkedType", "SheetGlue", "SquarePeriods", "UedaPotential", "StripMarking",
     "MarkedApplication", "MarkedMotion", "MarkedBasis", "MarkedAudit",
+    "JointQuadratic", "PeriodChange", "FamilyGerm", "FamilyLift", "FamilyWindow",
+    "FamilyQuotient", "FamilyCoordinates", "FamilySlice", "FamilyCharts",
+    "FamilyFiber", "FamilyProjection", "FamilyApplication", "FamilyAudit",
 }
 
 
@@ -97,8 +100,9 @@ def main():
         f.write('\n[[lean_lib]]\nname = "ANNSUeda"\n')
         if marked:
             f.write('\n[[lean_lib]]\nname = "ANNSUedaBridge"\n')
-    target = "MarkedAudit" if marked else "Audit"
-    print(f"Also run lake build Bridges.Normalized.{target} in the new workspace.")
+    targets = ["MarkedAudit", "FamilyAudit"] if marked else ["Audit"]
+    for target in targets:
+        print(f"Also run lake build Bridges.Normalized.{target} in the new workspace.")
 
 
 if __name__ == "__main__":

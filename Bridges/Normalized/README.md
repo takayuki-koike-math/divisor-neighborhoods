@@ -126,8 +126,8 @@ and the two remaining Koike–Ogawa inputs also remain external.
 
 The optional larger build uses the ANNS research snapshot
 `annular-preview-1`. Its suspension is a **fixed** complex surface.
-The variable-parameter threefold and its embedded family of tubes
-remain inputs on the paper side.
+The statements in this subsection take the threefold and the tubes
+as inputs. The next subsection constructs the threefold.
 
 * [UedaPotential](UedaPotential.lean) applies
   `ANNS.ChapterV.theorem_4_6_normalized` directly to the given fiber.
@@ -171,6 +171,47 @@ retains the implication of Koike–Ogawa Theorem 1.5 used in (3), in
 the form of finiteness on the curve. The subsequent local upper bound
 follows from continuity and compactness.
 
+## Construction of the threefold in §3
+
+[FamilyApplication](FamilyApplication.lean) now supplies both
+`SuspensionCharts` and `PeriodMarking` in the proof of Theorem 1.2.
+In the namespace `DivisorNeighborhoods.Gamma.Family` the following
+declarations take **no gluing or tube assumptions**.
+
+* [JointQuadratic](JointQuadratic.lean) uses $3/4 < |λ| < 5/4$ and
+  $|w| < 1/4$. The transverse polynomial $λw+w^2$ is injective and
+  noncritical on this common disc. Completing the square proves joint
+  openness. [FamilyGerm](FamilyGerm.lean) makes the disc the exact
+  domain of an ANNS `Germ` at every parameter.
+* [FamilyWindow](FamilyWindow.lean) proves that saturation of an open
+  set is open, including at the seam that requires an inverse branch.
+  We impose no invariance of the disc under the polynomial.
+  [FamilyQuotient](FamilyQuotient.lean) uses `Data.related_trans`
+  on the slices. The open quotient and closed relation give a
+  Hausdorff, second-countable, σ-compact total space.
+* [FamilyLift](FamilyLift.lean) and [FamilyCoordinates](FamilyCoordinates.lean)
+  lift the elliptic coordinate through the chosen representative.
+  [PeriodChange](PeriodChange.lean) selects the change of sheet by the
+  displacement of the lifts. [FamilyCharts](FamilyCharts.lean) constructs
+  `charts` and `marking`. The previous descent proof now gives the complex
+  threefold, the holomorphic submersion onto the annulus and the product
+  divisor, summarized by `threefold`.
+* [FamilySlice](FamilySlice.lean) identifies the **whole** topological
+  fiber with the ANNS IV.7 quotient on the common disc.
+  [FamilyFiber](FamilyFiber.lean) proves `fiber_biholo` for the complex
+  structure induced from the threefold, including the correspondence
+  of the curves. [FamilyProjection](FamilyProjection.lean) constructs
+  the retraction onto the elliptic curve and local holomorphic sections
+  through all points. The ANNS generator returns are the identity and
+  $w ↦ λw+w^2$.
+
+`Family.first_two` and `Family.theorem_1_2` still take the family of
+closed disk bundles, an embedding into this threefold and the equality
+of the interiors with the intersections of a common open set with the
+fibers over the unit circle. The latter theorem also retains the
+Koike–Ogawa implication for (3). The parametrized gluing and its
+period labels have been discharged in both statements.
+
 ### Reproducing the marked verification
 
 Use the same base checkouts as below and these two separate ANNS research
@@ -198,11 +239,15 @@ cd "$HOME/v7-marked"
 lake exe cache get
 lake build Bridges.Normalized.MarkedAudit
 lake env lean Bridges/Normalized/MarkedAudit.lean
+lake build Bridges.Normalized.FamilyAudit
+lake env lean Bridges/Normalized/FamilyAudit.lean
 ```
 
 [MarkedAudit](MarkedAudit.lean) displays the ANNS inputs, the period
 condition and the conclusions. It checks the axiom dependencies of
-41 new declarations.
+41 declarations. [FamilyAudit](FamilyAudit.lean) checks the 113 new
+public declarations of the family construction and the three existing
+coordinate lemmas now shared with [LiftChart](LiftChart.lean).
 
 ## Reproducing the smaller verification
 
