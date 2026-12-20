@@ -170,33 +170,29 @@ private theorem corrected_overlap (a b : Transverse Y) (q : Y)
 
 end Equations
 
-private theorem type_of_crossings {Z : Type} [TopologicalSpace Z] {A : Atlas Z}
-    (k : A.Pure 2) {Y : Set Z} (hk : IsCompact Y) {z : Circle} (hn : ¬ RootParameter z) :
+private theorem order_of_crossings {Z : Type} [TopologicalSpace Z] {A : Atlas Z}
+    (k : A.Pure 2) {Y : Set Z} (hk : IsCompact Y) {z : Circle} {m : ℕ}
+    {L R : Polynomial ℂ} (hL : L.eval 0 = 1)
+    (hR : ∀ w : ℂ, holonomy z w * L.eval (holonomy z w) =
+      (z : ℂ) * (w * L.eval w) + w^(m+2) * R.eval w) :
     letI := k.charted
     ∀ a : Y → Transverse Y, (∀ q : Y, q.val ∈ (a q).V) →
       (∀ i j (q : Y), q.val ∈ (a i).V → q.val ∈ (a j).V →
         crossing z (a i).f (a j).f q.val) →
-      VersionSeven.intrinsicType k Y = ⊤ := by
+      VersionSeven.intrinsicOrder k Y (m+1) := by
   let := k.charted
   intro a ha he
-  apply top_unique
-  apply ENat.forall_natCast_le_iff_le.mp
-  intro m _
-  obtain ⟨L,R,hL,hR⟩ := correction z hn m
-  have hi : VersionSeven.intrinsicOrder k Y (m+1) := by
-    let b := fun i => changeEquation (a i) hL
-    obtain ⟨t,ht⟩ := hk.elim_finite_subcover (fun i => (b i).V) (fun i => (b i).isOpen)
-      (fun x hx => mem_iUnion.mpr ⟨⟨x,hx⟩,change_mem _ hL hx (ha _)⟩)
-    refine ⟨↥t,inferInstance,fun i => b i.val,?_,?_⟩
-    · intro q
-      obtain ⟨i,hi,hq⟩ := mem_iUnion₂.mp (ht q.property)
-      exact ⟨⟨i,hi⟩,hq⟩
-    · intro i j q hi hj
-      have hu : q.val ∈ (a i.val).V := (interior_subset hi).1
-      have hv : q.val ∈ (a j.val).V := (interior_subset hj).1
-      exact corrected_overlap _ _ q hu hv (he _ _ q hu hv) hL hR
-  unfold VersionSeven.intrinsicType
-  exact le_iSup_of_le m (le_iSup_of_le hi le_self_add)
+  let b := fun i => changeEquation (a i) hL
+  obtain ⟨t,ht⟩ := hk.elim_finite_subcover (fun i => (b i).V) (fun i => (b i).isOpen)
+    (fun x hx => mem_iUnion.mpr ⟨⟨x,hx⟩,change_mem _ hL hx (ha _)⟩)
+  refine ⟨↥t,inferInstance,fun i => b i.val,?_,?_⟩
+  · intro q
+    obtain ⟨i,hi,hq⟩ := mem_iUnion₂.mp (ht q.property)
+    exact ⟨⟨i,hi⟩,hq⟩
+  · intro i j q hi hj
+    have hu : q.val ∈ (a i.val).V := (interior_subset hi).1
+    have hv : q.val ∈ (a j.val).V := (interior_subset hj).1
+    exact corrected_overlap _ _ q hu hv (he _ _ q hu hv) hL hR
 
 end Correction
 
@@ -280,12 +276,15 @@ private theorem fiber_regular (ho : IsOpen U)
     ContinuousLinearMap.zero_comp,fderiv_id] at hq
   exact zero_ne_one (congrArg (fun L : ℂ →L[ℂ] ℂ => L 1) hq)
 
-/-- On a fiber whose normal bundle is non-torsion, the suspension
-admits defining systems of arbitrarily large order. -/
-theorem infinite_type [T2Space X] (ho : IsOpen U)
+/-- Restrict the sheets and their three possible changes of coordinate
+to the fiber, then apply the given polynomial correction. -/
+private theorem fiber_order [T2Space X] (ho : IsOpen U)
     (he : Set.range (M.total z) = U ∩ D.projection ⁻¹' {(z : ℂ)})
     (hw : A.Regular D.atlas (M.total z)) (hi : Immersive k D.pure (M.total z))
-    (hn : ¬ TorsionNormal z) : VersionSeven.intrinsicType k (T.curve z) = ⊤ := by
+    {m : ℕ} {L R : Polynomial ℂ} (hL : L.eval 0 = 1)
+    (hR : ∀ w : ℂ, holonomy z w * L.eval (holonomy z w) =
+      (z : ℂ) * (w * L.eval w) + w^(m+2) * R.eval w) :
+    VersionSeven.intrinsicOrder k (T.curve z) (m+1) := by
   let : T2Space K := M.embedding.t2Space
   let : ∀ t, T2Space (F t) := fun t => (T.embedding t).t2Space
   let := k.charted
@@ -335,8 +334,7 @@ theorem infinite_type [T2Space X] (ho : IsOpen U)
     rw [← hzero q,D.zero_eq ht]
     exact (D.sheet i).map_target ht
   choose d hd using hcov
-  refine type_of_crossings k (T.square z).geometry.1 (mt (torsionNormal_iff z).mpr hn)
-    (a ∘ d) hd ?_
+  refine order_of_crossings k (T.square z).geometry.1 hL hR (a ∘ d) hd ?_
   intro u v q hu hv'
   let i := d u
   let l := d v
@@ -363,6 +361,29 @@ theorem infinite_type [T2Space X] (ho : IsOpen U)
     filter_upwards [hnear,hc.eventually he'] with x hx hx'
     simp only [Function.comp_apply,(D.sheet i).left_inv hx,heq x hx] at hx'
     exact hx'
+
+/-- The uncorrected equations already have order one on every fiber,
+since the multiplier of the holonomy has norm one. -/
+theorem first_order [T2Space X] (ho : IsOpen U)
+    (he : Set.range (M.total z) = U ∩ D.projection ⁻¹' {(z : ℂ)})
+    (hw : A.Regular D.atlas (M.total z)) (hi : Immersive k D.pure (M.total z)) :
+    VersionSeven.intrinsicOrder k (T.curve z) 1 := by
+  exact D.fiber_order M ho he hw hi (m := 0) (L := 1) (R := 1)
+    (by simp) (fun w => by simp [holonomy])
+
+/-- On a fiber whose normal bundle is non-torsion, the suspension
+admits defining systems of arbitrarily large order. -/
+theorem infinite_type [T2Space X] (ho : IsOpen U)
+    (he : Set.range (M.total z) = U ∩ D.projection ⁻¹' {(z : ℂ)})
+    (hw : A.Regular D.atlas (M.total z)) (hi : Immersive k D.pure (M.total z))
+    (hn : ¬ TorsionNormal z) : VersionSeven.intrinsicType k (T.curve z) = ⊤ := by
+  apply top_unique
+  apply ENat.forall_natCast_le_iff_le.mp
+  intro m _
+  obtain ⟨L,R,hL,hR⟩ := correction z (mt (torsionNormal_iff z).mpr hn) m
+  have horder := D.fiber_order M ho he hw hi hL hR
+  unfold VersionSeven.intrinsicType
+  exact le_iSup_of_le m (le_iSup_of_le horder le_self_add)
 
 end SuspensionCharts
 
