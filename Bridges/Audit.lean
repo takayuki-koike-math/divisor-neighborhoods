@@ -1,6 +1,7 @@
 module
 
 import Bridges.ProofV7Statement
+import Bridges.FlatExtensionV7
 import Bridges.TraceMetricV7
 import Bridges.GammaV7
 import Bridges.GrowthV7
@@ -67,6 +68,88 @@ import Bridges.LectureTraceIntegral
 Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
+
+/- Unitary flat extension on a neighborhood of the reduced support. -/
+#check Lecture.Line.Unitary.phase
+#check Lecture.Line.Unitary.neighborhood
+#check Lecture.Line.Unitary.flatOnDomain
+#check Lecture.Line.Unitary.domainValue
+#check Lecture.Line.Unitary.trace_transition
+#check Lecture.Line.Unitary.restrictionIso_one
+#check Lecture.Line.Unitary.generator_coord
+#check VersionSeven.initialSection_generates
+#check VersionSeven.flat_extension_v7
+#check VersionSeven.theorem_1_3_1_of_retraction_v7
+#check VersionSeven.corollary_4_3_of_retraction_v7
+
+#print axioms Lecture.Line.Unitary.ambientSystem
+#print axioms Lecture.Line.Unitary.ambientValue
+#print axioms Lecture.Line.Unitary.matrixValue
+#print axioms Lecture.Line.Unitary.ambientFlat
+#print axioms Lecture.Line.Unitary.domainOpen
+#print axioms Lecture.Line.Unitary.domainCover
+#print axioms Lecture.Line.Unitary.onDomain
+#print axioms Lecture.Line.Unitary.flatOnDomain
+#print axioms Lecture.Line.Unitary.domainValue
+#print axioms Lecture.Line.Unitary.onCenter
+#print axioms Lecture.Line.Unitary.patches
+#print axioms Lecture.Line.Unitary.neighborhood
+#print axioms Lecture.Line.Unitary.patches_open
+#print axioms Lecture.Line.Unitary.patches_cover
+#print axioms Lecture.Line.Unitary.extend
+#print axioms Lecture.Line.Unitary.systemOfFlat
+#print axioms Lecture.Line.Unitary.transition_value
+#print axioms Lecture.Line.Unitary.restricted
+#print axioms Lecture.Line.Unitary.trace_open
+#print axioms Lecture.Line.Unitary.trace_transition
+#print axioms Lecture.Line.Unitary.restrictionIso
+#print axioms Lecture.Line.Unitary.restrictionIso_one
+#print axioms Lecture.Line.Unitary.comparisonRatio
+#print axioms Lecture.Line.Unitary.comparisonGenerator
+#print axioms Lecture.Line.Unitary.comparisonGenerator_generates
+#print axioms VersionSeven.DivisorFlat
+#print axioms VersionSeven.initialSection
+#print axioms VersionSeven.initialSection_generates
+#print axioms VersionSeven.flat_extension_v7
+#print axioms VersionSeven.theorem_1_3_1_of_retraction_v7
+#print axioms VersionSeven.corollary_4_3_of_retraction_v7
+#print axioms Lecture.Line.Unitary.frameChange
+#print axioms Lecture.Line.Unitary.identifyFrames
+#print axioms Lecture.Line.Unitary.frameIso
+#print axioms Lecture.Line.Unitary.frameIso_coord
+#print axioms Lecture.Line.Unitary.frameIso_one
+#print axioms Lecture.Line.Unitary.flatOverlap
+#print axioms Lecture.Line.Unitary.rankFrames
+#print axioms Lecture.Line.Unitary.rankEntry
+#print axioms Lecture.Line.Unitary.generatorCoefficient
+#print axioms Lecture.Line.Unitary.generatorCoefficient_compatible
+#print axioms Lecture.Line.Unitary.generator
+#print axioms Lecture.Line.Unitary.generator_coord
+#print axioms Lecture.Line.Unitary.generator_generates
+#print axioms Lecture.Line.Unitary.generator_unique
+#print axioms Lecture.Line.Unitary.center_ideal
+#print axioms Lecture.Line.Unitary.center_value
+#print axioms Lecture.Line.Unitary.center_space
+#print axioms Lecture.Line.Unitary.center_reduced
+#print axioms Lecture.Line.Unitary.center_ext
+#print axioms Lecture.Line.Unitary.Retraction
+#print axioms Lecture.Line.Unitary.Retraction.patch
+#print axioms Lecture.Line.Unitary.Retraction.opened
+#print axioms Lecture.Line.Unitary.Retraction.member
+#print axioms Lecture.Line.Unitary.Retraction.image_mem
+#print axioms Lecture.Line.Unitary.Retraction.slice
+#print axioms Lecture.Line.Unitary.Retraction.union
+#print axioms Lecture.Line.Unitary.Retraction.covers
+#print axioms Lecture.Line.Unitary.Retraction.pull
+#print axioms Lecture.Line.Unitary.Retraction.pull_apply
+#print axioms Lecture.Line.Unitary.Retraction.agrees
+#print axioms Lecture.Line.Unitary.line_entry
+#print axioms Lecture.Line.Unitary.scalar
+#print axioms Lecture.Line.Unitary.scalar_eq
+#print axioms Lecture.Line.Unitary.norm_entry
+#print axioms Lecture.Line.Unitary.phase
+#print axioms Lecture.Line.Unitary.phase_apply
+#print axioms Lecture.Line.Unitary.phase_restrict
 
 #check Oka.Stein.SteinManifold.embedding
 #check Trace.SteinPotential.of_stein
