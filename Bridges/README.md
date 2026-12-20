@@ -67,11 +67,11 @@ relative to the Kähler volume. The corresponding operators are extended by zero
 
 [TraceFramesV7](TraceFramesV7.lean) constructs a fiberwise bijective real frame for the energy space. The initial axes are chosen separately at each point. Around a point, take compactly supported tests with prescribed differentials and orthogonalize their gradients. The coefficients against every test gradient are measurable because the inner products are continuous. A countable disjoint refinement gives the global choice. Thus `MetricFrame.exists_frame` supplies a frame in which all test gradients are measurable. The Poincaré bound can be stated using just the scalar energy integral.
 
-[TraceEllipticV7](TraceEllipticV7.lean) proves interior regularity in Lemma 2.1. Green's identity passes to the closure of the Dirichlet graph. For a complex test in real coordinates, its real and imaginary parts yield the dual equation with the volume density on both sides. The lower bound on the density gives local $L^2$ for Lebesgue measure. [ANNS I.8.40](https://github.com/takayuki-koike-math/anns-lean/blob/v0.62.0/ANNS/ChapterI/EllipticForcedWindow.lean) then gives a smooth representative near the point. The hypotheses of `LocalEllipticCharts` involve only the metric and tests.
+[TraceEllipticV7](TraceEllipticV7.lean) proves interior regularity in Lemma 2.1. Green's identity passes to the closure of the Dirichlet graph. For a complex test in real coordinates, its real and imaginary parts yield the dual equation with the volume density on both sides. The lower bound on the density gives local $L^2$ for Lebesgue measure. [ANNS I.8.40](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterI/EllipticForcedWindow.lean) then gives a smooth representative near the point. The hypotheses of `LocalEllipticCharts` involve only the metric and tests.
 
 [TraceOperatorV7](TraceOperatorV7.lean) supplies `LocalEllipticCharts` from the real divergence formula. The differential expressions of ANNS Chapter I give the second-order coefficient array with principal symbol $\sum_{i,j}a^{ij}\xi_i\xi_j$. Positive definiteness at the center proves ellipticity there. Shrinking the chart gives the lower bound on the density. Real and imaginary parts of compactly supported complex tests extend by zero, so the operator identity is only needed for real ambient tests.
 
-[TracePotentialV7](TracePotentialV7.lean) proves the implication of Demailly I (6.18) used in Lemma 2.3. [Oka's embedding theorem](https://github.com/takayuki-koike-math/anns-lean/blob/v0.62.0/Oka/SteinManifolds.lean) gives a proper holomorphic embedding. Extend the Stein coordinate functions through this map and compose with the inverse chart to get a local left inverse. Its differential proves injectivity of the embedding differential. The squared Euclidean norm pulls back to a smooth exhaustion with positive Levi form by ANNS III.2.83 and III.2.85.
+[TracePotentialV7](TracePotentialV7.lean) proves the implication of Demailly I (6.18) used in Lemma 2.3. [Oka's embedding theorem](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/Oka/SteinManifolds.lean) gives a proper holomorphic embedding. Extend the Stein coordinate functions through this map and compose with the inverse chart to get a local left inverse. Its differential proves injectivity of the embedding differential. The squared Euclidean norm pulls back to a smooth exhaustion with positive Levi form by ANNS III.2.83 and III.2.85.
 
 [TraceVolumeV7](TraceVolumeV7.lean) proves the patch identities for (2.8). Polarization in the complex chart gives the Hermitian matrix $A$ of the metric. Evaluating the top power in an ordered real frame gives $2^n\det A$. The real volume formula and compactly supported tests identify the measure with this density in the complex chart. This constructs `PL.MetricChart` for each patch. The measurable inverses of the real charts for Lemma 2.1 give the Borel structure on the domain by `LocalOperatorCharts.borel`. This also proves measurability of the complex charts.
 
@@ -139,11 +139,22 @@ $$
 \rho^{-1}\sum_i\partial_i\Bigl(\sum_j a^{ij}\partial_j v\Bigr)=\Delta_\omega v=4\pi\Lambda_\omega dd^c v.
 $$
 
-Beyond the geometric hypotheses and the local equations for the divisor, `Trace.theorem_1_1_of_kahler_form` still takes the following inputs.
+### Lemma 2.1 on the connected ambient manifold
 
-- For (2.8), the ANNS integration sources for components of nonzero multiplicity.
-- For Lemma 2.1, the smooth-domain Poincaré estimate `Trace.MetricFrame.EnergyPoincare` for the constructed metric.
-- `Trace.Tensor.BoundaryRegularity` assumes that the scalar weak solution on each $U_k$ has a representative admitting local smooth extensions up to $\overline{U_k}$, with value zero on the frontier. The argument uses the boundary regularity invoked in v7 here.
+[`Trace.lemma_2_1_of_kahler_form`](TraceDirichletLemmaV7.lean) uses the geometric hypotheses of Lemma 2.1. It constructs the same frame for all loads in $L^2(\Omega)$. The solution is the pair of the scalar and its gradient in the closure of the zero-extended test pairs. [TraceZeroGraphV7](TraceZeroGraphV7.lean) proves that the scalar almost everywhere on $\Omega$ determines the entire pair. The load can have arbitrary values off $\Omega$. The theorem gives the integral identity against every test in the Dirichlet graph, uniqueness and smooth interior regularity for smooth loads.
+
+[TracePoincareBall](TracePoincareBall.lean) bounds the mean square oscillation on a coordinate ball. Integrating from each endpoint of a segment to its midpoint bounds the change of variables uniformly. Averaging over one endpoint gives a constant for each test. [TracePoincareMetricV7](TracePoincareMetricV7.lean) identifies the quadratic form of $a$ with $\rho |du|_{g_\omega}^2$. Compactness on the unit sphere of covectors gives a uniform lower bound on a closed ball inside the chart. [TracePoincareMeasureV7](TracePoincareMeasureV7.lean) and [TracePoincareComparisonV7](TracePoincareComparisonV7.lean) transfer the oscillation estimate to the Kähler volume.
+
+[TracePoincareGlobalV7](TracePoincareGlobalV7.lean) starts on the nonempty open complement of the closure of the auxiliary domain. The extended tests vanish there. An overlap of positive volume controls the local constant by the previous bound and the oscillation. The points with a neighborhood estimate form a nonempty open and closed set. Connectedness of $X$, as in Theorem 1.1, and compactness of the closure give [`Poincare.energy_poincare`](TracePoincareV7.lean). The estimate passes to the Dirichlet graph by the zero extension in v7.
+
+### Remaining inputs for Theorem 1.1
+
+[`Trace.theorem_1_1_of_frontier_smoothness`](TracePoincareProofV7.lean) retains two inputs beyond the geometric data and the local equations of the divisor.
+
+- **Lemma 2.3.** [`Tensor.FrontierSmoothness`](TraceFrontierSmoothV7.lean) asks for a smooth local representative at each boundary point of each regular sublevel $U_k$ for the actual weak solutions. This is the boundary regularity used at lines 668–669. [TraceSublevelWeakV7](TraceSublevelWeakV7.lean) proves the weak equation on the full Dirichlet graph. On each $U_k$ the load is $4\pi$ times the normalized right hand side. [TraceCutTestV7](TraceCutTestV7.lean) identifies it almost everywhere with the Laplacian of a compactly supported smooth function that agrees with $\chi f$ near $\overline{U_k}$. [TraceTestLaplaceSmoothV7](TraceTestLaplaceSmoothV7.lean) gives smoothness by (2.1), so the load extends smoothly across the frontier. In the interior, subtracting the [cut solution](TraceCutSmoothV7.lean) from the sublevel solution cancels the load in the [two weak equations](TraceSublevelHarmonicV7.lean). ANNS I.8.40 gives smoothness of the difference. [TraceSublevelGlueV7](TraceSublevelGlueV7.lean) glues the local representatives up to the boundary.
+- **Equation (2.8).** [`PL.Frame.SingularSources`](TracePLSourceV7.lean) asks for an ANNS integration source for each singular irreducible component of the reduced support on a patch, only when $n\geq 3$. At a smooth point of the support the component germ is the full support germ. Each smooth component has an identity source, including when it meets another component. For $n=2$, [TracePLSurfaceV7](TracePLSurfaceV7.lean) uses [ANNS `DivisorCurrent.small_sources`](https://github.com/takayuki-koike-math/anns-lean/blob/v0.64.0/ANNS/ChapterIII/NormalizedSurfaceCurrents.lean) to supply even the singular components by normalization.
+
+The zero boundary value in Lemma 2.3 is a consequence. If a smooth extension were nonzero at a boundary point, multiplying by a local reciprocal would give a [Dirichlet pair](TraceZeroGraphV7.lean) whose scalar is locally the indicator of $U_k$ and whose gradient vanishes there. Green's formula and [ANNS interior regularity](TraceZeroTraceLocalV7.lean) give a continuous representative near the point. The [two open sides of the regular level](TraceZeroTraceWindowV7.lean) force incompatible limits. [TraceZeroTraceV7](TraceZeroTraceV7.lean) concludes that the extension vanishes on the frontier.
 
 ## Theorem 1.2
 
@@ -240,12 +251,12 @@ $$
 
 ## Reproduce the optional build
 
-Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The ANNS v0.62.0 release includes `ANNS/ChapterIII/LelongPoincare.lean`. The same checkout supplies the Oka sources. [sources.json](sources.json) pins the imported files by content. The input trees are read only. This repository contains no copies of the external sources.
+Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The ANNS v0.64.0 release includes `ANNS/ChapterIII/LelongPoincare.lean`. The same checkout supplies the Oka sources. [sources.json](sources.json) pins the imported files by content. The input trees are read only. This repository contains no copies of the external sources.
 
 | Flag | Input | Imported modules |
 | --- | --- | ---: |
-| `--anns` | [ANNS v0.62.0](https://github.com/takayuki-koike-math/anns-lean/tree/44dafc47b780bcb7eaf4807329a0874addb45e1d) including OrderedEigenvalues, I.8.40 and III.2.99 | 735 + 1,263 from Chapter III |
-| `--oka` (defaults to `--anns`) | [Oka in ANNS v0.62.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.62.0/Oka) | 974 |
+| `--anns` | [ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/29d4d35b21f086919f5fda7cd1581f209ef8f6f6) including OrderedEigenvalues, I.8.40, III.2.99 and curve normalization | 1,375 + 2,333 from Chapter III |
+| `--oka` (defaults to `--anns`) | [Oka in ANNS v0.64.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.64.0/Oka) | 1,995 |
 | `--ueda` | [Ueda at 93f9337](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
 
 Run from the repository root with the two checkouts above. Choose an unused destination outside every input tree.
