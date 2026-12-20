@@ -6,7 +6,8 @@ The smaller build uses the ANNS development snapshot `two-1`. The
 ordinary build and [base verification](../README.md) are unchanged.
 The extension results of Section 4 are independent of this directory.
 
-For the final statements, see [the selected example](#uniform-closed-tubes-and-the-selected-example).
+For the final statements, see [the selected example](#uniform-closed-tubes-and-the-selected-example)
+and [finiteness in (3)](#finiteness-on-the-curve-in-theorem-123).
 The earlier steps below list their own intermediate hypotheses.
 
 ## What is proved
@@ -269,6 +270,44 @@ and II.3 `ContinuousAtlas.pull_chern` give vanishing on the curve in
 the chosen tube. This uses two more modules of the same pinned ANNS
 archive, `NormalGauge` and `NormalChern`.
 
+## Finiteness on the curve in Theorem 1.2(3)
+
+[KOExample](KOExample.lean) gives `Tubes.theorem_1_2_from_dynamics`.
+It uses the **same** parameter, surface, curve and tube as (1) and (2).
+For the non-linearizable germ with irrational multiplier chosen in §3,
+the remaining input to (3) is [`PerezMarco`](Recurrence.lean). This
+one-variable statement contains no hypothesis on a function on the surface.
+
+In every disk about zero there is a nontrivial compact set $K$ invariant
+under $f_\lambda(w)=\lambda w+w^2$, with $0\in\partial K$. The input
+asks for a dense two-sided orbit on the boundary and for arbitrarily late
+returns of each boundary point to each of its neighborhoods. These are
+the parts of [Koike–Ogawa](https://arxiv.org/abs/1808.10219), Theorem
+1.4(i),(iii),(iv) and the recurrence cited in §5 as [P3, Corollaire 1],
+used here. They are explicit hypotheses. The proof specializes §5 to
+the two generators of v7, lines 979–988. The first generator already
+has identity holonomy.
+
+* [Invariance](Invariance.lean) and [Recurrence](Recurrence.lean) give
+  bijectivity on the boundary and a nonzero starting point with dense
+  forward orbit. [HedgehogOrbit](HedgehogOrbit.lean) finds a finite orbit
+  segment with both ends bounded away from zero and an intermediate
+  iterate arbitrarily close to zero.
+* [StripPull](StripPull.lean) derives the [disc tests](StripTest.lean)
+  from the original psh hypothesis and the ANNS suspension charts.
+  [StripBounds](StripBounds.lean) uses the fundamental square to choose
+  the radius and the bounds on the two end circles.
+* [StripIndices](StripIndices.lean) and [LeafCylinder](LeafCylinder.lean)
+  check that adjacent lifts agree across the seams. The [periodic
+  maximum principle](CylinderMaximum.lean) then bounds the intermediate
+  value. Continuity rules out $+\infty$ over the origin.
+* [PuncturedDisc](PuncturedDisc.lean) and [Propagate](Propagate.lean)
+  give the transverse circle estimate and show that the locus of
+  finite values on the zero section is both open and closed.
+  [CurveFiniteness](CurveFiniteness.lean) proves
+  `koike_ogawa_finite` for the marked pair. Compactness gives the
+  bound on a neighborhood. Only this consequence of Theorem 1.5 is used.
+
 ## Reproducing the marked verification
 
 Use the same base checkouts as below and these two separate ANNS research
@@ -300,6 +339,8 @@ lake build Bridges.Normalized.FamilyAudit
 lake env lean Bridges/Normalized/FamilyAudit.lean
 lake build Bridges.Normalized.TubeAudit
 lake env lean Bridges/Normalized/TubeAudit.lean
+lake build Bridges.Normalized.KOAudit
+lake env lean Bridges/Normalized/KOAudit.lean
 ```
 
 [MarkedAudit](MarkedAudit.lean) displays the ANNS inputs, the period
@@ -308,7 +349,8 @@ condition and the conclusions. It checks the axiom dependencies of
 public declarations of the family construction and the three existing
 coordinate lemmas now shared with [LiftChart](LiftChart.lean).
 [TubeAudit](TubeAudit.lean) checks the 100 declarations for the closed
-tubes, Chern class and selected example.
+tubes, Chern class and selected example. [KOAudit](KOAudit.lean) checks the
+28 declarations above, including the final implication for (3).
 
 ## Reproducing the smaller verification
 
