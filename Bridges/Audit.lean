@@ -24,6 +24,7 @@ import Bridges.TraceStokesProofV7
 import Bridges.TraceAmbientProofV7
 import Bridges.TraceRestrictionProofV7
 import Bridges.TraceLaplacianProofV7
+import Bridges.TracePoincareProofV7
 import Bridges.TraceOperatorV7
 import Bridges.TraceCotangentV7
 import Bridges.TraceFramesV7
@@ -227,6 +228,24 @@ open DivisorNeighborhoods
 #check Trace.Divergence.coordinate_divergence
 #check Trace.Ambient.realize
 #check Trace.theorem_1_1_of_kahler_form
+#check Trace.Poincare.centered_ball
+#check Trace.Poincare.global_bound
+#check Trace.Poincare.derivative_bound
+#check Trace.Poincare.energy_poincare
+#check Trace.PL.Frame.sources
+#check Trace.PL.Frame.singularSources_of_smooth
+#check Trace.PL.Frame.sources_of_surface
+#check Trace.PL.Frame.sources_of_dimension
+#check Trace.Tensor.trace_zero
+#check Trace.Tensor.sublevel_harmonic
+#check Trace.MetricFrame.laplacian_smooth
+#check Trace.Tensor.sublevel_laplace_test
+#check Trace.Tensor.sublevel_weak
+#check Trace.Tensor.sublevel_load
+#check Trace.Tensor.FrontierSmoothness.smooth
+#check Trace.Tensor.graph_eq_of_ae
+#check Trace.lemma_2_1_of_kahler_form
+#check Trace.theorem_1_1_of_frontier_smoothness
 #check Trace.Faces.Charts.stokes
 #check Trace.Tensor.LevelCharts.integration
 #check Gamma.LineTube.transverse
@@ -859,6 +878,56 @@ open DivisorNeighborhoods
 #print axioms Trace.Ambient.measure
 #print axioms Trace.Ambient.realize
 #print axioms Trace.theorem_1_1_of_kahler_form
+#print axioms Trace.Poincare.ball
+#print axioms Trace.Poincare.centered_ball
+#print axioms Trace.Poincare.global_bound
+#print axioms Trace.Poincare.quadratic
+#print axioms Trace.Poincare.lower_bound
+#print axioms Trace.Poincare.energySq
+#print axioms Trace.Poincare.chart_energy
+#print axioms Trace.Poincare.derivative_bound
+#print axioms Trace.Poincare.ball_integral
+#print axioms Trace.Poincare.energy_eq
+#print axioms Trace.Poincare.energy_integrable
+#print axioms Trace.Poincare.energy_continuous
+#print axioms Trace.Poincare.weight_continuous
+#print axioms Trace.Poincare.ball_estimate
+#print axioms Trace.Poincare.local_estimate
+#print axioms Trace.Poincare.energy_poincare
+#print axioms Trace.PL.Frame.zeros_eq
+#print axioms Trace.PL.Frame.support_eq
+#print axioms Trace.PL.Frame.component_iff
+#print axioms Trace.PL.Frame.component_germ
+#print axioms Trace.PL.Frame.singular_subset
+#print axioms Trace.PL.Frame.SingularSources
+#print axioms Trace.PL.Frame.sources
+#print axioms Trace.PL.Frame.singularSources_of_smooth
+#print axioms Trace.PL.Frame.sources_of_surface
+#print axioms Trace.PL.Frame.sources_of_dimension
+#print axioms Trace.EllipticChart.continuous_harmonic
+#print axioms Trace.EllipticChart.smooth_harmonic
+#print axioms Trace.Tensor.harmonic_cut
+#print axioms Trace.Tensor.reciprocal_test
+#print axioms Trace.Tensor.exterior_limit
+#print axioms Trace.Tensor.no_jump
+#print axioms Trace.Tensor.BoundarySmoothness
+#print axioms Trace.Tensor.trace_zero
+#print axioms Trace.Tensor.BoundarySmoothness.regularity
+#print axioms Trace.Tensor.LocalRepresentative
+#print axioms Trace.Tensor.glue_local
+#print axioms Trace.Tensor.sublevel_harmonic
+#print axioms Trace.Tensor.FrontierSmoothness
+#print axioms Trace.Tensor.interior_sublevel
+#print axioms Trace.MetricFrame.laplacian_smooth
+#print axioms Trace.Tensor.sublevel_laplace_test
+#print axioms Trace.Tensor.sublevel_weak
+#print axioms Trace.Tensor.sublevel_load
+#print axioms Trace.Tensor.FrontierSmoothness.smooth
+#print axioms Trace.OnOpen.smooth_ambient
+#print axioms Trace.SteinCover.cut_smooth
+#print axioms Trace.Tensor.graph_eq_of_ae
+#print axioms Trace.lemma_2_1_of_kahler_form
+#print axioms Trace.theorem_1_1_of_frontier_smoothness
 #print axioms Trace.Faces.exists_measure
 #print axioms Trace.Faces.Charts.stokes
 #print axioms Trace.Tensor.capped_continuous
