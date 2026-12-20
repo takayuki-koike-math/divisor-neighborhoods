@@ -1,0 +1,22 @@
+{
+  "ANNS": {
+    "modules": 258,
+    "sha256": "289023c29ecbd98ce9c428c60674e29a54637549bf9ea07ca9cbf4523ea672d9"
+  },
+  "ANNSUeda": {
+    "modules": 116,
+    "sha256": "146b8dca66ae0ec43f532d5b8e86f1b61c0189e57c53fabfb5e49c8401b9b729"
+  },
+  "ANNSUedaBridge": {
+    "modules": 15,
+    "sha256": "21ecb2076d2275a65757e888d36012a2769cf7187ccb1b9facd96207b5f7d3cd"
+  },
+  "Oka": {
+    "modules": 11,
+    "sha256": "07aba3f02c5d2d272b02bcb1c48e516a87b2a42d1b83bf1194c37bafcd0e27b5"
+  },
+  "UedaTypeLinearization": {
+    "modules": 377,
+    "sha256": "5a8145537871ccd1960f08248a76c0ffa26e6d6888c671900a532f80739edac4"
+  }
+}

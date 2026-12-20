@@ -1,6 +1,8 @@
 # Lemma 3.1 and Theorem 1.2 with the ANNS Chapter V potential
 
-This optional part uses the ANNS development snapshot `two-1`. The paper's
+The smaller build uses the ANNS development snapshot `two-1`. The
+[marked suspension](#the-marked-suspension-and-the-potential-in-3) uses
+`annular-preview-1` and `cross-1`. The paper's
 ordinary build and [base verification](../README.md) are unchanged.
 The extension results of Section 4 are independent of this directory.
 
@@ -120,7 +122,89 @@ This step constructs the local chart on each surface. The family
 inputs. The finite type criterion, the potential with both ANNS properties,
 and the two remaining Koike–Ogawa inputs also remain external.
 
-## Reproducing the optional verification
+## The marked suspension and the potential in §3
+
+The optional larger build uses the ANNS research snapshot
+`annular-preview-1`. Its suspension is a **fixed** complex surface.
+The variable-parameter threefold and its embedded family of tubes
+remain inputs on the paper side.
+
+* [UedaPotential](UedaPotential.lean) applies
+  `ANNS.ChapterV.theorem_4_6_normalized` directly to the given fiber.
+  Its hypotheses are verified using the retraction, compactness,
+  [connectedness](FlatSystem.lean) and finite type. This removes the
+  potential input even from the formulation without period labels.
+* [MarkedModel](MarkedModel.lean) specializes ANNS IV.7 to $\tau=i$
+  and $f_\lambda(w)=\lambda w+w^2$. In the additive presentation the
+  two oriented generators have holonomy $\mathrm{id}$ and $f_\lambda$.
+  The normal power criterion agrees with `TorsionNormal`. At a root of
+  unity the calculation of the degree in v7 gives the nonidentity
+  iterate needed by `Data.finite_type_of_iterate`.
+* The three possibilities in `SuspensionChange` do not determine which
+  period acts nontrivially. [StripMarking](StripMarking.lean) records this
+  gluing information in `PeriodMarking D`. In the lifted elliptic
+  coordinate a real displacement preserves the transverse coordinate.
+  If one lift is a period $i$ above another, its transverse coordinate
+  maps to the lower one by $f_\lambda$. This is the orientation of the
+  ANNS relation. The marked patches cover the zero section.
+* [LiftChart](LiftChart.lean) restricts a threefold chart to the actual
+  fiber and proves holomorphicity in both directions. The
+  [square periods](SquarePeriods.lean) and [projection of the center](CenterProjection.lean)
+  give the required bijection on the curves. [SheetGlue](SheetGlue.lean)
+  constructs the neighborhood isomorphism. No common invariant disk
+  for the iterates of the polynomial is used.
+* [ChartPull](ChartPull.lean) transports ideal powers and exact unitary
+  equations by a local biholomorphism. [MarkedType](MarkedType.lean)
+  identifies the finite type on the actual fiber and proves the
+  implication needed at the end of §3. A linearizing coordinate would
+  give exact unitary changes of defining functions by ANNS
+  `Data.exact_linear`, hence a flat neighborhood.
+
+[MarkedMotion](MarkedMotion.lean) constructs the metric and transport from
+the given tube family. In [MarkedBasis](MarkedBasis.lean),
+`theorem_1_2_first_two` gives the open dense sets of Lemma 3.1 and
+a dense set of parameters satisfying (1) and (2). Its inputs include
+the marked gluing, the family of closed disk bundles and its embedding
+with the specified open fiber interiors. In
+[MarkedApplication](MarkedApplication.lean), `theorem_1_2_of_marking`
+retains the implication of Koike–Ogawa Theorem 1.5 used in (3), in
+the form of finiteness on the curve. The subsequent local upper bound
+follows from continuity and compactness.
+
+### Reproducing the marked verification
+
+Use the same base checkouts as below and these two separate ANNS research
+inputs. They are not bundled here.
+
+| Source archive | SHA-256 |
+|---|---|
+| `anns-ueda-annular-preview-1.zip` | `0e5e0c10a29d870d3d82c16dfa4f792499b500ffba2e3d501d896c4538981e81` |
+| `anns-chapter-iii-cross-1.zip` | `35d597ae72efd536e60646f9dc93c86ad9fd8ccb0598a0f1dcda5c1ecdd622ea` |
+
+Pass the directory containing `ANNSUeda` and `ANNSUedaBridge` to
+`--growth` and the unpacked directory containing `ANNS/ChapterIII` to
+`--cross`. The latter option enables the marked modules.
+[sources-marked.json](sources-marked.json) pins the additional source
+closure. It includes the old inputs used by the smaller build.
+
+```sh
+python3 -B Bridges/Normalized/stage.py \
+  --anns /sources/anns-lean \
+  --ueda /sources/ueda-type-linearization-for-singular-curves \
+  --growth /sources/annular-preview-1 \
+  --cross /sources/anns-chapter-iii \
+  --dest "$HOME/v7-marked"
+cd "$HOME/v7-marked"
+lake exe cache get
+lake build Bridges.Normalized.MarkedAudit
+lake env lean Bridges/Normalized/MarkedAudit.lean
+```
+
+[MarkedAudit](MarkedAudit.lean) displays the ANNS inputs, the period
+condition and the conclusions. It checks the axiom dependencies of
+41 new declarations.
+
+## Reproducing the smaller verification
 
 Use the [base checkouts](../README.md) of ANNS v0.64.0 and Ueda at
 `93f9337745c16a3e8a3b735a3163d0e5160443fc`. For `--growth`, supply the
