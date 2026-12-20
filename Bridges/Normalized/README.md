@@ -84,6 +84,42 @@ case the ANNS construction still has to supply `Strong` and
 `NormalizedAt C m Φ` for the same function at the actual type $m$.
 The other geometric and Koike–Ogawa inputs listed above remain.
 
+## Tubular coordinates in Lemma 3.1
+
+[SuspensionTube](SuspensionTube.lean) proves
+`theorem_1_2_with_tube`. For the given suspension and family it proves
+`∀ z, LocalLineTube (T.curve z)` **before** the finite type and potential
+hypotheses. The previous theorem took this as an input on finite-type
+fibers. In the separate `lemma_3_1_with_tube`, finite type $m$ already
+supplies order one, since $m ≥ 1$.
+
+The construction supplies the coordinates used in the passage from the
+normal quadratic term to the connected level set in v7, lines 920–922.
+
+* [TubeBase](TubeBase.lean) uses the projection and section of the
+  suspension to give the curve its charts. [NormalBundle](NormalBundle.lean)
+  uses the unitary changes of the first-order system for the normal line.
+* [TubePartition](TubePartition.lean) takes a finite subcover by the sets
+  where the bump functions are one. [TubeAverage](TubeAverage.lean) averages
+  transverse equations after changing to a common frame over the projection.
+  The order-one identity gives $t_{jk}u_k-u_j=u_j^2 g$ locally. The averaged
+  coordinate is therefore $u_j$ times a smooth factor equal to one on the
+  curve. This preserves the transverse differential.
+* [TubePair](TubePair.lean) and [TubeDerivative](TubeDerivative.lean)
+  prove invertibility of the derivative of the projection paired with
+  that coordinate. [TubeMap](TubeMap.lean) applies the smooth
+  [local inverse](TubeLocal.lean). Compactness and injectivity on the
+  curve give a [single inverse](TubeInverse.lean) near the zero section
+  with [smooth local formulas](TubeShrink.lean).
+* [UnitAtlas](UnitAtlas.lean) and [TubeRay](TubeRay.lean) give joint
+  smoothness in signed radius and unit normal, including at radius zero.
+  [TubeChart](TubeChart.lean) assembles the data of `LineTube`.
+
+This step constructs the local chart on each surface. The family
+`FamilyTube` and its embedding `TubeMap` into the threefold are still
+inputs. The finite type criterion, the potential with both ANNS properties,
+and the two remaining Koike–Ogawa inputs also remain external.
+
 ## Reproducing the optional verification
 
 Use the [base checkouts](../README.md) of ANNS v0.64.0 and Ueda at
@@ -110,6 +146,6 @@ lake env lean Bridges/Normalized/Audit.lean
 [stage.py](stage.py) checks [sources.json](sources.json) for the additional
 33 ANNS, 20 ANNSUeda and 377 Ueda modules, using the base hash convention.
 It delegates base verification and staging to [prepare.py](../prepare.py).
-[Audit](Audit.lean) displays the hypotheses and checks all 37 additional
+[Audit](Audit.lean) displays the hypotheses and checks all 62 additional
 declarations. Their axiom dependencies are confined to `propext`,
 `Classical.choice` and `Quot.sound`.
