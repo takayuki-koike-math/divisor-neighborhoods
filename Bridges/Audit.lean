@@ -72,6 +72,21 @@ Read the types to see the geometric hypotheses. -/
 
 open DivisorNeighborhoods
 
+/- Check the argument list as well as the axioms. Keep the full v7
+conclusion, including the separate implication for boundary regularity. -/
+section
+open ANNS.ChapterIII ComplexGeometry AnalyticGeometry
+example {n : ℕ} {X : Type} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]
+    [ConnectedSpace X] {A : ComplexGeometry.Atlas X} (p : A.Pure n)
+    (D : Weil.Divisor A.object) (Ω : TopologicalSpace.Opens X)
+    (hn : 2 ≤ n) (hdD : Weil.Effective D)
+    (hk : IsCompact (Lecture.supportOf A D)) (hy : IsConnected (Lecture.supportOf A D))
+    (hi : Lecture.supportOf A D ⊆ Ω) (hc : IsConnected (Ω : Set X))
+    (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty) :
+    Trace.ResolvedConclusion p D Ω hn hdD hc :=
+  Trace.theorem_1_1_direct_v7 p D Ω hn hdD hk hy hi hc hkΩ he
+end
+
 /- Theorem 1.1 in dimension two and ANNS III.2.144. -/
 #check Trace.Surface.curvature_of_unit
 #check Trace.Surface.adapted_inside
@@ -115,6 +130,12 @@ open DivisorNeighborhoods
 #check Trace.PL.IntegrationData.action_components
 #check Trace.PL.unique_of_integration
 #check Trace.ResolvedConclusion
+#check Trace.theorem_1_1_direct_v7
+#check Trace.PL.Frame.divisor_eq_regular_sum
+#check Trace.PL.IntegrationData.action_regular
+#check ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Integration.theorem_2_96_direct
+#check ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Integration.DivisorCurrent.remark_2_98_direct
+#check ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Integration.Lelong.theorem_2_99_direct
 #check Trace.theorem_1_1_resolved_v7
 #check Trace.theorem_1_1_of_anns_resolution
 #check Trace.pairing_closed_test
@@ -168,6 +189,12 @@ open DivisorNeighborhoods
 #print axioms Trace.PL.IntegrationData.action_components
 #print axioms Trace.PL.unique_of_integration
 #print axioms Trace.ResolvedConclusion
+#print axioms Trace.theorem_1_1_direct_v7
+#print axioms Trace.PL.Frame.divisor_eq_regular_sum
+#print axioms Trace.PL.IntegrationData.action_regular
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Integration.theorem_2_96_direct
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Integration.DivisorCurrent.remark_2_98_direct
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Integration.Lelong.theorem_2_99_direct
 #print axioms Trace.theorem_1_1_resolved_v7
 #print axioms Trace.theorem_1_1_of_anns_resolution
 #print axioms Trace.pairing_closed_test
@@ -803,7 +830,6 @@ open DivisorNeighborhoods
 #print axioms Trace.PL.MixedCoordinates.rows
 #print axioms Trace.PL.MixedCoordinates.display
 #print axioms Trace.PL.TestData.localData
-#print axioms Trace.PL.TestData.of_resolution
 #print axioms Gamma.Projection.ParameterSections.submersive
 #print axioms Gamma.Projection.adapted
 #print axioms Gamma.Projection.parameter

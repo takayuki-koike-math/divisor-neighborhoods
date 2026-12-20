@@ -302,13 +302,11 @@ variable {I : Type} {W : I → Set X} {Y : Set X}
 
 structure FormData where
   chart : ∀ q, FormChart m F.patch q
-  sources : ∀ P : Weil.Component F.patch.R,
-    (Lelong.div F.patch.h F.f F.regular).val P ≠ 0 → Nonempty (Source F.patch.R P.val)
 
 variable {m F}
 
 def FormData.testData (D : FormData m F)
     (ht : ∀ x v, part (2*n) v = 0 → m.top x v = 0) : TestData m F :=
-  ⟨chartCoordinates ht D.chart,D.sources⟩
+  ⟨chartCoordinates ht D.chart⟩
 
 end DivisorNeighborhoods.Trace.PL

@@ -81,7 +81,6 @@ theorem theorem_1_1_of_restriction (hn : 2 ≤ n)
     a.val = R.field μ ⟨g.curvature cover,Tensor.curvature_mem cover g⟩ ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω hΩ (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, (PL.frame hΩ e i).Sources,
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame hΩ e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →

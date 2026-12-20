@@ -167,8 +167,8 @@ theorem LocalOperatorCharts.borel (hr : LocalOperatorCharts μ Ω h mX) : BorelS
 /-- The local pseudoconvexity hypothesis selects the finite Stein cover.
 The exterior pairing determines the gradient norm. Construct the measurable
 frame and the strictly plurisubharmonic exhaustions on the Stein sets.
-ANNS III.2.99 constructs the local divisor integrals from sources for
-the active components. The real atlas volume determines the metric
+ANNS III.2.99 constructs the local divisor integrals directly, including
+singular components. The real atlas volume determines the metric
 and volume in every test chart. ANNS I.8.40 gives interior regularity
 from the real divergence formula on smooth tests. The error operators
 of Lemma 2.2 are measurable and bounded by the local frame argument. -/
@@ -214,7 +214,6 @@ theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, (PL.frame h e i).Sources,
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame h e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
@@ -263,14 +262,13 @@ theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
       ((LocalEllipticCharts.regularity μ Ω h F (LocalOperatorCharts.elliptic μ Ω h mX hr)).global μ Ω h) hk hy cover J d
       hinj hT hw w j₀ ht e κ N hd hv pair lift
   refine ⟨m,hforms,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
-  intro hdiv
   let : BorelSpace Ω := LocalOperatorCharts.borel μ Ω h hr
   have hdim : 2 * n = r+1 := by simpa only [Fintype.card_fin] using hd
   obtain ⟨TD,hact,pl⟩ := PL.divisor h cover e g m N κ.isKahler hv R₀ hR hK
     (fun x hx => (hout x hx).1) (fun i => by
       let D : PL.MetricData (PL.frame h e i) κ.toBackground ν :=
         ⟨PL.Patch.metricChart (PL.frame_compatible h e i) κ.toBackground C N
-          κ.isKahler hdim hv,hdiv i⟩
+          κ.isKahler hdim hv⟩
       obtain ⟨F⟩ := PL.MetricData.forms m N hder hconj (PL.frame_compatible h e i) D
       exact ⟨(F.testData hdegree).localData⟩)
   obtain ⟨t,htest,heq⟩ :=

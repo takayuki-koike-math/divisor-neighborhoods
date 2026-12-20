@@ -5,10 +5,9 @@ public import Bridges.TracePLSurfaceV7
 /-!
 # Resolution for the singular components in (2.8)
 
-Only the existence of a resolution is external. On each contributing
-singular component, we apply it to the reduced subspace of pure dimension
-n - 1. Neither a resolution of the ambient manifold nor a normal crossings
-condition on the exceptional set is required.
+For comparison with the direct integral, a resolution of each reduced
+singular component of pure dimension n - 1 supplies smooth models.
+The direct proof of Theorem 1.1 does not use this construction.
 -/
 
 @[expose] public section

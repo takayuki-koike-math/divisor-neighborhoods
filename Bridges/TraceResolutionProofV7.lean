@@ -7,9 +7,9 @@ public import Bridges.LectureGrowth
 /-!
 # Theorem 1.1 for the given effective Weil divisor
 
-Start with D on X. For (2.8) only the existence of resolution in
-dimension n - 1 is used when n ≥ 3. The ambient current is independent
-of all choices of the component maps and compact test decompositions.
+Start with D on X. Apply the direct ANNS formula to its local equations
+in (2.8). The ambient current is independent of the local integration
+data and compact test decompositions.
 The boundary input is used only after the degree comparison.
 -/
 
@@ -115,13 +115,12 @@ def ResolvedConclusion (hn : 2 ≤ n) (hdD : Weil.Effective D)
         ∀ x ∉ Z, ∃ F : H n → ℂ, AnalyticAt ℂ F (chartAt (H n) x x) ∧
           ∀ᶠ y in 𝓝 x, sectionLog cover e g' y = ↑(F (chartAt (H n) x y)).re))
 
-/-- Starting from D, the only input to (2.8) beyond the geometric
-hypotheses in v7 is resolution of the singular spaces of dimension n - 1. -/
-theorem theorem_1_1_resolved_v7 (hn : 2 ≤ n) (hdD : Weil.Effective D)
+/-- Theorem 1.1 with (2.8) constructed directly on the regular parts of
+the components. Only the boundary regularity step uses GT 8.13. -/
+theorem theorem_1_1_direct_v7 (hn : 2 ≤ n) (hdD : Weil.Effective D)
     (hk : IsCompact (Lecture.supportOf A D)) (hy : IsConnected (Lecture.supportOf A D))
     (hi : Lecture.supportOf A D ⊆ Ω) (hc : IsConnected (Ω : Set X))
-    (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty)
-    (resolve : 3 ≤ n → PL.SingularResolution (n-1)) :
+    (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty) :
     ResolvedConclusion p D Ω hn hdD hc := by
   unfold ResolvedConclusion
   let := p.charted
@@ -149,8 +148,7 @@ theorem theorem_1_1_resolved_v7 (hn : 2 ≤ n) (hdD : Weil.Effective D)
   refine ⟨κ,hω,F,s,P,?_⟩
   intro Q T
   obtain ⟨m,g,K,a,R₀,hK,hZ,hg,hR₀,hcl,hT,hs⟩ := h
-  obtain ⟨TD,hTD,ht,TX,hpush,hfinal⟩ := hs (fun h i =>
-    (PL.frame hΩ e i).singularSources_of_resolution (resolve h))
+  obtain ⟨TD,hTD,ht,TX,hpush,hfinal⟩ := hs
   refine ⟨m,g,K,a,R₀,hK,hZ,hg,hR₀,hcl,hT,TD,hTD,ht,TX,hpush,?_,hfinal⟩
   intro TD' TX' hTD' hpush'
   ext v
@@ -158,8 +156,16 @@ theorem theorem_1_1_resolved_v7 (hn : 2 ≤ n) (hdD : Weil.Effective D)
   exact (hpush.action v w hw heq).trans
     ((PL.unique_of_integration cover hTD hTD' w hw).trans (hpush'.action v w hw heq).symm)
 
-/-- In the higher-dimensional case the standard ANNS resolution input
-can be used directly. -/
+/-- Compatibility with the earlier statement allowing resolution data. -/
+theorem theorem_1_1_resolved_v7 (hn : 2 ≤ n) (hdD : Weil.Effective D)
+    (hk : IsCompact (Lecture.supportOf A D)) (hy : IsConnected (Lecture.supportOf A D))
+    (hi : Lecture.supportOf A D ⊆ Ω) (hc : IsConnected (Ω : Set X))
+    (hkΩ : IsCompact (closure (Ω : Set X))) (he : (closure (Ω : Set X))ᶜ.Nonempty)
+    (_resolve : 3 ≤ n → PL.SingularResolution (n-1)) :
+    ResolvedConclusion p D Ω hn hdD hc :=
+  theorem_1_1_direct_v7 p D Ω hn hdD hk hy hi hc hkΩ he
+
+/-- Compatibility with the earlier statement for the ANNS resolution input. -/
 theorem theorem_1_1_of_anns_resolution (hn : 3 ≤ n) (hdD : Weil.Effective D)
     (hk : IsCompact (Lecture.supportOf A D)) (hy : IsConnected (Lecture.supportOf A D))
     (hi : Lecture.supportOf A D ⊆ Ω) (hc : IsConnected (Ω : Set X))

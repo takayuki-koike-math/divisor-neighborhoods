@@ -390,7 +390,7 @@ variable {n : ℕ} {X : Type} [TopologicalSpace X] [MeasurableSpace X]
     {L : DivisorNeighborhoods.Flat.LineCocycle (E := H n) W}
     {e : Equations Y L} {i : I}
 
-/-- The remaining input to the local divisor integral, for a Borel volume. -/
+/-- Optional smooth models for comparing (2.8) with integration upstairs. -/
 def Frame.Sources (F : Frame e i) : Prop :=
   ∀ P : Weil.Component F.patch.R,
     (Lelong.div F.patch.h F.f F.regular).val P ≠ 0 → Nonempty (Source F.patch.R P.val)

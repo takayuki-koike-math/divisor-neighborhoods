@@ -31,8 +31,8 @@ variable {I : Type} {U : I → Set Ω} {Y : Set Ω}
 
 local notation "hΩ" => (OnOpen.pure n Ω)
 
-/-- The Poincaré estimate of Lemma 2.1 follows by zero extension. Only
-singular components in dimension n ≥ 3 need integration sources in (2.8).
+/-- The Poincaré estimate of Lemma 2.1 follows by zero extension.
+The direct Poincaré–Lelong formula gives (2.8) in every dimension here.
 For Lemma 2.3 we use only local smooth extensions at the frontier of each sublevel.
 The zero boundary value follows from membership in the Dirichlet graph. -/
 theorem theorem_1_1_of_frontier_smoothness {kX : Kahler.Background (H n) X}
@@ -77,7 +77,6 @@ theorem theorem_1_1_of_frontier_smoothness {kX : Kahler.Background (H n) X}
     a.val = R.field μ ⟨g.curvature cover,Tensor.curvature_mem cover g⟩ ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω hΩ (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : 3 ≤ n → ∀ i, (PL.frame hΩ e i).SingularSources,
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame hΩ e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
@@ -127,9 +126,7 @@ theorem theorem_1_1_of_frontier_smoothness {kX : Kahler.Background (H n) X}
   intro Q T
   obtain ⟨m,hforms,g,K,a,R₀,hK,hY,hg,ha,hR₀,hdR,hT,hs⟩ := h
   refine ⟨m,hforms,g,K,a,R₀,hK,hY,hg,ha,hR₀,hdR,hT,?_⟩
-  intro hdiv
   obtain ⟨TD,hTD,ht,hfinal⟩ := hs
-    (fun i => (PL.frame hΩ e i).sources_of_dimension hn (fun h => hdiv h i))
   refine ⟨TD,hTD,ht,fun hb => hfinal ?_⟩
   let : μ.IsOpenPosMeasure := PL.Patch.positive_volume kX G.cover G.domain hkX
     (by simpa using hd) G.volume
