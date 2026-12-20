@@ -2,9 +2,11 @@
 
 A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory* by Takayuki Koike and Masakazu Takakura.
 
-The [manifold proofs](Bridges/README.md) cover steps in §§2–4. The most complete result is [`VersionSeven.theorem_1_3_1_of_retraction_v7`](Bridges/FlatExtensionV7.lean). It treats a nonzero effective divisor with compact connected support in a Kähler neighborhood. The support may be singular and multiplicities are allowed.
+The [manifold proofs](Bridges/README.md) cover steps in §§2–4. [Theorem 1.3(1) and Corollary 4.3](Bridges/Compact/FlatCompactV7.lean) treat a nonzero effective divisor with compact connected support in a Kähler neighborhood. The support may be singular and multiplicities are allowed.
 
-From the chosen unitary flat structure on $[D]|_Y$ and the continuous retraction supplied by the deformation retraction in v7, [the flat extension](Bridges/FlatExtensionV7.lean), its identification on $Y$ and the initial generating section are constructed in Lean. The existence of the retraction is assumed. Under the rank and growth hypotheses on the punctured neighborhood the section fails to lift as a generator at some positive order. The same construction applies to Corollary 4.3 under its infinite-type hypothesis.
+From the chosen unitary flat structure on $[D]|_Y$, ANNS II.3.117 gives a flat extension on a neighborhood. Lean constructs its identification on $Y$ and the initial generating section. Under the rank and growth hypotheses the section fails to lift as a generator at some positive order. Corollary 4.3 uses the same construction under its infinite-type hypothesis.
+
+The [compact-support construction](Bridges/README.md#extension-from-compactness) uses four ANNS modules submitted for inclusion in ANNS. It needs no retraction. The [version using the retraction cited in v7](Bridges/FlatExtensionV7.lean) and the [fixed-extension proof](Bridges/ProofV7Statement.lean) remain reproducible with the published dependencies alone.
 
 1. [Lemma 4.1](Bridges/OpenCriterion.lean) restricts a lift to the required thickening of the divisor, glues the metric, and obtains both curvature estimates for that metric.
 2. [Lemma 4.2](Bridges/Lemma42.lean) uses the strict inequality $\mu>b+1$ and the cutoff integral estimates. [Equation (4.17)](Bridges/Equation417.lean) separates equality of the limits from vanishing by (4.7).
