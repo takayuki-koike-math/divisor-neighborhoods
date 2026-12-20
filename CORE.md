@@ -20,12 +20,12 @@ Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below 
 
 ## Guide to the arguments
 
-| Version 7 | Lean entry point | What the proof establishes |
+| Manuscript | Lean entry point | What the proof establishes |
 | --- | --- | --- |
 | §2, (2.2)–(2.7) | [Trace](DivisorNeighborhoods/Trace.lean) · `weak_dirichlet`, `hessian_subsequence`, `DirichletExhaustion.toSmooth` | The diagonal wedge identity, Riesz representation, strong convergence of the solutions and traces, weak subsequence extraction for Hessians and identification by test pairings. |
 | Theorem 1.1, (2.9)–(2.11) | [Trace](DivisorNeighborhoods/Trace.lean) · `intersection_of_dirichlet_exhaustions` | Cancellation of partition errors, the energy identity, nonpositivity of the intersection number and equality exactly when an allowed correction cancels the curvature. |
 | Theorem 1.1, last step | [Levels](DivisorNeighborhoods/Levels.lean) · `regular_level_basis` | A connected neighborhood basis with compact frontier in small selected levels of a continuous radius. |
-| Theorem 1.2 | [Gamma](DivisorNeighborhoods/Gamma.lean) · `iterate_ne_id_germ`, `lemma_3_1`, `dense_gamma_parameters_v7` | Nonperiodicity of the quadratic germ, the open dense tube conditions, Baire selection on the circle and the three properties for a dense set of parameters in the given family. |
+| Theorem 1.2 | [Gamma](DivisorNeighborhoods/Gamma.lean) · `iterate_ne_id_germ`, `lemma_3_1` | Nonperiodicity of the quadratic germ, the open dense tube conditions, Baire selection on the circle and the three properties for a dense set of parameters in the given family. |
 | §3, connected boundary | [Collar](DivisorNeighborhoods/Collar.lean) · `connected_high_levels`, `compact_high_levels` | Connectedness of the circle bundle. `Gamma.UedaChart.hasBasis` identifies high superlevels with disk neighborhoods and their frontiers with the full levels inside the given normal neighborhood. |
 | §4, (4.1), (4.6) | [Cutoff](DivisorNeighborhoods/Cutoff.lean), [Ideals](DivisorNeighborhoods/Ideals.lean), [Frames](DivisorNeighborhoods/Frames.lean) | Construction of the smooth convex truncation, both inclusions of ideal powers and restriction of compatible lifted units with prescribed reduction. |
 | (4.10)–(4.15) | [Forms](DivisorNeighborhoods/Forms.lean) · `Calculus.band_identity`, [Transfer](DivisorNeighborhoods/Transfer.lean) · `Level.toBandData` | Signs in the two cutoff rules, cancellation by alternation, transfer of $dd^c$ by Stokes and the three signed integral identities. |

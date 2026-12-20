@@ -1,6 +1,8 @@
 # 因子の近傍と上田理論の Lean 形式化
 
-Takayuki Koike・Masakazu Takakuraによる *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory* の第7稿に対応する補助資料です。数学的な主張と証明は原稿を参照してください。
+Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*, preprint.
+
+このリポジトリは上記論文の Lean 4 による補助資料です。数学的な主張と証明は論文を参照してください。
 
 [English](README.md) · [節ごとの証明案内](Bridges/README.md) · [検査手順](README.md#reproducing-the-checks)
 
@@ -10,7 +12,7 @@ Takayuki Koike・Masakazu Takakuraによる *Pseudoconvexity and Pseudoconcavity
 
 ### 定理1.1　局所擬凸な近傍と交点数
 
-[最終定理](Bridges/TraceGTProofV7.lean) の `Trace.theorem_1_1_v7_complete` は、原稿の幾何学的仮定から $q_\omega(D)\leq 0$ と等号成立条件を示します。等号の場合には、平坦計量に関する標準切断の対数のカレント等式と、滑らかな Levi 平坦境界をもつ近傍基も得ます。
+[定理1.1 の証明](Bridges/TraceGTProofV7.lean) は、原稿の幾何学的仮定から $q_\omega(D)\leq 0$ と等号成立条件を示します。等号の場合には、平坦計量に関する標準切断の対数のカレント等式と、滑らかな Levi 平坦境界をもつ近傍基も得ます。
 
 - [次数の同定](Bridges/TraceDegreeIdentificationV7.lean) と [計量独立性](Bridges/TraceDegreeAmbientV7.lean) により、序論の定義と式 (2.9) がつながります。[曲面の場合](Bridges/TraceGTSurfaceV7.lean) は整数の自己交点数についても結論を得ます。
 - [式 (2.8)](Bridges/README.md#integration-over-singular-components-in-28) では ANNS III.2.99 の直接版 Poincaré–Lelong 公式を使い、特異点解消を仮定せずに特異な既約成分を扱います。
@@ -32,7 +34,7 @@ Takayuki Koike・Masakazu Takakuraによる *Pseudoconvexity and Pseudoconcavity
 
 ### 定理1.3 (2)　上田型と増大度の下限
 
-[上田型と最初の延長障害の同定](Bridges/CurveIntrinsicV7.lean)、横断座標と $r_Y$ の比較、無限型で下限を取る集合が空になることは証明に含まれます。一般の滑らかな曲線の正の有限型 $\ell$ に対し、[`UedaGrowthAtType`](Bridges/CurveGrowthV7.lean) の二つの入力が残ります。
+[上田型と最初の延長障害の同定](Bridges/CurveIntrinsicV7.lean)、横断座標と $r_Y$ の比較、無限型で下限を取る集合が空になることは証明に含まれます。一般の滑らかな曲線の正の有限型 $\ell$ に対し、[`UedaGrowthAtType`](Bridges/CurveIntrinsicV7.lean#L320) の二つの入力が残ります。
 
 1. 各 $a>\ell$ に対して、曲線全体の穴あき近傍で滑らかかつ強多重劣調和で、局所的に $|w|^{-a}$ と同程度に増大する関数が存在すること。
 2. $0<c<\ell$ で $o(|w|^{-c})$ の滑らかな多重劣調和関数は、少なくとも一点の穴あき近傍で定数になること。
