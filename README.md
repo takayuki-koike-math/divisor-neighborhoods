@@ -1,61 +1,86 @@
 # Divisor neighborhoods and Ueda theory
 
-A partial Lean 4 formalization following version 7 of *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory* by Takayuki Koike and Masakazu Takakura.
+Supplementary Lean 4 code for Takayuki Koike and Masakazu Takakura’s *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*. The formalization follows **version 7** of the manuscript. The paper is the primary reference for the mathematical statements and proofs.
 
-The [manifold proofs](Bridges/README.md) cover steps in §§2–4. For Theorem 1.1 see [the proof from the hypotheses of v7](Bridges/TraceGTProofV7.lean). For Theorem 1.3(1) see [`VersionSeven.theorem_1_3_1_of_retraction_v7`](Bridges/FlatExtensionV7.lean). It treats a nonzero effective divisor with compact connected support in a Kähler neighborhood. The support may be singular and multiplicities are allowed.
+[日本語の案内](FORMALIZATION_INDEX_JA.md) · [Proofs by section](Bridges/README.md) · [Mathematical inputs](#mathematical-inputs) · [Reproducing the checks](#reproducing-the-checks)
 
-From the chosen unitary flat structure on $[D]|_Y$ and the continuous retraction supplied by the deformation retraction in v7, [the flat extension](Bridges/FlatExtensionV7.lean), its identification on $Y$ and the initial generating section are constructed in Lean. The existence of the retraction is assumed. Under the rank and growth hypotheses on the punctured neighborhood the section fails to lift as a generator at some positive order. The same construction applies to Corollary 4.3 under its infinite-type hypothesis.
+## From the manuscript to the code
 
-1. [Lemma 4.1](Bridges/OpenCriterion.lean) restricts a lift to the required thickening of the divisor, glues the metric, and obtains both curvature estimates for that metric.
-2. [Lemma 4.2](Bridges/Lemma42.lean) uses the strict inequality $\mu>b+1$ and the cutoff integral estimates. [Equation (4.17)](Bridges/Equation417.lean) separates equality of the limits from vanishing by (4.7).
-3. [Theorem 1.3(1)](Bridges/ProofV7Statement.lean) rules out infinite type by the rank contradiction. [Corollary 4.3](Bridges/OpenCriterion.lean) treats the high regular levels.
+The paper asks what the boundary geometry of neighborhoods and the growth of plurisubharmonic functions tell us about a compact divisor. The table links to the manifold statements on `main`. All declaration names are relative to `DivisorNeighborhoods`.
 
-The [coefficient calculation](Bridges/LectureMatrix.lean) and [equation (2.2)](Bridges/LectureIdentity.lean) use the exterior algebra from ANNS. The separate **mathlib-only core** below proves parts of §§2–4 with geometric inputs recorded in the types. The paper as a whole remains partially formalized.
+| Manuscript | Statement | Lean declaration |
+| --- | --- | --- |
+| Theorem 1.1 | A relatively compact locally pseudoconvex domain containing the support gives $q_\omega(D)\leq 0$. Equality characterizes unitary flatness on the domain and yields a neighborhood basis with smooth Levi-flat boundary. | [`Trace.theorem_1_1_v7_complete`](Bridges/TraceGTProofV7.lean) · [surface case](Bridges/TraceGTSurfaceV7.lean) |
+| Theorem 1.2 | One elliptic curve of class $(\gamma)$ has normal degree zero, a basis with connected strongly pseudoconcave boundaries and the upper bound for continuous functions plurisubharmonic off the curve. | [`Gamma.theorem_1_2_of_orders`](Bridges/GammaOrdersV7.lean) **Conditional on family and analytic inputs** |
+| Theorem 1.3(1) | A smooth plurisubharmonic function blowing up along the divisor, with Levi rank at least two and the stated growth bound, forces a failure to lift the generator at some finite order. | [`VersionSeven.theorem_1_3_1_v7`](Bridges/ProofV7Statement.lean) |
+| Theorem 1.3(2) | For a smooth reduced curve on a surface, the Ueda type equals the infimum of the admissible growth exponents, with empty infimum $+\infty$. | [`VersionSeven.theorem_1_3_2_on_curve_v7`](Bridges/CurveIntrinsicV7.lean) **Uses two finite-type results** |
+| Corollary 4.3 | In infinite type the Levi rank is at most one near the support. Sufficiently high regular levels are nonempty, compact, smooth and Levi-flat. | [`VersionSeven.corollary_4_3_v7`](Bridges/OpenCriterion.lean) |
 
-## Build and inspect
+## Mathematical inputs
 
-With Elan installed, run the following commands from the repository root.
+**Theorem 1.1.** The proof starts from the geometric hypotheses of v7. It identifies the [metric-independent degree](Bridges/TraceDegreeIdentificationV7.lean) with the pairing in (2.9) and proves the current identity for the logarithm of the canonical section in the flat case. The [direct Poincaré–Lelong formula](Bridges/README.md#integration-over-singular-components-in-28) from ANNS III.2.99 handles singular components without a resolution hypothesis. The [boundary regularity argument](Bridges/README.md#boundary-regularity-in-lemma-23) proves the case of Gilbarg–Trudinger 8.13 used in Lemma 2.3. On surfaces the [intersection calculation](Bridges/TraceSurfaceProofV7.lean) identifies the degree with the integer $D\cdot D$.
+
+**Theorem 1.2.** The [proof on the suspension family](Bridges/README.md#theorem-12) constructs transverse systems of every order at nontorsion parameters and uses Lemma 3.1 and Baire’s theorem. The statement on `main` still requires the topological gluing, tubes, prescribed holonomy, finite-type classification and potentials, the nonlinearizability implication and pointwise finiteness on the curve.
+
+**Theorem 1.3(1) and Corollary 4.3.** These proofs use the flat extension and initial generator fixed in v7. The support may be singular or reducible and the divisor may have multiplicities. Starting with the flat structure on the support alone, the [construction on `main`](Bridges/FlatExtensionV7.lean) takes a continuous neighborhood retraction as input. The corollary assumes infinite type for the chosen comparison and generator.
+
+**Theorem 1.3(2).** The [order comparison](Bridges/CurveIntrinsicV7.lean) relates transverse equations to the first failed lift. The proof handles infinite type using part (1). At positive finite type $\ell$, [`UedaGrowthAtType`](Bridges/CurveGrowthV7.lean) supplies existence of a strictly plurisubharmonic potential for each exponent above $\ell$ and constancy for sufficiently slow plurisubharmonic growth below $\ell$.
+
+**Work awaiting ANNS integration.** [PR #23](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) constructs the flat extension directly from compactness. The series [#24](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/24) through [#31](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/31) proves all three assertions of Theorem 1.2 for [one example](https://github.com/takayuki-koike-math/divisor-neighborhoods/blob/140051db70332b90cdef101ce01ac6f9d575a23f/Bridges/Normalized/CycleExample.lean). These proofs use development versions of the dependencies and are outside the build below.
+
+## Reproducing the checks
+
+The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold theorems in the table** use a separate build with [ANNS v0.69.0](https://github.com/takayuki-koike-math/anns-lean/tree/9147a582240eb48faed7cfb335d9bfc80b8b978f), including Oka, and [Ueda-type linearization for singular curves](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc). The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+
+Use Linux or WSL, Git, Elan and Python 3.10 or later. From the repository root, point the following command at the two checkouts linked above. Use an unused destination outside all three trees. [Preparation](Bridges/prepare.py) verifies the imported sources against [their hashes](Bridges/sources.json) before staging a copy. See the [dependency table and build instructions](Bridges/README.md#reproduce-the-optional-build).
 
 ```sh
+python3 Bridges/prepare.py \
+  --anns /sources/anns-lean \
+  --ueda /sources/ueda-type-linearization-for-singular-curves \
+  --dest "$HOME/v7-verification"
+cd "$HOME/v7-verification"
 lake exe cache get
-lake build
+lake build DivisorNeighborhoods Bridges.Audit
 lake env lean Audit.lean
+lake env lean Bridges/Audit.lean
 ```
 
-The project pins Lean and mathlib to `v4.37.0-rc1`. The [manifest](lake-manifest.json) records the dependency revisions. [Audit.lean](Audit.lean) displays ten theorem statements, prints the axiom dependencies of 38 declarations and checks three examples. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis appears in the statement of a theorem, so reading the types is essential even when the axiom check is clean.
+To inspect the statements in the prepared workspace, save this as `Inspect.lean` and run `lake env lean Inspect.lean`.
 
-Import `DivisorNeighborhoods` for the mathlib-only core. All declarations below live under that namespace.
+```lean
+import Bridges.TraceGTProofV7
+import Bridges.GammaOrdersV7
+import Bridges.ProofV7Statement
+import Bridges.CurveIntrinsicV7
+import Bridges.OpenCriterion
 
-## Guide to the arguments
+open DivisorNeighborhoods
 
-| Version 7 | Lean entry point | What the proof establishes |
-| --- | --- | --- |
-| §2, (2.2)–(2.7) | [Trace](DivisorNeighborhoods/Trace.lean) · `weak_dirichlet`, `hessian_subsequence`, `DirichletExhaustion.toSmooth` | The diagonal wedge identity, Riesz representation, strong convergence of the solutions and traces, weak subsequence extraction for Hessians and identification by test pairings. |
-| Theorem 1.1, (2.9)–(2.11) | [Trace](DivisorNeighborhoods/Trace.lean) · `intersection_of_dirichlet_exhaustions` | Cancellation of partition errors, the energy identity, nonpositivity of the intersection number and equality exactly when an allowed correction cancels the curvature. |
-| Theorem 1.1, last step | [Levels](DivisorNeighborhoods/Levels.lean) · `regular_level_basis` | A connected neighborhood basis with compact frontier in small selected levels of a continuous radius. |
-| Theorem 1.2 | [Gamma](DivisorNeighborhoods/Gamma.lean) · `iterate_ne_id_germ`, `lemma_3_1`, `dense_gamma_parameters_v7` | Nonperiodicity of the quadratic germ, the open dense tube conditions, Baire selection on the circle and the three properties for a dense set of parameters in the given family. |
-| §3, connected boundary | [Collar](DivisorNeighborhoods/Collar.lean) · `connected_high_levels`, `compact_high_levels` | Connectedness of the circle bundle. `Gamma.UedaChart.hasBasis` identifies high superlevels with disk neighborhoods and their frontiers with the full levels inside the given normal neighborhood. |
-| §4, (4.1), (4.6) | [Cutoff](DivisorNeighborhoods/Cutoff.lean), [Ideals](DivisorNeighborhoods/Ideals.lean), [Frames](DivisorNeighborhoods/Frames.lean) | Construction of the smooth convex truncation, both inclusions of ideal powers and restriction of compatible lifted units with prescribed reduction. |
-| (4.10)–(4.15) | [Forms](DivisorNeighborhoods/Forms.lean) · `Calculus.band_identity`, [Transfer](DivisorNeighborhoods/Transfer.lean) · `Level.toBandData` | Signs in the two cutoff rules, cancellation by alternation, transfer of $dd^c$ by Stokes and the three signed integral identities. |
-| Lemma 4.2, (4.7)–(4.17) | [MassIntegrals](DivisorNeighborhoods/MassIntegrals.lean), [Mass](DivisorNeighborhoods/Mass.lean) | Uniform integral bounds from pointwise bounds on moving bands, exponential decay and monotone convergence. `regular_tendsto` gives the common limit. `regular_zero` uses the mass estimate to prove vanishing. |
-| Theorem 1.3(1), Corollary 4.3 | [Growth](DivisorNeighborhoods/Growth.lean) · `finite_type`, `rank_bound`, `tangential_zero` | Mass zero forces ambient rank at most one. A separate boundary Stokes identity and a positive trace factor force all tangential eigenvalues to vanish. |
-| Theorem 1.3(2) | [Order](DivisorNeighborhoods/Order.lean), [Obstruction](DivisorNeighborhoods/Obstruction.lean) · `coverType_eq_infimum` | Transfer across comparable distances, the intermediate exponent argument, and the infimum formula for the first failed extension, including the empty set in infinite type. |
+#check Trace.theorem_1_1_v7_complete
+#check Gamma.theorem_1_2_of_orders
+#check VersionSeven.theorem_1_3_1_v7
+#check VersionSeven.theorem_1_3_2_on_curve_v7
+#check VersionSeven.corollary_4_3_v7
+```
 
-## What remains conditional
+The [core audit](Audit.lean) and [manifold audit](Bridges/Audit.lean) inspect theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. An assumption passed as a theorem argument appears in the type. It can be present even when the axiom check passes.
 
-**Theorem 1.1.** [`Trace.theorem_1_1_v7_complete`](Bridges/TraceGTProofV7.lean) proves the degree inequality, the equality criterion and the conclusions about the canonical section and Levi-flat neighborhoods. It starts with the effective Weil divisor in [the direct proof](Bridges/TraceResolutionProofV7.lean). It applies the direct Poincaré–Lelong formula of ANNS III.2.99 in (2.8). The [integral over each component](Bridges/README.md#integration-over-singular-components-in-28) is taken on its regular part, with the multiplicity of the local equation. This constructs the current in all dimensions $n\geq 2$ without assuming resolution of singularities.
+## Manuscript and verification
 
-The local-equation version [`Trace.theorem_1_1_degree_v7`](Bridges/TraceDegreeProofV7.lean) gives the conclusions for every smooth Hermitian metric on $[D]$ over $X$. It proves [metric independence](Bridges/TraceDegreeAmbientV7.lean) and [identifies the degree](Bridges/TraceDegreeIdentificationV7.lean) from the introduction with the pairing on $\Omega$ in (2.9). The [proof on the domain](Bridges/TracePoincareProofV7.lean) uses the connectedness of $X$ and constructs its [Kähler volume](Bridges/TraceAmbientAtlasV7.lean) and [divergence operator](Bridges/TraceDivergenceV7.lean). [Lemma 2.1](Bridges/TraceDirichletLemmaV7.lean) proves existence and uniqueness in the Dirichlet graph and interior regularity for smooth loads. Its [Poincaré estimate](Bridges/TracePoincareV7.lean) follows from zero extension. For the smooth sublevels in Lemma 2.3, the proof derives [zero boundary values](Bridges/TraceZeroTraceV7.lean) and uses [boundary Stokes](Bridges/TraceBoundaryIntegralV7.lean). The [boundary regularity proof](Bridges/README.md#boundary-regularity-in-lemma-23) establishes the smooth extension used in Lemma 2.3 (Gilbarg–Trudinger, Theorem 8.13).
+OpenAI Codex generated Lean code and documentation from the manuscript with guidance from Takayuki Koike. Lean checks the formal statements. Their correspondence with the paper remains a matter for mathematical review.
 
-On surfaces [`Trace.theorem_1_1_surface_v7`](Bridges/TraceSurfaceProofV7.lean) identifies $q_\omega(D)$ with the integer $D\cdot D$ of [ANNS III.2.144](Bridges/README.md#self-intersection-on-a-surface). [`Trace.theorem_1_1_surface_v7_complete`](Bridges/TraceGTSurfaceV7.lean) gives the sign and equality criterion for this integer.
+The following SHA-256 digests identify the copies used for this formalization.
 
-**Theorem 1.2.** The [suspension charts](Bridges/GammaGluingV7.lean) give a complex threefold, a holomorphic submersion and a smooth divisor identified with the product over the parameter. On its fibers the proof constructs [retractions and excludes class $(\beta)$](Bridges/GammaFlatV7.lean). It proves [infinite type for a parameter of infinite order](Bridges/GammaOrdersV7.lean) from the transverse changes. Topological gluing, tube data, the holonomy along the specified loops, finite-type inputs and parts of the classification remain open.
+| Version 7 | SHA-256 |
+| --- | --- |
+| Manuscript PDF | `d3f36f03b854e62f1848f4b7eb7361e2a433477d67130c167fef18fa7cbea99e` |
+| TeX source | `6257feb9b25a064cedfb42a527e6c77a125d166d20b0f04e2d65920fcc79a1fa` |
 
-**Theorem 1.3(2).** The [order comparison](Bridges/CurveIntrinsicV7.lean) identifies the type defined by transverse equations with the first failed lift of the fixed generator. The unitary frames of the restricted divisor line in v7 can also be [obtained from normal frames](Bridges/CurveNormalV7.lean) using the conormal sheaf. The [growth argument](Bridges/CurveGrowthV7.lean) still takes the Kähler neighborhood, unitary flatness and the two cited analytic results of Ueda at positive finite type as inputs.
+## Funding
 
-The [optional build](Bridges/README.md#reproduce-the-optional-build) uses [ANNS v0.69.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.69.0), including I.8.40, III.2.99, curve normalization and the Oka sources.
+The paper acknowledges JSPS Grant-in-Aid for Scientific Research (C) 23K03119 for Takayuki Koike and JST SPRING, Japan, Grant Number JPMJSP2156 for Masakazu Takakura.
 
----
+## License
 
-Version reference · SHA-256 of the v7 TeX source  
-`6257feb9b25a064cedfb42a527e6c77a125d166d20b0f04e2d65920fcc79a1fa`
+The original Lean and Python source files in this repository are licensed under the [Apache License, Version 2.0](LICENSE). External dependencies retain their respective licenses.
