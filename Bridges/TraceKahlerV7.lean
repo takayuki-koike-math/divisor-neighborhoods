@@ -160,6 +160,9 @@ theorem theorem_1_1_of_kahler (hn : 2 ≤ n)
     (∀ g : Reference L, ∀ K : Set Ω, IsCompact K → (∀ x ∉ K, g.curvature cover x = 0) →
       ∃ (hg : g.curvature cover ∈ J) (a : E), M.into a = d ⟨g.curvature cover,hg⟩) →
     ∃ m : Kahler.Model C (id : Ω → Ω) ν κ.toBackground (LinearEquiv.refl ℂ (H n)),
+    (∀ v : ((N.frames C).pair C).forms,
+      ∃ w : m.B, (∀ x, m.ev x w = v.val x) ∧
+        ∀ x, m.ev x (m.D.d w) = (((N.frames C).pair C).calculus.d v).val x) ∧
     ∃ (g : Reference L) (K : Set Ω) (a : E) (R₀ : m.B),
     IsCompact K ∧ Y ⊆ interior K ∧ (∀ x ∉ K, g.radius cover e x ^ 2 = 1 ∧ g.curvature cover x = 0) ∧
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
@@ -217,7 +220,7 @@ theorem theorem_1_1_of_kahler (hn : 2 ≤ n)
     change part (r+1) v u / part (r+1) (Kahler.vol (κ.toBackground.frame b x)) u = 0
     rw [hz]
     exact zero_div _
-  refine ⟨m,g,K,a,R₀,hK,hY,hout,⟨hg,ha⟩,hR,hclosed,hs,htop,
+  refine ⟨m,fun v => ⟨v,fun _ => rfl,fun _ => rfl⟩,g,K,a,R₀,hK,hY,hout,⟨hg,ha⟩,hR,hclosed,hs,htop,
     fun v => ((N.frames C).pair C).d_spec v,fun v => ((N.frames C).pair C).c_spec v,?_⟩
   intro TD t pl err hδ localData
   have hb : ∀ᵐ x ∂μ, x ∉ Ω → T ((2 * Real.pi) • a) x = 0 := by

@@ -206,6 +206,9 @@ theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
     (∀ g : Reference L, ∀ K : Set Ω, IsCompact K → (∀ x ∉ K, g.curvature cover x = 0) →
       ∃ (hg : g.curvature cover ∈ J) (a : E), M.into a = d ⟨g.curvature cover,hg⟩) →
     ∃ m : Kahler.Model C (id : Ω → Ω) ν κ.toBackground (LinearEquiv.refl ℂ (H n)),
+    (∀ v : ((N.frames C).pair C).forms,
+      ∃ w : m.B, (∀ x, m.ev x w = v.val x) ∧
+        ∀ x, m.ev x (m.D.d w) = (((N.frames C).pair C).calculus.d v).val x) ∧
     ∃ (g : Reference L) (K : Set Ω) (a : E) (R₀ : m.B),
     IsCompact K ∧ Y ⊆ interior K ∧ (∀ x ∉ K, g.radius cover e x ^ 2 = 1 ∧ g.curvature cover x = 0) ∧
     (∃ hg : g.curvature cover ∈ J, M.into a = d ⟨g.curvature cover,hg⟩) ∧
@@ -254,12 +257,12 @@ theorem theorem_1_1_of_local_pseudoconvexity (hn : 2 ≤ n)
   intro ν
   let : IsFiniteMeasure ν := finite_volume μ Ω hkΩ
   intro L e κ N hd hv pair lift
-  obtain ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,hdegree,hder,hconj,htop⟩ :=
+  obtain ⟨m,hforms,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,hdegree,hder,hconj,htop⟩ :=
     theorem_1_1_of_kahler (Energy := fun j => ↥(localGradients F.grad (O j)))
       μ Ω h F.grad M C hn hpc hc hkΩ he
       ((LocalEllipticCharts.regularity μ Ω h F (LocalOperatorCharts.elliptic μ Ω h mX hr)).global μ Ω h) hk hy cover J d
       hinj hT hw w j₀ ht e κ N hd hv pair lift
-  refine ⟨m,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
+  refine ⟨m,hforms,g,K,a,R₀,hK,hY,hout,hg,hR,hclosed,hs,?_⟩
   intro hdiv
   let : BorelSpace Ω := LocalOperatorCharts.borel μ Ω h hr
   have hdim : 2 * n = r+1 := by simpa only [Fintype.card_fin] using hd
