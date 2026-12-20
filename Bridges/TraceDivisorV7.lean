@@ -1,15 +1,16 @@
 module
 
 public import Bridges.TracePoincareLelongV7
+public import ANNS.ChapterIII.DirectLelongPoincare
 
 /-!
 # The divisor action in (2.8)
 
-Use the ANNS atlas and structure sheaf on the trivializing opens.
-For each component of nonzero multiplicity we still require an integration
-source as in ANNS III.2.99. We also require the smooth horizontal test
-decomposition of the top coefficient of dd^c. The overlap compatibility
-of the resulting actions follows from the smooth weight calculation.
+On each trivializing open the local equation is a section of the ANNS
+structure sheaf. The direct formula of ANNS III.2.99 constructs the
+current of its principal divisor by integration on the regular loci
+of the components. We evaluate it on the horizontal tests for the top
+coefficient of dd^c. The smooth weight calculation gives agreement on overlaps.
 The choice of extension to forms without compact support is immaterial
 for the compact tests in Section 2.
 -/
@@ -76,12 +77,9 @@ variable [ChartedSpace (H n) X] {k : Kahler.Background (H n) X}
     {L : DivisorNeighborhoods.Flat.LineCocycle (E := H n) U} {e : Equations Y L}
     {i : I} (F : Frame e i)
 
-/-- The remaining inputs are a decomposition of smooth tests and ANNS
-integration sources only for components with nonzero multiplicity. -/
+/-- The horizontal decomposition of smooth tests in the given frame. -/
 structure LocalData where
   display : Display m F.patch
-  sources : ∀ P : Weil.Component F.patch.R,
-    (Lelong.div F.patch.h F.f F.regular).val P ≠ 0 → Nonempty (Source F.patch.R P.val)
 
 variable {m F} {TD : m.B →+ ℝ}
 
@@ -92,7 +90,7 @@ def LocalData.identify (D : LocalData m F)
       TD v = ∫ x, Real.log (‖e.w i x‖ ^ 2) * m.coeff (m.D.ddc v) x ∂ν) :
     IntegrationData m TD F := by
   let P := F.patch
-  have ht := (Lelong.of_sources P.h P.a P.C P.K F.f F.regular D.sources).exists
+  have ht := (Lelong.theorem_2_99_direct P.h P.a P.C P.K F.f F.regular).exists
   let T := ht.choose
   have hT := ht.choose_spec.divisor
   refine ⟨D.display,T,hT,?_⟩
@@ -110,14 +108,9 @@ def LocalData.identify (D : LocalData m F)
       filter_upwards [D.display.top v hc (F.range.symm ▸ hs)] with x hx
       rw [hx,Finset.mul_sum]
 
-/-- The component sources are already contained in the ANNS definition
-of a divisor integral. -/
+/-- Recover the test decomposition used to evaluate the current. -/
 def IntegrationData.localData (D : IntegrationData m TD F) : LocalData m F where
   display := D.display
-  sources P hp := by
-    obtain ⟨_,h,_⟩ := D.divisor
-    obtain ⟨s,_⟩ := (h.integral P hp).formula
-    exact ⟨s⟩
 
 variable [IsManifold 𝓘(ℂ,H n) ∞ X]
 

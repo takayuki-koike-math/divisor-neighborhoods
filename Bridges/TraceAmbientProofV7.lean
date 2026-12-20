@@ -83,7 +83,6 @@ theorem theorem_1_1_of_ambient_volume (hn : 2 ≤ n)
     a.val = R.field μ ⟨g.curvature cover,Tensor.curvature_mem cover g⟩ ∧
     (∀ x, m.ev x R₀ = put (g.curvature cover x)) ∧ m.D.d R₀ = 0 ∧
     SmoothRepresentative μ Ω h (T a) (curvatureTrace κ.toBackground (g.curvature cover)) ∧
-    ∀ _hdiv : ∀ i, (PL.frame h e i).Sources,
     ∃ TD : m.B →+ ℝ, (∀ i, Nonempty (PL.IntegrationData m TD (PL.frame h e i))) ∧
     (∃ t : m.B →+ ℝ, (∀ z, t z = ∫ x, metricLog cover e g x * m.coeff z x ∂ν) ∧
       ∀ v, IsCompact (m.rep.support v) →
@@ -120,8 +119,7 @@ theorem theorem_1_1_of_ambient_volume (hn : 2 ≤ n)
   intro Q T
   obtain ⟨m,hforms,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,hdist⟩ := htop
   refine ⟨m,hforms,g,K,a,R₀,hK,hY,hout,ha,hcurv,hclosed,hs,?_⟩
-  intro hdiv
-  obtain ⟨TD,hact,heq,hfinal⟩ := hdist hdiv
+  obtain ⟨TD,hact,heq,hfinal⟩ := hdist
   exact ⟨TD,hact,heq,hfinal fun j l => Tensor.level_charts NX CX hkX hdX hvX (P j) l⟩
 
 end DivisorNeighborhoods.Trace

@@ -113,8 +113,7 @@ theorem theorem_1_1_surface_v7 (hdD : Weil.Effective D.val)
   refine ⟨κ,hω,F,s,P,?_⟩
   intro Q T
   obtain ⟨m,g,K,a,R₀,hK,hZ,hg,hR₀,hcl,hT,hs⟩ := h
-  obtain ⟨TD,hTD,⟨t,_,ht⟩,TX,hpush,hclosed,hmetric,_,_,hfinal⟩ :=
-    hs (fun hn => False.elim ((by decide : ¬ 3 ≤ 2) hn))
+  obtain ⟨TD,hTD,⟨t,_,ht⟩,TX,hpush,hclosed,hmetric,_,_,hfinal⟩ := hs
   have hq := Surface.qOmega_selfIntersection p D W G.cover hne hi G.domain hkX hd
     G.volume m hω g TD t R₀ hR₀ hcl ht TX hpush hclosed
   refine ⟨m,g,K,a,R₀,hK,hZ,fun x hx => (hg x hx).2,hR₀,hcl,hT,TD,hTD,TX,hpush,hclosed,hmetric,hq,?_⟩

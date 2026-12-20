@@ -292,17 +292,15 @@ variable {I : Type} {W : I → Set X} {Y : Set X}
     {L : DivisorNeighborhoods.Flat.LineCocycle (E := H n) W}
     {e : Equations Y L} {i : I} (F : Frame e i)
 
-/-- Local inputs for the current, independent of any test form. -/
+/-- The metric and volume in each chart of the trivializing open. -/
 structure MetricData (k : Kahler.Background (H n) X) (ν : Measure X) where
   chart : ∀ q, MetricChart k ν F.patch q
-  sources : ∀ P : Weil.Component F.patch.R,
-    (Lelong.div F.patch.h F.f F.regular).val P ≠ 0 → Nonempty (Source F.patch.R P.val)
 
 variable {F}
 
 include hd hc in
 theorem MetricData.forms (hp : F.patch.Compatible) (D : MetricData F k ν) :
     Nonempty (FormData m F) := by
-  exact ⟨⟨fun q => Classical.choice (MetricChart.forms m N hd hc hp (D.chart q)),D.sources⟩⟩
+  exact ⟨⟨fun q => Classical.choice (MetricChart.forms m N hd hc hp (D.chart q))⟩⟩
 
 end DivisorNeighborhoods.Trace.PL

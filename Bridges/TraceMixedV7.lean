@@ -359,23 +359,14 @@ variable {I : Type} {W : I → Set X} {Y : Set X}
     {L : DivisorNeighborhoods.Flat.LineCocycle (E := H n) W}
     {e : Equations Y L} {i : I} (m) (F : Frame e i)
 
-/-- Chart coefficients and the geometric input of ANNS III.2.99. -/
+/-- Mixed derivatives of chart coefficients for the tests in (2.8). -/
 structure TestData where
   coordinates : MixedCoordinates m F.patch
-  sources : ∀ P : Weil.Component F.patch.R,
-    (Lelong.div F.patch.h F.f F.regular).val P ≠ 0 → Nonempty (Source F.patch.R P.val)
 
 variable {m F}
 
 def TestData.localData (d : TestData m F) : LocalData m F :=
-  ⟨d.coordinates.display.some,d.sources⟩
-
-/-- As in ANNS III.2.96–99, resolution supplies all the needed sources
-if it is available. The general desingularization theorem remains an
-external input. -/
-def TestData.of_resolution (d : MixedCoordinates m F.patch)
-    (resolution : Resolution.DesingularizationInput) : TestData m F :=
-  ⟨d,fun P _ => source_of_resolution resolution (example_2_31_i F.patch.h) P.property.1⟩
+  ⟨d.coordinates.display.some⟩
 
 end Frame
 end DivisorNeighborhoods.Trace.PL

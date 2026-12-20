@@ -30,8 +30,8 @@ theorem sources_of_surface (hn : n = 2) : F.Sources := by
   intro P _
   exact DivisorCurrent.small_sources F.patch.h F.patch.a hn.le P
 
-/-- Only a singular component of a divisor in dimension at least three
-can still require an input to the ANNS formula. -/
+/-- For the comparison with integration upstairs, normalization handles
+curves and the identity handles smooth components. -/
 theorem sources_of_dimension (hn : 2 ≤ n) (hs : 3 ≤ n → F.SingularSources) : F.Sources := by
   rcases hn.eq_or_lt with h | h
   · exact F.sources_of_surface h.symm

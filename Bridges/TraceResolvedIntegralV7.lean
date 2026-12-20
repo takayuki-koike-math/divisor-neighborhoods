@@ -1,6 +1,7 @@
 module
 
 public import Bridges.TraceResolutionV7
+public import ANNS.ChapterIII.DirectDivisorIntegration
 
 /-!
 # The component integrals in the current of (2.8)
@@ -38,20 +39,29 @@ abbrev ComponentMaps :=
 def componentMaps (hn : 2 ≤ n) (resolve : 3 ≤ n → SingularResolution (n-1)) :
     F.ComponentMaps := fun P hp => (F.sources_of_resolution hn resolve P hp).some
 
-/-- The same current computes the absolutely convergent integral in (172)
-on the regular part for every choice of resolution of this component. -/
-theorem component_integral (hn : 2 ≤ n) (resolve : 3 ≤ n → SingularResolution (n-1))
-    (P : Weil.Component F.patch.R) (hp : (D).val P ≠ 0) :
+/-- ANNS III.2.96 constructs the current on the regular part. If one
+also has a smooth modification, it computes this same current. -/
+theorem component_integral (P : Weil.Component F.patch.R) :
     ∃! T : StrongDual ℂ Tests,
       IsIntegral F.patch.h F.patch.a F.patch.C F.patch.K P.val (n-1) T ∧
       ∀ s : Source F.patch.R P.val,
         s.Computes F.patch.h F.patch.a (s.pure (prime_dimension F.patch.h F.patch.a P).2)
           F.patch.C F.patch.K T := by
-  obtain ⟨T,hT,hu⟩ := of_source F.patch.h F.patch.a F.patch.C F.patch.K
-    (F.componentMaps hn resolve P hp) P.property.1 (prime_dimension F.patch.h F.patch.a P).2
-    (Nat.sub_le n 1)
+  obtain ⟨T,hT,hu⟩ := theorem_2_96_direct F.patch.h F.patch.a F.patch.C F.patch.K
+    P.property.1 (prime_dimension F.patch.h F.patch.a P).2 (Nat.sub_le n 1)
   refine ⟨T,⟨hT,fun s => ?_⟩,fun S hS => hu S hS.1⟩
   exact (formula_172_iff _ _ _ _ s _ P.property.1 (Nat.sub_le n 1)).mpr hT
+
+/-- Evaluate the local current on the regular parts, with precisely the
+multiplicities of the equation and the components meeting this test. -/
+theorem divisor_eq_regular_sum {T : StrongDual ℂ Tests}
+    (hT : IsDivisorIntegral F.patch.h F.patch.a F.patch.C F.patch.K D T) (f : Tests) :
+    T f = ∑ P ∈ (Weil.on_compact D
+        (carrier F.patch.h F.patch.a F.patch.C F.patch.K f).isCompact).toFinset,
+      ((D).val P : ℂ) * RegularIntegration.integral F.patch.h F.patch.a F.patch.C F.patch.K
+        P.property.1 (prime_dimension F.patch.h F.patch.a P).2 f :=
+  (RegularIntegration.isDivisorIntegral_iff_formula.mp hT) f _
+    (carrier F.patch.h F.patch.a F.patch.C F.patch.K f).isCompact (Subset.refl _)
 
 /-- Finite sum over the components of nonzero multiplicity meeting
 the support of f. Each summand is evaluated upstairs. -/
@@ -77,10 +87,8 @@ theorem divisor_eq_sum {T : StrongDual ℂ Tests}
 
 theorem resolvedSum_independent (π π' : F.ComponentMaps) (f : Tests) :
     F.resolvedSum π f = F.resolvedSum π' f := by
-  obtain ⟨G,hG⟩ := active_of F.patch.h F.patch.a F.patch.C F.patch.K D
-    (fun P hp => ⟨π P hp⟩)
-  exact (F.divisor_eq_sum hG.isDivisorIntegral π f).symm.trans
-    (F.divisor_eq_sum hG.isDivisorIntegral π' f)
+  obtain ⟨_,hT,_⟩ := remark_2_98_direct F.patch.h F.patch.a F.patch.C F.patch.K D
+  exact (F.divisor_eq_sum hT π f).symm.trans (F.divisor_eq_sum hT π' f)
 
 end Frame
 
@@ -98,8 +106,18 @@ theorem IntegrationData.unique_current (H : IntegrationData m TD F)
     (H' : IntegrationData m TD' F) : H.T = H'.T :=
   H.divisor.unique H'.divisor
 
-/-- The compact tests used in (2.8) are evaluated by the finite sums
-above, with the multiplicities of the principal Weil divisor. -/
+/-- The action in (2.8) on a compactly supported form, expressed entirely
+in terms of regular-locus integrals on the components of the local divisor. -/
+theorem IntegrationData.action_regular (H : IntegrationData m TD F)
+    (v : m.B) (hc : IsCompact (m.rep.support v)) (hs : m.rep.support v ⊆ U i) :
+    TD v = ∑ a, (∑ P ∈ (Weil.on_compact D
+        (carrier F.patch.h F.patch.a F.patch.C F.patch.K (H.display.row v a).test).isCompact).toFinset,
+      ((D).val P : ℂ) * RegularIntegration.integral F.patch.h F.patch.a F.patch.C F.patch.K
+        P.property.1 (prime_dimension F.patch.h F.patch.a P).2 (H.display.row v a).test).re := by
+  rw [H.action v hc hs]
+  exact Finset.sum_congr rfl fun _ _ => congrArg Complex.re (F.divisor_eq_regular_sum H.divisor _)
+
+/-- Optional comparison with the sum computed on smooth modifications. -/
 theorem IntegrationData.action_components (H : IntegrationData m TD F)
     (π : F.ComponentMaps) (v : m.B) (hc : IsCompact (m.rep.support v))
     (hs : m.rep.support v ⊆ U i) :
