@@ -6,6 +6,9 @@ The smaller build uses the ANNS development snapshot `two-1`. The
 ordinary build and [base verification](../README.md) are unchanged.
 The extension results of Section 4 are independent of this directory.
 
+For the final statements, see [the selected example](#uniform-closed-tubes-and-the-selected-example).
+The earlier steps below list their own intermediate hypotheses.
+
 ## What is proved
 
 In [Expression](Expression.lean), `Gamma.expression_at_of_normalized`
@@ -212,7 +215,61 @@ fibers over the unit circle. The latter theorem also retains the
 Koike–Ogawa implication for (3). The parametrized gluing and its
 period labels have been discharged in both statements.
 
-### Reproducing the marked verification
+## Uniform closed tubes and the selected example
+
+The namespace `DivisorNeighborhoods.Gamma.Family.Tubes` specializes
+[FamilyApplication](FamilyApplication.lean) to the embedded closed
+disc bundles constructed here. See [GammaExample](GammaExample.lean).
+
+* `lemma_3_1_and_density` gives the open dense sets of §3 and the
+  dense set of parameters used to choose the example.
+* `first_two` has no hypotheses. It gives a connected noncompact
+  complex surface with a smooth elliptic curve, vanishing integral
+  normal Chern class, infinite type, no flat neighborhood and the
+  relatively compact domains of (2), including connectedness and
+  strict pseudoconcavity of the boundary.
+* `theorem_1_2` records exactly where (3) uses the finiteness
+  consequence of Koike–Ogawa 1.5 on that example. The passage to a
+  uniform upper bound near the curve uses compactness and continuity.
+
+### Choosing the tubes in lines 862–871
+
+The disc coordinate below only selects the outer boundary. The
+function $ρ$ in the proof of Lemma 3.1 is still the rescaled squared
+norm of the canonical section, as in v7.
+
+In the strip coordinates $(a,λ,w)$ take a smooth cutoff $t=χ(\operatorname{Im}a)$
+equal to zero below height $1/4$ and one above $3/4$. Set
+
+$
+u=(1+(|λ|-1)t)\left(w+\frac{t}{λ}w^2\right).
+$
+
+At the lower seam $u=w$. At the upper seam
+$u=(|λ|/λ) f_λ(w)$. Hence $|u|$ agrees across the identification.
+[DiskBlend](DiskBlend.lean) proves this on the annulus.
+[DiskRoot](DiskRoot.lean) and [DiskSmooth](DiskSmooth.lean) give the
+inverse on $|u|≤1/32$ by the square root branch at one, jointly smooth
+in all variables up to the boundary. The construction is smooth in
+the base variables and makes no holomorphic linearization assumption.
+
+[DiskRadius](DiskRadius.lean) descends $32|u|$ to the quotient.
+[DiskSeam](DiskSeam.lean) shows that every point of radius at most one
+has a representative in each applicable strip chart.
+[DiskCoordinates](DiskCoordinates.lean) proves the inverse laws.
+[DiskAtlas](DiskAtlas.lean) and [ClosedFamily](ClosedFamily.lean) give
+the local trivializations over $E × \mathrm U(1)$ and the embedding.
+[DiskInteriors](DiskInteriors.lean) proves compactness of the outer
+boundaries, disjointness from the divisor and the common open
+restriction used for every fiber.
+
+[TubeNormal](TubeNormal.lean) pulls back the derivative cocycle by the
+biholomorphic identification of pairs. ANNS IV.7 `Data.normal_chern`
+and II.3 `ContinuousAtlas.pull_chern` give vanishing on the curve in
+the chosen tube. This uses two more modules of the same pinned ANNS
+archive, `NormalGauge` and `NormalChern`.
+
+## Reproducing the marked verification
 
 Use the same base checkouts as below and these two separate ANNS research
 inputs. They are not bundled here.
@@ -241,6 +298,8 @@ lake build Bridges.Normalized.MarkedAudit
 lake env lean Bridges/Normalized/MarkedAudit.lean
 lake build Bridges.Normalized.FamilyAudit
 lake env lean Bridges/Normalized/FamilyAudit.lean
+lake build Bridges.Normalized.TubeAudit
+lake env lean Bridges/Normalized/TubeAudit.lean
 ```
 
 [MarkedAudit](MarkedAudit.lean) displays the ANNS inputs, the period
@@ -248,6 +307,8 @@ condition and the conclusions. It checks the axiom dependencies of
 41 declarations. [FamilyAudit](FamilyAudit.lean) checks the 113 new
 public declarations of the family construction and the three existing
 coordinate lemmas now shared with [LiftChart](LiftChart.lean).
+[TubeAudit](TubeAudit.lean) checks the 100 declarations for the closed
+tubes, Chern class and selected example.
 
 ## Reproducing the smaller verification
 
