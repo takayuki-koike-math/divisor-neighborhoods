@@ -1,12 +1,13 @@
-# Lemma 3.1 and Theorem 1.2 with the ANNS Chapter V potential
+# Lemma 3.1 and Theorem 1.2
 
-These proofs use the smooth curve and potential definitions of [ANNS v0.72.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.72.0).
-[Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
+[CycleExample](CycleExample.lean) proves the [three assertions of Theorem 1.2](#all-three-assertions-of-theorem-12) for **one pair**. [GammaExample](GammaExample.lean) gives the open dense sets in Lemma 3.1. The proof uses [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) for smooth curves, the [marked suspension](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/docs/SUSPENSION.md) and the normalized potential. [Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
 
-## What is proved
+The [paper](https://arxiv.org/abs/2612.26812) invokes Koike–Ogawa, Theorem 1.5, for (3). The final Lean proof makes a choice within the same Baire intersection to give a direct proof for the selected example. [KOExample](KOExample.lean) records a separate conditional argument using Pérez-Marco. See [verification](#verification) for the audit of each step.
+
+## From the normalized potential to Lemma 3.1
 
 In [Expression](Expression.lean), `Gamma.expression_at_of_normalized`
-gives the local formula in lines 912–919 of the paper for the supplied function
+gives the local formula in the proof of Lemma 3.1 for the supplied function
 and exponent. The two inputs on the **same** real function are
 
 * `ANNS.ChapterV.NormalizedAt C ℓ Φ`, including the equation, a smooth
@@ -26,20 +27,13 @@ For the coordinate identification $e$, the ANNS value on $ev$ equals
 $\pi$ times the paper's `thetaEntry` on $v$. Thus the sign in the
 punctured neighborhood follows from `Strong`.
 
-[Application](Application.lean) uses the finite subcover and tubular
-normalization already proved for the paper. The main declarations are in
-`DivisorNeighborhoods.Gamma`.
-
-* `NormalizedPotential.finiteTypeData` supplies the level set and boundary
-  data for Lemma 3.1.
-* `lemma_3_1_of_normalized` proves that each $G_j$ is open and dense and
-  contains all roots of unity, given the tube family, transport, elliptic
-  retractions, the finite type criterion and the finite type inputs.
-* `theorem_1_2_of_normalized` uses `theorem_1_2_of_orders`. It retains the
-  suspension and tube family, the finite type criterion, the smooth normal
-  tube, the normalized potential for finite type, and the Koike–Ogawa
-  inputs on non-linearizability and plurisubharmonic functions.
-  The local chart expression `UedaExpressions` is now a conclusion.
+[Application](Application.lean) combines a finite subcover with the
+normalization of the tubular radius. In `DivisorNeighborhoods.Gamma`,
+`NormalizedPotential.finiteTypeData` gives the level sets and the boundary
+estimates. `lemma_3_1_of_normalized` then uses a family of tubes and the
+transport between fibers to obtain the open dense sets $G_j$ containing
+all roots of unity. [UedaPotential](UedaPotential.lean) supplies the
+two properties of the same function from ANNS V.4.6.
 
 ## Comparing the two definitions of Ueda type
 
@@ -76,24 +70,15 @@ The same comparison with a fixed first-order system uses the ANNS results
 `System.attains_iff` and `System.infinite_iff` from `ANNSUeda.GaugeSystem`.
 
 [SuspensionType](SuspensionType.lean) gives `lemma_3_1_of_anns` and
-`theorem_1_2_of_anns`. The latter obtains the comparison on every fiber
-before using the remaining hypotheses. It expresses class gamma by
-`InfiniteType` and the absence of a flat neighborhood. In the finite
-case the ANNS construction still has to supply `Strong` and
-`NormalizedAt C m Φ` for the same function at the actual type $m$.
-The other geometric and Koike–Ogawa inputs listed above remain.
+`theorem_1_2_of_anns`, which apply this comparison on each fiber.
 
 ## Tubular coordinates in Lemma 3.1
 
-[SuspensionTube](SuspensionTube.lean) proves
-`theorem_1_2_with_tube`. For the given suspension and family it proves
-`∀ z, LocalLineTube (T.curve z)` **before** the finite type and potential
-hypotheses. The previous theorem took this as an input on finite-type
-fibers. In the separate `lemma_3_1_with_tube`, finite type $m$ already
-supplies order one, since $m ≥ 1$.
-
-The construction supplies the coordinates used in the passage from the
-normal quadratic term to the connected level set in the paper, lines 920–922.
+[SuspensionTube](SuspensionTube.lean) proves `theorem_1_2_with_tube`.
+It constructs `LocalLineTube` on each fiber, using order one.
+These coordinates let us pass from the normal quadratic term to the
+connected level set in Lemma 3.1. The uniform family of closed tubes
+used to compare different parameters is constructed [below](#uniform-closed-tubes-and-the-selected-example).
 
 * [TubeBase](TubeBase.lean) uses the projection and section of the
   suspension to give the curve its charts. [NormalBundle](NormalBundle.lean)
@@ -114,19 +99,249 @@ normal quadratic term to the connected level set in the paper, lines 920–922.
   smoothness in signed radius and unit normal, including at radius zero.
   [TubeChart](TubeChart.lean) assembles the data of `LineTube`.
 
-This step constructs the local chart on each surface. The family
-`FamilyTube` and its embedding `TubeMap` into the threefold are still
-inputs. The finite type criterion, the potential with both ANNS properties,
-and the two remaining Koike–Ogawa inputs also remain external.
+## The marked suspension and the potential in §3
+
+ANNS IV.7 constructs a suspension for a fixed germ. First compare one
+fiber with that surface, keeping track of the two generators. The
+following section constructs the threefold and the marking.
+
+* [UedaPotential](UedaPotential.lean) applies
+  `ANNS.ChapterV.theorem_4_6_normalized` directly to the given fiber.
+  Its hypotheses are verified using the retraction, compactness,
+  [connectedness](FlatSystem.lean) and finite type. The proof works
+  before a choice of period labels.
+* [MarkedModel](MarkedModel.lean) specializes ANNS IV.7 to $\tau=i$
+  and $f_\lambda(w)=\lambda w+w^2$. In the additive presentation the
+  two oriented generators have holonomy $\mathrm{id}$ and $f_\lambda$.
+  The normal power criterion agrees with `TorsionNormal`. At a root of
+  unity, each positive iterate has degree greater than one. This gives
+  the nonidentity condition in `Data.finite_type_of_iterate`.
+* The three possibilities in `SuspensionChange` do not determine which
+  period acts nontrivially. [StripMarking](StripMarking.lean) records this
+  gluing information in `PeriodMarking D`. In the lifted elliptic
+  coordinate a real displacement preserves the transverse coordinate.
+  If one lift is a period $i$ above another, its transverse coordinate
+  maps to the lower one by $f_\lambda$. This is the orientation of the
+  ANNS relation. The marked patches cover the zero section.
+* [LiftChart](LiftChart.lean) restricts a threefold chart to the actual
+  fiber and proves holomorphicity in both directions. The
+  [square periods](SquarePeriods.lean) and [projection of the center](CenterProjection.lean)
+  give the required bijection on the curves. [SheetGlue](SheetGlue.lean)
+  constructs the neighborhood isomorphism. No common invariant disk
+  for the iterates of the polynomial is used.
+* [ChartPull](ChartPull.lean) transports ideal powers and exact unitary
+  equations by a local biholomorphism. [MarkedType](MarkedType.lean)
+  identifies the finite type on the actual fiber and proves the
+  implication needed at the end of §3. A linearizing coordinate would
+  give exact unitary changes of defining functions by ANNS
+  `Data.exact_linear`, hence a flat neighborhood.
+
+[MarkedMotion](MarkedMotion.lean) constructs the metric and transport from
+a family of tubes. [MarkedBasis](MarkedBasis.lean) uses these to prove
+the open dense conditions of Lemma 3.1. In
+[MarkedApplication](MarkedApplication.lean), `theorem_1_2_of_marking`
+reduces (3) to finiteness on the curve.
+
+## Construction of the threefold in §3
+
+[FamilyApplication](FamilyApplication.lean) supplies both
+`SuspensionCharts` and `PeriodMarking` in the proof of Theorem 1.2.
+In the namespace `DivisorNeighborhoods.Gamma.Family` the following
+declarations take **no gluing or tube assumptions**.
+
+* [JointQuadratic](JointQuadratic.lean) uses $3/4 < |λ| < 5/4$ and
+  $|w| < 1/4$. The transverse polynomial $λw+w^2$ is injective and
+  noncritical on this common disc. Completing the square proves joint
+  openness. [FamilyGerm](FamilyGerm.lean) makes the disc the exact
+  domain of an ANNS `Germ` at every parameter.
+* [FamilyWindow](FamilyWindow.lean) proves that saturation of an open
+  set is open, including at the seam that requires an inverse branch.
+  We impose no invariance of the disc under the polynomial.
+  [FamilyQuotient](FamilyQuotient.lean) uses `Data.related_trans`
+  on the slices. The open quotient and closed relation give a
+  Hausdorff, second-countable, σ-compact total space.
+* [FamilyLift](FamilyLift.lean) and [FamilyCoordinates](FamilyCoordinates.lean)
+  lift the elliptic coordinate through the chosen representative.
+  [PeriodChange](PeriodChange.lean) selects the change of sheet by the
+  displacement of the lifts. [FamilyCharts](FamilyCharts.lean) constructs
+  `charts` and `marking`. The descent proof gives the complex
+  threefold, the holomorphic submersion onto the annulus and the product
+  divisor, summarized by `threefold`.
+* [FamilySlice](FamilySlice.lean) identifies the **whole** topological
+  fiber with the ANNS IV.7 quotient on the common disc.
+  [FamilyFiber](FamilyFiber.lean) proves `fiber_biholo` for the complex
+  structure induced from the threefold, including the correspondence
+  of the curves. [FamilyProjection](FamilyProjection.lean) constructs
+  the retraction onto the elliptic curve and local holomorphic sections
+  through all points. The ANNS generator returns are the identity and
+  $w ↦ λw+w^2$.
+
+`Family.first_two` and `Family.theorem_1_2` apply the construction to
+a family of closed disc bundles embedded in the threefold. Its
+interiors must be the intersections of one open set with the
+fibers over the unit circle.
+
+## Uniform closed tubes and the selected example
+
+The namespace `DivisorNeighborhoods.Gamma.Family.Tubes` specializes
+[FamilyApplication](FamilyApplication.lean) to the embedded closed
+disc bundles constructed here. See [GammaExample](GammaExample.lean).
+
+* `lemma_3_1_and_density` gives the open dense sets of §3 and the
+  dense set of parameters used to choose the example.
+* `first_two` has no hypotheses. It gives a connected noncompact
+  complex surface with a smooth elliptic curve, vanishing integral
+  normal Chern class, infinite type, no flat neighborhood and the
+  relatively compact domains of (2), including connectedness and
+  strict pseudoconcavity of the boundary.
+* `theorem_1_2` records exactly where (3) uses the finiteness
+  consequence of Koike–Ogawa 1.5 on that example. The passage to a
+  uniform upper bound near the curve uses compactness and continuity.
+
+### Choosing the tubes over the unit circle
+
+The disc coordinate below selects the outer boundary. The function
+$\rho$ in Lemma 3.1 is the rescaled squared norm of the canonical section.
+
+In the strip coordinates $(a,\lambda,w)$ take a smooth cutoff $t=\chi(\operatorname{Im}a)$
+equal to zero below height $1/4$ and one above $3/4$. Set
+
+$$
+u=(1+(|\lambda|-1)t)\left(w+\frac{t}{\lambda}w^2\right).
+$$
+
+At the lower seam $u=w$. At the upper seam
+$u=(|\lambda|/\lambda) f_\lambda(w)$. Hence $|u|$ agrees across the identification.
+[DiskBlend](DiskBlend.lean) proves this on the annulus.
+[DiskRoot](DiskRoot.lean) and [DiskSmooth](DiskSmooth.lean) give the
+inverse on $|u|\leq 1/32$ by the square root branch at one, jointly smooth
+in all variables up to the boundary. The construction is smooth in
+the base variables and makes no holomorphic linearization assumption.
+
+[DiskRadius](DiskRadius.lean) descends $32|u|$ to the quotient.
+[DiskSeam](DiskSeam.lean) shows that every point of radius at most one
+has a representative in each applicable strip chart.
+[DiskCoordinates](DiskCoordinates.lean) proves the inverse laws.
+[DiskAtlas](DiskAtlas.lean) and [ClosedFamily](ClosedFamily.lean) give
+the local trivializations over $E\times\mathrm U(1)$ and the embedding.
+[DiskInteriors](DiskInteriors.lean) proves compactness of the outer
+boundaries, disjointness from the divisor and the common open
+restriction used for every fiber.
+
+[TubeNormal](TubeNormal.lean) pulls back the derivative cocycle by the
+biholomorphic identification of pairs. ANNS IV.7 `Data.normal_chern`
+and II.3 `ContinuousAtlas.pull_chern` give vanishing on the curve in
+the chosen tube.
+
+## Conditional proof of finiteness in Theorem 1.2(3)
+
+The conditional proof in [KOExample](KOExample.lean) gives `Tubes.theorem_1_2_from_dynamics`.
+It uses the **same** parameter, surface, curve and tube as (1) and (2).
+For the non-linearizable germ with irrational multiplier chosen in §3,
+this proof of (3) uses [`PerezMarco`](Recurrence.lean). This
+one-variable statement contains no hypothesis on a function on the surface.
+
+In every disk about zero there is a nontrivial compact set $K$ invariant
+under $f_\lambda(w)=\lambda w+w^2$, with $0\in\partial K$. The input
+asks for a dense two-sided orbit on the boundary and for arbitrarily late
+returns of each boundary point to each of its neighborhoods. These are
+the parts of [Koike–Ogawa](https://arxiv.org/abs/1808.10219), Theorem
+1.4(i),(iii),(iv) and the recurrence cited in §5 as [P3, Corollaire 1],
+used here. They are explicit hypotheses. The proof specializes §5 to
+the two generators of the suspension in §3. The first generator already
+has identity holonomy.
+
+* [Invariance](Invariance.lean) and [Recurrence](Recurrence.lean) give
+  bijectivity on the boundary and a nonzero starting point with dense
+  forward orbit. [HedgehogOrbit](HedgehogOrbit.lean) finds a finite orbit
+  segment with both ends bounded away from zero and an intermediate
+  iterate arbitrarily close to zero.
+* [StripPull](StripPull.lean) derives the [disc tests](StripTest.lean)
+  from the original psh hypothesis and the ANNS suspension charts.
+  [StripBounds](StripBounds.lean) uses the fundamental square to choose
+  the radius and the bounds on the two end circles.
+* [StripIndices](StripIndices.lean) and [LeafCylinder](LeafCylinder.lean)
+  check that adjacent lifts agree across the seams. The [periodic
+  maximum principle](CylinderMaximum.lean) then bounds the intermediate
+  value. Continuity rules out $+\infty$ over the origin.
+* [PuncturedDisc](PuncturedDisc.lean) and [Propagate](Propagate.lean)
+  give the transverse circle estimate and show that the locus of
+  finite values on the zero section is both open and closed.
+  [CurveFiniteness](CurveFiniteness.lean) proves
+  `koike_ogawa_finite` for the marked pair. Compactness gives the
+  bound on a neighborhood. Only this consequence of Theorem 1.5 is used.
+
+## All three assertions of Theorem 1.2
+
+The entry point is [CycleExample](CycleExample.lean),
+`DivisorNeighborhoods.Gamma.Family.Tubes.theorem_1_2_v7`. It gives one
+connected noncompact surface and one smooth elliptic curve satisfying
+(1), (2) and (3) without additional hypotheses. The imports of this
+statement do not include `KOExample`, `Recurrence` or `HedgehogOrbit`.
+
+The proof makes a more specific choice inside the Baire intersection
+of §3. The existence statement requires a single parameter with all
+three properties.
+
+1. [CycleChoice](CycleChoice.lean) and [SmallCycles](SmallCycles.lean)
+   keep all the open conditions $G_j$ in the paper. Following
+   [Ueda, §5, no. 4](https://doi.org/10.1215/kjm/1250521670), for each
+   $e=1/(j+1)$ also require some $m>0$ with
+   $|\lambda^m-1|<(e/2^m)^{2^m-1}$. Each condition is open and contains
+   every root of unity. The product of the roots of
+   $(f_\lambda^m(w)-w)/w$ gives a nonzero periodic orbit inside the
+   disk of radius $e$ for a non-root parameter.
+2. In the same choice, omit the countably many algebraic parameters.
+   [TranscendentalCycle](TranscendentalCycle.lean) checks that the
+   multiplier $d$ at a nonzero periodic point cannot have modulus one.
+   A field embedding sends $\lambda$ to $100\lambda$ and therefore
+   $\overline{\lambda}=1/\lambda$ to $1/(100\lambda)$. The two
+   transported nonzero cycles are expanding by direct estimates.
+   This contradicts the transported equality $d\overline d=1$.
+   Only polynomial identities are transported.
+3. Use the compact leaf argument of
+   [Koike, Forum Math., Remark 3.4](https://doi.org/10.1515/forum-2018-0228)
+   in the actual suspension of §3. The first generator is the identity.
+   [CyclePair](CyclePair.lean) uses the analytic inverse from ANNS to
+   reverse the second generator in the attracting case.
+   [CycleTrap](CycleTrap.lean) keeps one half-orbit in a compact annulus.
+   In the expanding direction, [CycleExit](CycleExit.lean) uses Cauchy's
+   estimate to obtain nearby points leaving a fixed disk.
+4. [CycleSegments](CycleSegments.lean) keeps the evaluation point fixed
+   while extending the cylinder in the contracting direction.
+   [AffineCylinder](AffineCylinder.lean) and [AffineLeaf](AffineLeaf.lean)
+   compare the two boundary bounds by a harmonic affine function of the
+   height. In [CycleBound](CycleBound.lean) the contribution of the
+   cycle-dependent bound tends to zero. The fixed outer bound contradicts
+   blow-up over the origin in [ForumFiniteness](ForumFiniteness.lean).
+   The transverse disc and compactness arguments above finish (3).
+
+This use of Remark 3.4 proves the needed estimate directly in degree
+two. It does not assume a general theorem on the number of nonrepelling
+cycles. The general Pérez-Marco results remain separate from this proof.
 
 ## Verification
 
 Follow the [manifold build instructions](../README.md#reproduce-the-optional-build).
-The same [preparation script](../prepare.py) and [source hashes](../sources.json)
-cover this directory. In the prepared workspace, the following commands build
-the proofs and display the types and axiom dependencies of the [62 audited declarations](Audit.lean).
+The [preparation script](../prepare.py) verifies the ANNS v0.73.0 imports
+against [the same source hashes](../sources.json) as the other sections.
+In the prepared workspace, build and inspect the following six audits.
+
+| File | What to inspect |
+| --- | --- |
+| [Audit](Audit.lean) | Normalized potential, Ueda type and tubular coordinates on a fixed fiber |
+| [MarkedAudit](MarkedAudit.lean) | Period labels, holonomy and finite type |
+| [FamilyAudit](FamilyAudit.lean) | Joint gluing and identification of the fibers |
+| [TubeAudit](TubeAudit.lean) | Closed tubes, normal Chern class and the example in (1) and (2) |
+| [KOAudit](KOAudit.lean) | The dynamical hypothesis in the conditional proof of (3) |
+| [CycleAudit](CycleAudit.lean) | Small cycles and the existence theorem for (1)–(3) |
 
 ```sh
-lake build Bridges.Normalized.Audit
-lake env lean Bridges/Normalized/Audit.lean
+lake build Bridges.Normalized.Audit Bridges.Normalized.MarkedAudit \
+  Bridges.Normalized.FamilyAudit Bridges.Normalized.TubeAudit \
+  Bridges.Normalized.KOAudit Bridges.Normalized.CycleAudit
+for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit
+do
+  lake env lean "Bridges/Normalized/$name.lean" || exit 1
+done
 ```
