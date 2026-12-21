@@ -21,9 +21,9 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 ### 定理1.2　クラス $(\gamma)$ の例
 
-[定理1.2 の存在証明](Bridges/Normalized/CycleExample.lean) は、連結な非コンパクト複素曲面と滑らかな楕円曲線の一組を構成し、三項を同時に証明します。[補題3.1 と例の構成](Bridges/Normalized/README.md) では、懸垂の族を貼り合わせ、単位円上で一様な管状近傍を取り、ANNS IV.7 と V.4.6 を使います。
+[定理1.2 の存在証明](Bridges/Normalized/Theorem12.lean) は、連結な非コンパクト複素曲面と滑らかな楕円曲線の一組を構成し、三項を同時に証明します。[補題3.1 と例の構成](Bridges/Normalized/README.md) では、懸垂の族を貼り合わせ、単位円上で一様な管状近傍を取り、ANNS IV.7 と V.4.6 を使います。
 
-1. [横断座標で表した法束](Bridges/Normalized/TubeNormal.lean) の整数係数の第一 Chern 類が消滅するので、次数は零です。クラス $(\gamma)$ は、無限型であり、局所定義関数を局所定数のユニタリ遷移で貼れる近傍が存在しないという形で表します。
+1. [法束の次数](Bridges/Normalized/NormalDegree.lean) では、選んだ楕円曲線上で横断座標変換の微分を遷移関数として正則直線束を貼り、ANNS の次数が零であることを示します。[クラスの比較](Bridges/Normalized/GammaClass.lean) では、無限型であり、局所定義関数を局所定数のユニタリ遷移で貼れる近傍が存在しないことと、ANNS のクラス $(\gamma)$ の定義が同値であることを示します。
 2. 曲線の任意の開近傍の中に、曲線を含む相対コンパクト領域を取ります。その境界は滑らかで連結であり、全点で強擬凹です。
 3. 曲線上では $+\infty$ を許す連続関数が曲線の外で多重劣調和なら、曲線全体を含むある近傍で一様な実数上界を得ます。論文で小池・小川の定理1.5 を引用する箇所では、Baire の定理を適用する際に、論文と同じ開稠密集合の共通部分から[小周期をもつパラメータを選んで直接証明](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12)します。Pérez-Marco の結果を仮定する[別の証明](Bridges/Normalized/KOExample.lean)も収録しています。
 
@@ -46,6 +46,6 @@ $Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。�
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の六つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
+[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の七つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
 
 [多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。論文と Lean の定式化が一致するかどうかは数学的な確認を要します。
