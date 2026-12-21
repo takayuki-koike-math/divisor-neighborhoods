@@ -1,6 +1,6 @@
 # Lemma 3.1 and Theorem 1.2
 
-[Theorem12](Theorem12.lean) proves the [three assertions of Theorem 1.2](#all-three-assertions-of-theorem-12) for **one pair**. [GammaExample](GammaExample.lean) gives the open dense sets in Lemma 3.1. The proof uses [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) for smooth curves, the [marked suspension](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/docs/SUSPENSION.md) and the normalized potential. [Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
+[Theorem12](Theorem12.lean) proves the [three assertions of Theorem 1.2](#all-three-assertions-of-theorem-12) for **one pair**. [GammaExample](GammaExample.lean) gives the open dense sets in Lemma 3.1. The proof uses [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0) for smooth curves, the [marked suspension](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/docs/SUSPENSION.md) and the normalized potential. [Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
 
 The [paper](https://arxiv.org/abs/2612.26812) invokes Koike–Ogawa, Theorem 1.5, for (3). The final Lean proof makes a choice within the same Baire intersection to give a direct proof for the selected example. [KOExample](KOExample.lean) records a separate conditional argument using Pérez-Marco. See [verification](#verification) for the audit of each step.
 
@@ -392,7 +392,7 @@ function $\Phi:V\setminus C\to\mathbb R$ tends to $+\infty$ along $C$.
 ## Verification
 
 Follow the [manifold build instructions](../README.md#reproduce-the-optional-build).
-The [preparation script](../prepare.py) verifies the ANNS v0.73.0 imports
+The [preparation script](../prepare.py) verifies the ANNS v0.75.0 imports
 against [the same source hashes](../sources.json) as the other sections.
 In the prepared workspace, build and inspect the following eight audits.
 
