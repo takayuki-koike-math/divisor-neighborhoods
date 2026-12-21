@@ -35,7 +35,7 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 $Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。論文どおりユニタリ平坦延長と初期生成切断を固定する場合、[定理1.3 (1)](Bridges/ProofV7Statement.lean) と [系4.3](Bridges/OpenCriterion.lean) に追加の入力はありません。定理では、台に沿って発散する滑らかな多重劣調和関数が増大度の上界と Levi 階数 $\geq 2$ を満たすとき、ある正の次数で生成切断の延長が不可能になることを示します。系では同じ比較層と生成切断について無限型と仮定し、発散と増大度の条件の下で、台の近くでの Levi 階数 $\leq 1$ と、十分大きいすべての正則値に対応するレベル集合のコンパクト性と Levi 平坦性を示します。
 
-台上の平坦構造から始める[構成](Bridges/FlatExtensionV7.lean) は、近傍から台への連続レトラクションを入力に取ります。[PR #23](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) では ANNS II.3.117 に基づいてコンパクト性から直接延長を構成します。この部分は ANNS 側の関連モジュールの収録を待っています。
+[コンパクトな台からの構成](Bridges/Compact/FlatCompact.lean) では、近傍レトラクションを仮定せず、ANNS IV.6.4–5 の `ComparisonLine.closed_extension` を用います。近傍上の平坦束の局所枠を $Y$ に引き戻し、比較層に使う遷移係数との一致を被約な $Y$ 上の切断として示します。さらに ANNS III.2.130 により、制限したユニタリ平坦構造の類が最初に指定した類に一致します。制限同型から得た生成切断 $\tau_0$ を使い、`theorem_1_3_1_of_compact` と `corollary_4_3_of_compact` を導きます。
 
 ### 定理1.3 (2)　上田型と増大度の下限
 
@@ -50,6 +50,6 @@ $Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。�
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の帰結までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
+[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の帰結までを扱います。[平坦延長の検査](Bridges/Compact/Audit.lean) では延長の構成、局所枠の同定、定理1.3 (1) と系4.3 を確認できます。
 
 [多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。論文と Lean の定式化が一致するかどうかは数学的な確認を要します。
