@@ -27,6 +27,8 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 2. 曲線の任意の開近傍の中に、曲線を含む相対コンパクト領域を取ります。その境界は滑らかで連結であり、全点で強擬凹です。
 3. 曲線上では $+\infty$ を許す連続関数が曲線の外で多重劣調和なら、曲線全体を含むある近傍で一様な実数上界を得ます。論文で小池・小川の定理1.5 を引用する箇所では、Baire の定理を適用する際に、論文と同じ開稠密集合の共通部分から[小周期をもつパラメータを選んで直接証明](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12)します。Pérez-Marco の結果を仮定する[別の証明](Bridges/Normalized/KOExample.lean)も収録しています。
 
+[定理1.2 直後の二つの帰結](Bridges/Normalized/AfterTheorem12.lean) も同じ曲線について示します。§3 末尾のとおり、楕円曲線の局所座標 $a$ と横方向の二乗半径 $\rho$ から $i\partial\bar\partial(|a|^2+\rho)$ を作り、曲線の Kähler 近傍 $W$ を得ます。$W$ の中で曲線を含み、$W$ での閉包がコンパクトな開集合が局所擬凸なら、定理1.1 によって平坦な近傍が得られ、クラス $(\gamma)$ に矛盾します。開集合が連結でない場合は曲線を含む連結成分に適用します。
+
 ### 定理1.3 (1) と系4.3　延長の障害と Levi 平坦なレベル集合
 
 $Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。論文どおりユニタリ平坦延長と初期生成切断を固定する場合、[定理1.3 (1)](Bridges/ProofV7Statement.lean) と [系4.3](Bridges/OpenCriterion.lean) に追加の入力はありません。定理では、台に沿って発散する滑らかな多重劣調和関数が増大度の上界と Levi 階数 $\geq 2$ を満たすとき、ある正の次数で生成切断の延長が不可能になることを示します。系では同じ比較層と生成切断について無限型と仮定し、発散と増大度の条件の下で、台の近くでの Levi 階数 $\leq 1$ と、十分大きいすべての正則値に対応するレベル集合のコンパクト性と Levi 平坦性を示します。
@@ -46,6 +48,6 @@ $Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。�
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の七つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
+[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の二つの帰結までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
 
 [多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。論文と Lean の定式化が一致するかどうかは数学的な確認を要します。
