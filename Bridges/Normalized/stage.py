@@ -11,25 +11,11 @@ sys.path.insert(0, str(HERE.parent))
 import prepare
 
 
-# Keep the smaller two-1 verification independent of the suspension snapshot.
-MARKED = {
-    "CenterProjection", "ChartPull", "FlatSystem", "LiftChart", "MarkedModel",
-    "MarkedType", "SheetGlue", "SquarePeriods", "UedaPotential", "StripMarking",
-    "MarkedApplication", "MarkedMotion", "MarkedBasis", "MarkedAudit",
-}
-
-
-def modules(marked):
-    return [p for p in HERE.glob("*.lean") if marked or p.stem not in MARKED]
-
-
-def additional(anns, ueda, growth, cross=None):
+def additional(anns, ueda, growth):
     base = prepare.sources(anns, anns, anns, ueda)
     roots = {"ANNSUeda": growth, "ANNS": anns, "Oka": anns,
              **{lib: ueda / "LeanProjects" / lib for lib in prepare.UEDA_LIBS}}
-    if cross is not None:
-        roots["ANNSUedaBridge"] = growth
-    queue = [p.read_text(encoding="utf-8") for p in modules(cross is not None)]
+    queue = [p.read_text(encoding="utf-8") for p in HERE.glob("*.lean")]
     extra = {}
     while queue:
         for module in prepare.IMPORT.findall(queue.pop()):
@@ -37,13 +23,7 @@ def additional(anns, ueda, growth, cross=None):
             if lib not in roots or module in base or module in extra:
                 continue
             root = roots[lib].resolve()
-            rel = Path(*module.split(".")).with_suffix(".lean")
-            if lib == "ANNS" and cross is not None:
-                # Definitions present in the base have already been skipped.
-                # Use the bridge files before consulting the Chapter III snapshot.
-                choices = [growth, anns, growth / "inputs" / "delta", cross]
-                root = next((p.resolve() for p in choices if (p / rel).is_file()), root)
-            path = root / rel
+            path = root.joinpath(*module.split(".")).with_suffix(".lean")
             if not path.resolve().is_relative_to(root):
                 raise ValueError(f"Outside source root: {path}")
             extra[module] = path.read_text(encoding="utf-8-sig")
@@ -66,18 +46,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("anns", "ueda", "growth", "dest"):
         parser.add_argument("--" + name, required=True, type=Path)
-    parser.add_argument("--cross", type=Path,
-                        help="Chapter III cross-1 source root for annular-preview-1")
     args = parser.parse_args()
     dest = args.dest.resolve()
     if dest.is_relative_to(args.growth.resolve()):
         raise SystemExit("Choose a new destination outside the growth input.")
-    marked = args.cross is not None
-    if marked and dest.is_relative_to(args.cross.resolve()):
-        raise SystemExit("Choose a new destination outside the Chapter III input.")
-    extra = additional(args.anns, args.ueda, args.growth, args.cross)
-    manifest = "sources-marked.json" if marked else "sources.json"
-    if fingerprint(extra) != json.loads((HERE / manifest).read_text(encoding="utf-8")):
+    extra = additional(args.anns, args.ueda, args.growth)
+    if fingerprint(extra) != json.loads((HERE / "sources.json").read_text()):
         raise SystemExit("Additional dependency snapshot differs from the verified sources.")
     subprocess.run([sys.executable, "-B", str(HERE.parent / "prepare.py"),
                     "--anns", str(args.anns), "--ueda", str(args.ueda),
@@ -91,14 +65,11 @@ def main():
             f.write(value)
     out = dest / "Bridges" / HERE.name
     out.mkdir()
-    for p in modules(marked):
+    for p in HERE.glob("*.lean"):
         (out / p.name).write_bytes(p.read_bytes())
     with (dest / "lakefile.toml").open("a", encoding="utf-8") as f:
         f.write('\n[[lean_lib]]\nname = "ANNSUeda"\n')
-        if marked:
-            f.write('\n[[lean_lib]]\nname = "ANNSUedaBridge"\n')
-    target = "MarkedAudit" if marked else "Audit"
-    print(f"Also run lake build Bridges.Normalized.{target} in the new workspace.")
+    print("Also run lake build Bridges.Normalized.Audit in the new workspace.")
 
 
 if __name__ == "__main__":
