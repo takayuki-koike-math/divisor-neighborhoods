@@ -27,7 +27,9 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 2. 曲線の任意の開近傍の中に、曲線を含む相対コンパクト領域を取ります。その境界は滑らかで連結であり、全点で強擬凹です。
 3. 曲線上では $+\infty$ を許す連続関数が曲線の外で多重劣調和なら、曲線全体を含むある近傍で一様な実数上界を得ます。論文で小池・小川の定理1.5 を引用する箇所では、Baire の定理を適用する際に、論文と同じ開稠密集合の共通部分から[小周期をもつパラメータを選んで直接証明](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12)します。Pérez-Marco の結果を仮定する[別の証明](Bridges/Normalized/KOExample.lean)も収録しています。
 
-[定理1.2 直後の二つの帰結](Bridges/Normalized/AfterTheorem12.lean) も同じ曲線について示します。§3 末尾のとおり、楕円曲線の局所座標 $a$ と横方向の二乗半径 $\rho$ から $i\partial\bar\partial(|a|^2+\rho)$ を作り、曲線の Kähler 近傍 $W$ を得ます。$W$ の中で曲線を含み、$W$ での閉包がコンパクトな開集合が局所擬凸なら、定理1.1 によって平坦な近傍が得られ、クラス $(\gamma)$ に矛盾します。開集合が連結でない場合は曲線を含む連結成分に適用します。
+[定理1.2 直後の近傍に関する二つの帰結](Bridges/Normalized/AfterTheorem12.lean) も同じ曲線について示します。§3 末尾のとおり、楕円曲線の局所座標 $a$ と横方向の二乗半径 $\rho$ から $i\partial\bar\partial(|a|^2+\rho)$ を作り、曲線の Kähler 近傍 $W$ を得ます。$W$ の中で曲線を含み、$W$ での閉包がコンパクトな開集合が局所擬凸なら、定理1.1 によって平坦な近傍が得られ、クラス $(\gamma)$ に矛盾します。開集合が連結でない場合は曲線を含む連結成分に適用します。
+
+[定理1.2 (3) からの帰結](Bridges/Normalized/NoDivergentPSH.lean) として、同じ曲線 $C$ の任意の開近傍 $V$ について、$C$ に沿って $+\infty$ に発散する連続多重劣調和関数 $\Phi:V\setminus C\to\mathbb R$ が存在しないことを示します。原稿どおり、発散は $C$ に近づく任意の列について課します。$C$ 上で値を $+\infty$ とする延長は順序位相に関して連続となり、(3) の上界に矛盾します。したがって (2) の強擬凹な境界は、この発散条件を満たす連続多重劣調和関数のレベル集合にはなりません。
 
 ### 定理1.3 (1) と系4.3　延長の障害と Levi 平坦なレベル集合
 
@@ -48,6 +50,6 @@ $Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。�
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の二つの帰結までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
+[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の帰結までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
 
 [多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。論文と Lean の定式化が一致するかどうかは数学的な確認を要します。

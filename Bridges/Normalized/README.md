@@ -363,6 +363,32 @@ cycles. The general Pérez-Marco results remain separate from this proof.
   ensures that $W$ is noncompact, so the compact closure has nonempty
   exterior in $W$.
 
+## Nonexistence from Theorem 1.2 (3)
+
+[NoDivergentPSH](NoDivergentPSH.lean) proves
+`Gamma.Family.Tubes.theorem_1_2_with_consequences`. It retains (1)–(3)
+and the two neighborhood conclusions for the same pair and adds the
+following assertion, with no additional hypotheses.
+
+For every open neighborhood $V$ of $C$, no continuous plurisubharmonic
+function $\Phi:V\setminus C\to\mathbb R$ tends to $+\infty$ along $C$.
+
+1. `DivergesAlong` uses every sequence in $V\setminus C$ approaching
+   $C$, as in the paper. The lemma `divergesAlong_iff` identifies this
+   condition with convergence along the neighborhood filter pulled back
+   to the punctured open surface.
+2. The holomorphic disc test on that surface uses the ANNS open atlas
+   and subharmonicity from ANNS I.9. The coordinate identity in
+   [OpenAtlas](../OpenAtlas.lean) transfers the test to discs in the
+   ambient surface with image in $V\setminus C$.
+3. Set $\Phi=+\infty$ on $C$. The lemma `continuousOn_extendTop`
+   proves continuity in the order topology. The upper bound in (3)
+   excludes $+\infty$ at each point of $C$ by
+   [BoundedPSH.ne_top](../../DivisorNeighborhoods/Gamma.lean).
+   Thus the strongly pseudoconcave boundaries in (2) cannot be levels of
+   a function satisfying this divergence condition. The last implication
+   is `NoDivergentPSH.no_boundary_level`.
+
 ## Verification
 
 Follow the [manifold build instructions](../README.md#reproduce-the-optional-build).
@@ -379,7 +405,7 @@ In the prepared workspace, build and inspect the following eight audits.
 | [KOAudit](KOAudit.lean) | The dynamical hypothesis in the conditional proof of (3) |
 | [CycleAudit](CycleAudit.lean) | Small cycles and the existence theorem for (1)–(3) |
 | [Theorem12Audit](Theorem12Audit.lean) | ANNS normal degree, class comparison and the combined theorem |
-| [AfterTheorem12Audit](AfterTheorem12Audit.lean) | Kähler form, restriction to an open surface and exclusion of locally pseudoconvex neighborhoods |
+| [AfterTheorem12Audit](AfterTheorem12Audit.lean) | Kähler form, exclusion of locally pseudoconvex neighborhoods and nonexistence from (3) |
 
 ```sh
 lake build Bridges.Normalized.Audit Bridges.Normalized.MarkedAudit \

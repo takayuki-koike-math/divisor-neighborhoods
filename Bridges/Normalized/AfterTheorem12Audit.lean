@@ -1,4 +1,4 @@
-import Bridges.Normalized.AfterTheorem12
+import Bridges.Normalized.NoDivergentPSH
 
 open DivisorNeighborhoods DivisorNeighborhoods.Gamma DivisorNeighborhoods.Gamma.Family.Tubes
 
@@ -33,3 +33,18 @@ open DivisorNeighborhoods DivisorNeighborhoods.Gamma DivisorNeighborhoods.Gamma.
 #print axioms neighborhood_of_gamma
 #check theorem_1_2_with_neighborhood
 #print axioms theorem_1_2_with_neighborhood
+
+#print DivergesAlong
+#print NoDivergentPSH
+#check divergesAlong_iff
+#print axioms divergesAlong_iff
+#check continuousOn_extendTop
+#print axioms continuousOn_extendTop
+#check BoundedPSH.not_tendsto
+#print axioms BoundedPSH.not_tendsto
+#check BoundedPSH.no_divergent_psh
+#print axioms BoundedPSH.no_divergent_psh
+#check NoDivergentPSH.no_boundary_level
+#print axioms NoDivergentPSH.no_boundary_level
+#check theorem_1_2_with_consequences
+#print axioms theorem_1_2_with_consequences

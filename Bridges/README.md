@@ -245,6 +245,8 @@ The zero boundary value in Lemma 2.3 is a consequence. If a smooth extension wer
 
 [AfterTheorem12](Normalized/AfterTheorem12.lean) adds the two conclusions immediately following the theorem. The [construction of the Kähler form and application of Theorem 1.1](Normalized/README.md#the-two-consequences-following-theorem-12) give a neighborhood $W$ in which the curve has no relatively compact locally pseudoconvex neighborhood.
 
+[NoDivergentPSH](Normalized/NoDivergentPSH.lean) proves `Gamma.Family.Tubes.theorem_1_2_with_consequences`. For the same curve, [extension by positive infinity](Normalized/README.md#nonexistence-from-theorem-12-3) rules out continuous plurisubharmonic functions on a punctured neighborhood that diverge to positive infinity along the curve.
+
 ### Intermediate steps in Lemma 3.1
 
 The following calculations isolate the geometric and analytic steps used in the construction above. Their hypotheses are local to the intermediate statements.
