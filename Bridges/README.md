@@ -226,6 +226,8 @@ The zero boundary value in Lemma 2.3 is a consequence. If a smooth extension wer
 
 ## Theorem 1.2
 
+The latest statement is [`Gamma.theorem_1_2_with_tube`](Normalized/SuspensionTube.lean). The [comparison and tube construction](Normalized/README.md) build on the earlier statements below. In particular, the smooth chart on each fiber follows from the suspension data. The tube family over the parameter circle remains an input here.
+
 [Gamma](../DivisorNeighborhoods/Gamma.lean) proves `Gamma.lemma_3_1`. The normal expression for $\Phi$ identifies the full high level in the specified tubular neighborhood with the image of the unit circle bundle at one radius. The disk image and its closure give the required domains and compactness. In the moving fibers, local homeomorphisms transfer the topological conditions, and compactness controls the tube size.
 
 [GammaV7](GammaV7.lean) proves that $c-\Phi$ is a regular defining function and has negative Levi form on nonzero complex tangent vectors. `Gamma.theorem_1_2_v7` uses this calculation at finite type, then the open dense sets and the Baire argument.
@@ -254,7 +256,7 @@ For multipliers $1,\lambda$, `Gamma.torsionNormal_iff` tests a nowhere vanishing
 
 [GammaOrdersV7](GammaOrdersV7.lean) proves `Gamma.theorem_1_2_of_orders`. For the nontorsion case at lines 972–973, restrict the suspension coordinates to the fiber using the ANNS embedding criterion. For each order, correct the transverse equations for the three changes of chart in §3. At degree $m\ge 2$ the coefficient is determined by $\lambda^m-\lambda\ne 0$. The holomorphic remainder is divisible by the required power for the forward and inverse changes. A finite subcover gives defining systems of every order, hence infinite type. No convergence of the corrections is used.
 
-The Hausdorff, $\sigma$-compact space and its topological sheets, the covering and gluing of the zero section, the tube and its image, and the normal tube and potential at finite type are still required. The overlap equations alone do not identify the holonomy of the two specified loops. The finite-type assertion at roots of unity, the implication from class $(\gamma)$ to failure of linearization and pointwise finiteness from Koike–Ogawa remain inputs.
+At the intermediate step `Gamma.theorem_1_2_of_orders`, the Hausdorff, $\sigma$-compact space and its topological sheets, the covering and gluing of the zero section, the tube and its image, and the normal tube and potential at finite type are still required. The overlap equations alone do not identify the holonomy of the two specified loops. The finite-type assertion at roots of unity, the implication from class $(\gamma)$ to failure of linearization and pointwise finiteness from Koike–Ogawa remain inputs.
 
 ## Theorem 1.3(1)
 
@@ -339,7 +341,7 @@ $$
 
 ## Reproduce the optional build
 
-Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Use one [ANNS](https://github.com/takayuki-koike-math/anns-lean) v0.72.0 checkout. It includes Oka, the [Ueda linearization project](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves) modules used here and the proof of V.4.6. The separate `--ueda` checkout used by earlier versions is no longer needed.
+Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Use one [ANNS v0.72.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.72.0) checkout. It includes Oka, the [Ueda linearization project](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves) modules used here and the proof of V.4.6. The verified tag points to [commit 42e3980](https://github.com/takayuki-koike-math/anns-lean/commit/42e3980be9b3e391b83e391060bcd3005a797b2e).
 
 | Source group | Imported modules |
 | --- | ---: |
@@ -358,11 +360,12 @@ python3 Bridges/prepare.py \
   --dest "$HOME/divisor-verification"
 cd "$HOME/divisor-verification"
 lake exe cache get
-lake build DivisorNeighborhoods Bridges.Audit
+lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
+lake env lean Bridges/Normalized/Audit.lean
 ```
 
 [prepare.py](prepare.py) follows imports from the Lean files under `Bridges/`, checks the six source groups against [sources.json](sources.json), then stages copies in the new workspace. It never runs Lake in an input tree. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
-Inspect the types as well as the dependencies reported by the [core audit](../Audit.lean) and the [manifold audit](Audit.lean). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.
+Inspect the types as well as the dependencies reported by the [core audit](../Audit.lean), the [manifold audit](Audit.lean) and the [Lemma 3.1 audit](Normalized/Audit.lean). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.
