@@ -1,6 +1,6 @@
 # Divisor neighborhoods and Ueda theory
 
-Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*, preprint.
+Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*, [arXiv:2612.26812](https://arxiv.org/abs/2612.26812).
 
 This repository contains supplementary Lean 4 code for the paper. The paper is the primary reference for the mathematical statements and proofs.
 
@@ -28,11 +28,11 @@ The paper asks what the boundary geometry of neighborhoods and the growth of plu
 
 **Theorem 1.3(2).** The [order comparison](Bridges/CurveIntrinsicV7.lean) identifies the first failed lift. The [final proof](Bridges/FiniteGrowth.lean) identifies this order with the ANNS type and applies ANNS V.4.6 to prove [existence](Bridges/FiniteUpper.lean) for every exponent above the finite type and [constancy](Bridges/FiniteLower.lean) for slower growth. Part (1) handles infinite type. Neither analytic result is an argument of the final theorem. See the [three formulations](Bridges/README.md#theorem-132).
 
-**Work awaiting ANNS integration.** [PR #23](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) constructs the flat extension directly from compactness. The remaining series [#27](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/27) through [#31](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/31) proves all three assertions of Theorem 1.2 for [one example](https://github.com/takayuki-koike-math/divisor-neighborhoods/blob/140051db70332b90cdef101ce01ac6f9d575a23f/Bridges/Normalized/CycleExample.lean). The checks below cover the integrated proofs through the fiberwise tube construction.
+**Integration status.** [PR #23](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) constructs the flat extension directly from compactness. The remaining series [#27](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/27) through [#31](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/31) proves all three assertions of Theorem 1.2 for [one example](https://github.com/takayuki-koike-math/divisor-neighborhoods/blob/140051db70332b90cdef101ce01ac6f9d575a23f/Bridges/Normalized/CycleExample.lean). The checks below cover the integrated proofs through the fiberwise tube construction.
 
 ## Reproducing the checks
 
-The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold theorems in the table** use a separate build with [ANNS v0.72.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.72.0), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold theorems in the table** use a separate build with [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
 
 Use Linux or WSL, Git, Elan and Python 3.10 or later. From the repository root, point the command at the ANNS checkout. Use an unused destination outside the two source trees. [Preparation](Bridges/prepare.py) verifies the imported sources against [their hashes](Bridges/sources.json) before staging a copy. See the [dependency table and build instructions](Bridges/README.md#reproduce-the-optional-build).
 
