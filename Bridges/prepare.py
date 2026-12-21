@@ -47,7 +47,7 @@ def fingerprint(src):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--anns", required=True, type=Path, help="ANNS v0.73.0 source root")
+    parser.add_argument("--anns", required=True, type=Path, help="ANNS v0.75.0 source root")
     parser.add_argument("--dest", required=True, type=Path, help="new workspace outside the source trees")
     args = parser.parse_args()
     src = sources(args.anns)
@@ -75,7 +75,7 @@ def main():
     for name in ("lean-toolchain", "DivisorNeighborhoods.lean", "Audit.lean", "lake-manifest.json"):
         (dest / name).write_bytes((ROOT / name).read_bytes())
     config = (ROOT / "lakefile.toml").read_text()
-    # Preserve the library layout and per-library options of ANNS v0.73.0.
+    # Preserve the library layout and per-library options of ANNS v0.75.0.
     for name in (*LIBS, "Bridges"):
         config += f'\n[[lean_lib]]\nname = "{name}"\n'
         if name in ("UedaTypeLinearization", "ANNSUeda", "ANNSUedaBridge"):

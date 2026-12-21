@@ -1,7 +1,7 @@
 {
   "ANNS": {
-    "modules": 1754,
-    "sha256": "54de6ff9d8899a0e2d6adddd932da23c4b61fbbb4dafe770691b8c60aae73cd9"
+    "modules": 1767,
+    "sha256": "3cc746f1b8322af33addc7060e052d1cce60bdb7d2e774ec8cec4e0c9b419ac6"
   },
   "Oka": {
     "modules": 2024,
@@ -16,8 +16,8 @@
     "sha256": "0d95770aa53e44ecdc982e2cac9b11ef24b0d6e9e8cce283832c7af23cea7a00"
   },
   "ANNSUedaBridge": {
-    "modules": 65,
-    "sha256": "56af67a81875a658d10cf77d7eddc225434792d61ce5d1f9cf95a0dafe4eacbe"
+    "modules": 82,
+    "sha256": "6cff11e0e654a54631b56ce614c689c8559ddbe74ec6047cdba7c6f38fd90b01"
   },
   "ANNS.ChapterIII": {
     "modules": 3374,
