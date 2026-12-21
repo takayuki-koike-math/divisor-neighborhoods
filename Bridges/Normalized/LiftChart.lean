@@ -21,7 +21,7 @@ set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option maxRecDepth 4600
 
-private theorem good_coord {Y : Type} [TopologicalSpace Y] {A : Atlas Y} (k : A.Pure 2)
+theorem good_coord {Y : Type} [TopologicalSpace Y] {A : Atlas Y} (k : A.Pure 2)
     {u : Y → ℂ} {x : Y} (h : A.Good u x) :
     letI := k.charted
     letI := SurfaceModel.paired Y
@@ -33,7 +33,7 @@ private theorem good_coord {Y : Type} [TopologicalSpace Y] {A : Atlas Y} (k : A.
     contMDiffAt_iff.mpr ⟨h.continuousAt,ha.contDiffAt.contDiffWithinAt⟩
   exact hu.comp x (SurfaceModel.ofPair x)
 
-private theorem regular_pair {Y : Type} [TopologicalSpace Y] {A : Atlas Y} (k : A.Pure 2)
+theorem regular_pair {Y : Type} [TopologicalSpace Y] {A : Atlas Y} (k : A.Pure 2)
     {u : ℂ × ℂ → Y} {p : ℂ × ℂ}
     (h : (Atlas.plain 2).RegularAt A (u ∘ SurfaceModel.e) (SurfaceModel.e.symm p)) :
     letI := k.charted
@@ -76,7 +76,7 @@ private theorem fiber_nonempty (T : FamilyTube F K) (z : Circle) : Nonempty (F z
 
 /-- Insert the fixed parameter in a pair of coordinates to recover
 the product chart of the threefold. -/
-private theorem insert_regular (a : Square) (v : S) (t : ℂ) {p : ℂ × ℂ}
+theorem insert_regular (a : Square) (v : S) (t : ℂ) {p : ℂ × ℂ}
     (hp : p.1 - t ∈ (liftChart a).target) :
     (Atlas.plain 2).RegularAt (SuspensionCharts.model S)
       ((fun y : ℂ × ℂ => (((liftChart a).symm (y.1 - t),v),y.2)) ∘ SurfaceModel.e)
