@@ -1,5 +1,6 @@
 module
 
+import Bridges.AfterTheorem11
 import Bridges.ProofV7Statement
 import Bridges.FlatExtensionV7
 import Bridges.TraceMetricV7
@@ -2651,3 +2652,72 @@ end
 #print axioms VersionSeven.theorem_1_3_2
 #print axioms VersionSeven.theorem_1_3_2_fixed
 #print axioms VersionSeven.theorem_1_3_2_normal
+
+/- The paragraph following Theorem 1.1. -/
+#check Trace.RealClass.pull_trace
+#check Trace.RealClass.zero_near
+#check Trace.RealClass.complex_zero_iff_real
+#check Trace.RealClass.comparison_real
+#check Trace.RealClass.comparison_injective_of_retract
+#check Trace.RealClass.smoothFlatNear_of_complex_zero
+#check Trace.RealClass.unitary_of_definition_2_123
+#check Trace.RealChernZero
+#check Trace.SingularRealChernZero
+#check Trace.ComparesInDegreeTwo
+#check Trace.real_to_singular
+#check Trace.real_of_singular
+#check Trace.compares_of_smooth
+#check Trace.compares_of_retraction
+#check Trace.real_of_unitary
+#check Trace.smoothFlatNear_of_real
+#check Trace.SmoothFlatNear.primitive
+#check Trace.qOmega_zero_of_smoothFlatNear
+#check Trace.AmbientQZero
+#check Trace.ambient_q_zero
+#check Trace.q_zero_of_real_chern
+#check Trace.q_zero_of_singular_chern
+#check Trace.q_zero_of_singular_chern_smooth
+#check Trace.q_zero_of_singular_chern_retraction
+#check Trace.unitary_and_levi_basis
+#check Trace.TopologicallyTrivialNormal
+#check Trace.normal_iff_trivial
+#check Trace.pseudoconvex_of_flat
+#check Trace.intrinsicOrder_of_flatNear
+#check Trace.intrinsicType_of_flatNear
+#check Trace.ClassBeta
+#check Trace.HasPseudoconvexNeighborhood
+#check Trace.classBeta_iff
+
+#print axioms Trace.RealClass.pull_trace
+#print axioms Trace.RealClass.zero_near
+#print axioms Trace.RealClass.complex_zero_iff_real
+#print axioms Trace.RealClass.comparison_real
+#print axioms Trace.RealClass.comparison_injective_of_retract
+#print axioms Trace.RealClass.smoothFlatNear_of_complex_zero
+#print axioms Trace.RealClass.unitary_of_definition_2_123
+#print axioms Trace.RealChernZero
+#print axioms Trace.SingularRealChernZero
+#print axioms Trace.ComparesInDegreeTwo
+#print axioms Trace.real_to_singular
+#print axioms Trace.real_of_singular
+#print axioms Trace.compares_of_smooth
+#print axioms Trace.compares_of_retraction
+#print axioms Trace.real_of_unitary
+#print axioms Trace.smoothFlatNear_of_real
+#print axioms Trace.SmoothFlatNear.primitive
+#print axioms Trace.qOmega_zero_of_smoothFlatNear
+#print axioms Trace.AmbientQZero
+#print axioms Trace.ambient_q_zero
+#print axioms Trace.q_zero_of_real_chern
+#print axioms Trace.q_zero_of_singular_chern
+#print axioms Trace.q_zero_of_singular_chern_smooth
+#print axioms Trace.q_zero_of_singular_chern_retraction
+#print axioms Trace.unitary_and_levi_basis
+#print axioms Trace.TopologicallyTrivialNormal
+#print axioms Trace.normal_iff_trivial
+#print axioms Trace.pseudoconvex_of_flat
+#print axioms Trace.intrinsicOrder_of_flatNear
+#print axioms Trace.intrinsicType_of_flatNear
+#print axioms Trace.ClassBeta
+#print axioms Trace.HasPseudoconvexNeighborhood
+#print axioms Trace.classBeta_iff
