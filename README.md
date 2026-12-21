@@ -13,7 +13,7 @@ The paper asks what the boundary geometry of neighborhoods and the growth of plu
 | Paper | Statement | Lean proof |
 | --- | --- | --- |
 | Theorem 1.1 | For a Kähler manifold $X$, a relatively compact locally pseudoconvex domain $\Omega$ containing $Y$ with $X\setminus\overline{\Omega}\neq\emptyset$ gives $q_\omega(D)\leq 0$. Equality characterizes unitary flatness on the domain and yields a basis of neighborhoods with smooth Levi-flat boundary. | [Degree and neighborhoods](Bridges/TraceGTProofV7.lean) · [surface case](Bridges/TraceGTSurfaceV7.lean) |
-| Theorem 1.2 | One smooth elliptic curve of class $(\gamma)$ on a connected noncompact complex surface has normal degree zero, a basis of neighborhoods with smooth connected strongly pseudoconcave boundaries and the upper bound in (3). | [All three assertions](Bridges/Normalized/CycleExample.lean) · [Lemma 3.1](Bridges/Normalized/GammaExample.lean) |
+| Theorem 1.2 | One smooth elliptic curve of class $(\gamma)$ on a connected noncompact complex surface has normal degree zero, a basis of neighborhoods with smooth connected strongly pseudoconcave boundaries and the upper bound in (3). | [All three assertions](Bridges/Normalized/Theorem12.lean) · [Lemma 3.1](Bridges/Normalized/GammaExample.lean) |
 | Theorem 1.3(1) | A smooth plurisubharmonic function blowing up along the divisor, with Levi rank at least two and the stated growth bound, forces a failure to lift the generator at some finite order. | [Finite type](Bridges/ProofV7Statement.lean) |
 | Theorem 1.3(2) | For a smooth reduced curve on a surface, the Ueda type equals the infimum of the admissible growth exponents, with empty infimum $+\infty$. | [Growth exponents](Bridges/FiniteGrowth.lean) |
 | Corollary 4.3 | If the comparison has infinite type, a smooth plurisubharmonic function with the stated blow-up and growth conditions has Levi rank at most one near $Y$. Sufficiently high regular levels are nonempty, compact, smooth and Levi-flat. | [Regular levels](Bridges/OpenCriterion.lean) |
@@ -24,7 +24,7 @@ The paper asks what the boundary geometry of neighborhoods and the growth of plu
 
 [Consequences of Theorem 1.1](Bridges/AfterTheorem11.lean) include $q_\omega(D)=0$ when the real first Chern class of $[D]|_Y$ vanishes in singular cohomology, the neighborhood conclusion when $[D]|_Y$ is unitary flat, and the characterization of class $(\beta)$ for a smooth compact curve with topologically trivial normal bundle on a Kähler surface.
 
-**Theorem 1.2.** The [existence theorem](Bridges/Normalized/CycleExample.lean) constructs a single pair satisfying (1)–(3). The [proof of Lemma 3.1](Bridges/Normalized/README.md) constructs the suspension family and its tubes and uses ANNS IV.7 and V.4.6. In (1) the proof gives vanishing of the integral first Chern class of the normal line in transverse coordinates and expresses class $(\gamma)$ by infinite type and the absence of a flat neighborhood.
+**Theorem 1.2.** The [existence theorem](Bridges/Normalized/Theorem12.lean) constructs a single pair satisfying (1)–(3). The [proof of Lemma 3.1](Bridges/Normalized/README.md) constructs the suspension family and its tubes and uses ANNS IV.7 and V.4.6. In (1) the [normal line](Bridges/Normalized/NormalDegree.lean) is glued by the transverse derivatives on the selected elliptic curve. Its degree is zero in the ANNS Picard group. The [class comparison](Bridges/Normalized/GammaClass.lean) identifies ANNS class $(\gamma)$ with infinite type and the absence of a flat neighborhood.
 
 In (3), take a continuous function with values in $(-\infty,+\infty]$ on any open neighborhood of the curve. If it is plurisubharmonic off the curve, it has a uniform real upper bound on a smaller neighborhood of the entire curve. Where the paper invokes Koike–Ogawa, Theorem 1.5, the [Lean proof](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12) chooses a parameter with small cycles inside the same Baire intersection and proves the bound directly. The [alternative argument](Bridges/Normalized/KOExample.lean) assumes a dynamical result of Pérez-Marco.
 
@@ -49,16 +49,16 @@ lake exe cache get
 lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
-  Bridges.Normalized.CycleAudit
+  Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
-for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit
+for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done
 ```
 
-The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean) and [six audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
+The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean) and [seven audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
 
 ## About the formalization
 

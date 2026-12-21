@@ -1,6 +1,6 @@
 # Lemma 3.1 and Theorem 1.2
 
-[CycleExample](CycleExample.lean) proves the [three assertions of Theorem 1.2](#all-three-assertions-of-theorem-12) for **one pair**. [GammaExample](GammaExample.lean) gives the open dense sets in Lemma 3.1. The proof uses [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) for smooth curves, the [marked suspension](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/docs/SUSPENSION.md) and the normalized potential. [Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
+[Theorem12](Theorem12.lean) proves the [three assertions of Theorem 1.2](#all-three-assertions-of-theorem-12) for **one pair**. [GammaExample](GammaExample.lean) gives the open dense sets in Lemma 3.1. The proof uses [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) for smooth curves, the [marked suspension](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/docs/SUSPENSION.md) and the normalized potential. [Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
 
 The [paper](https://arxiv.org/abs/2612.26812) invokes Koike–Ogawa, Theorem 1.5, for (3). The final Lean proof makes a choice within the same Baire intersection to give a direct proof for the selected example. [KOExample](KOExample.lean) records a separate conditional argument using Pérez-Marco. See [verification](#verification) for the audit of each step.
 
@@ -273,11 +273,21 @@ has identity holonomy.
 
 ## All three assertions of Theorem 1.2
 
-The entry point is [CycleExample](CycleExample.lean),
-`DivisorNeighborhoods.Gamma.Family.Tubes.theorem_1_2_v7`. It gives one
+The entry point is [Theorem12](Theorem12.lean),
+`DivisorNeighborhoods.Gamma.Family.Tubes.theorem_1_2_anns`. It gives one
 connected noncompact surface and one smooth elliptic curve satisfying
 (1), (2) and (3) without additional hypotheses. The imports of this
 statement do not include `KOExample`, `Recurrence` or `HedgehogOrbit`.
+
+For (1), [NormalDegree](NormalDegree.lean) glues a holomorphic line
+on the induced curve using the transverse derivatives from [TubeNormal](TubeNormal.lean).
+It identifies the integral Chern class of this line and proves vanishing of
+both the ANNS algebraic degree and the degree evaluated on any oriented triangulation.
+[GammaClass](GammaClass.lean) uses ANNS IV.8.5 and a common refinement
+of defining systems. For every order-one presentation, its ANNS predicate
+`System.Gamma` is equivalent to infinite type and the absence of a flat neighborhood.
+[Theorem12](Theorem12.lean) applies both results to the same curve as
+[CycleExample](CycleExample.lean).
 
 The proof makes a more specific choice inside the Baire intersection
 of §3. The existence statement requires a single parameter with all
@@ -325,7 +335,7 @@ cycles. The general Pérez-Marco results remain separate from this proof.
 Follow the [manifold build instructions](../README.md#reproduce-the-optional-build).
 The [preparation script](../prepare.py) verifies the ANNS v0.73.0 imports
 against [the same source hashes](../sources.json) as the other sections.
-In the prepared workspace, build and inspect the following six audits.
+In the prepared workspace, build and inspect the following seven audits.
 
 | File | What to inspect |
 | --- | --- |
@@ -335,12 +345,13 @@ In the prepared workspace, build and inspect the following six audits.
 | [TubeAudit](TubeAudit.lean) | Closed tubes, normal Chern class and the example in (1) and (2) |
 | [KOAudit](KOAudit.lean) | The dynamical hypothesis in the conditional proof of (3) |
 | [CycleAudit](CycleAudit.lean) | Small cycles and the existence theorem for (1)–(3) |
+| [Theorem12Audit](Theorem12Audit.lean) | ANNS normal degree, class comparison and the combined theorem |
 
 ```sh
 lake build Bridges.Normalized.Audit Bridges.Normalized.MarkedAudit \
   Bridges.Normalized.FamilyAudit Bridges.Normalized.TubeAudit \
-  Bridges.Normalized.KOAudit Bridges.Normalized.CycleAudit
-for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit
+  Bridges.Normalized.KOAudit Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit
+for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done
