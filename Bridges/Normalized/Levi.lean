@@ -8,7 +8,7 @@ public import ANNSUeda.ChapterV.SurfaceGrowth
 # The Levi sign in Lemma 3.1
 
 ANNS Chapter V tests the Laplacian divided by four along a complex line.
-In the normalization of v7 this is π times the evaluation of ddᶜ on
+In the normalization of the paper this is π times the evaluation of ddᶜ on
 the pair of tangent vectors (v, iv).
 -/
 
