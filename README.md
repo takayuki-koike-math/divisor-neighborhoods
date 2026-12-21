@@ -66,7 +66,9 @@ OpenAI Codex generated Lean code and documentation from the manuscript with guid
 
 ## Funding
 
-The paper acknowledges JSPS Grant-in-Aid for Scientific Research (C) 23K03119 for Takayuki Koike and JST SPRING, Japan, Grant Number JPMJSP2156 for Masakazu Takakura.
+The manuscript acknowledges support for Takayuki Koike from JSPS KAKENHI Grant Number JP23K03119 and for Masakazu Takakura from JST SPRING, Japan Grant Number JPMJSP2156.
+
+The Lean formalization was also supported by MEXT Supporting Pioneering Research through AI for 1,000 Discovery challenges Program (SPReAD) Japan Grant Number JPMXP1726263378.
 
 ## License
 
