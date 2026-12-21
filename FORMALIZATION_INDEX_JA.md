@@ -20,11 +20,11 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 ### 定理1.2　クラス $(\gamma)$ の例
 
-[`Gamma.theorem_1_2_of_orders`](Bridges/GammaOrdersV7.lean) は懸垂の族を用います。無限位数のパラメータで任意の有限次数まで横断方程式を補正する部分、補題3.1、Baire の議論などが含まれます。
+[`Gamma.theorem_1_2_with_tube`](Bridges/Normalized/SuspensionTube.lean) は、与えられた懸垂の族について、各曲面上で滑らかな管状座標を構成します。[補題3.1 の証明](Bridges/Normalized/README.md) には、ANNS の正規化されたポテンシャルから論文の局所表示を得る計算と、懸垂上で上田型の二つの定義を同定する議論も含まれます。
 
-定理1.2 の証明には、位相的な貼り合わせ、管状近傍の族、指定したループのホロノミー、1の冪根での有限型判定とポテンシャル、線形化できないことの判定、曲線上で関数値が有限であることが入力として残ります。
+定理1.2 の証明には、位相的な貼り合わせ、パラメータについて一様な管状近傍の族、指定したループのホロノミー、1の冪根での有限型判定とポテンシャル、線形化できないことの判定、曲線上で関数値が有限であることが入力として残ります。
 
-[PR #24](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/24) から [#31](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/31) までを重ねた [存在定理](https://github.com/takayuki-koike-math/divisor-neighborhoods/blob/140051db70332b90cdef101ce01ac6f9d575a23f/Bridges/Normalized/CycleExample.lean) は、一つの曲面と楕円曲線に対して三項を同時に示します。法束の次数ゼロは整数係数の第一 Chern 類の消滅で表します。(3) では片方のホロノミーが自明な懸垂で、原点に集積する周期軌道をもつパラメータを選びます。小池・小川の定理1.5 の一般形の証明はこの結論に必要ありません。
+保留中の [PR #27](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/27) から [#31](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/31) までを重ねた [存在定理](https://github.com/takayuki-koike-math/divisor-neighborhoods/blob/140051db70332b90cdef101ce01ac6f9d575a23f/Bridges/Normalized/CycleExample.lean) は、一つの曲面と楕円曲線に対して三項を同時に示します。法束の次数ゼロは整数係数の第一 Chern 類の消滅で表します。(3) では片方のホロノミーが自明な懸垂で、原点に集積する周期軌道をもつパラメータを選びます。小池・小川の定理1.5 の一般形の証明はこの結論に必要ありません。
 
 ### 定理1.3 (1) と系4.3　延長の障害と Levi 平坦なレベル集合
 
@@ -45,6 +45,6 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。上記の多様体上の定理には [外部ライブラリを含む検査手順](Bridges/README.md#reproduce-the-optional-build) を使います。ANNS v0.72.0 に同梱された上田理論と Oka のライブラリを使います。保留中の PR と共有する座標計算を含みます。PR #23 の平坦延長と #31 の存在定理は検査対象外です。
+[基本部分](CORE.md) は mathlib のみで検査できます。上記の多様体上の定理には [外部ライブラリを含む検査手順](Bridges/README.md#reproduce-the-optional-build) を使います。[ANNS v0.72.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.72.0) に同梱された上田理論と Oka のライブラリを使います。[補題3.1 の検査](Bridges/Normalized/Audit.lean) も同じ手順で実行できます。PR #23 の平坦延長と #31 の存在定理は検査対象外です。
 
 [多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。原稿と Lean の定式化が一致するかどうかは数学的な確認を要します。
