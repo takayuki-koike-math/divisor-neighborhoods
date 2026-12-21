@@ -28,7 +28,9 @@ The paper asks what the boundary geometry of neighborhoods and the growth of plu
 
 In (3), take a continuous function with values in $(-\infty,+\infty]$ on any open neighborhood of the curve. If it is plurisubharmonic off the curve, it has a uniform real upper bound on a smaller neighborhood of the entire curve. Where the paper invokes Koike–Ogawa, Theorem 1.5, the [Lean proof](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12) chooses a parameter with small cycles inside the same Baire intersection and proves the bound directly. The [alternative argument](Bridges/Normalized/KOExample.lean) assumes a dynamical result of Pérez-Marco.
 
-The [two consequences following Theorem 1.2](Bridges/Normalized/AfterTheorem12.lean) hold for the same curve. It has a Kähler neighborhood $W$ in which no open neighborhood of the curve with compact closure in $W$ is locally pseudoconvex.
+The [two neighborhood conclusions following Theorem 1.2](Bridges/Normalized/AfterTheorem12.lean) hold for the same curve. It has a Kähler neighborhood $W$ in which no open neighborhood of the curve with compact closure in $W$ is locally pseudoconvex.
+
+[A further consequence of (3)](Bridges/Normalized/NoDivergentPSH.lean) holds on every open neighborhood $V$ of the same curve. No continuous plurisubharmonic function $\Phi:V\setminus C\to\mathbb R$ tends to $+\infty$ along $C$. Extending such a function by $+\infty$ on $C$ would contradict the bound in (3).
 
 **Theorem 1.3(1) and Corollary 4.3.** The hypotheses include a Kähler neighborhood of $Y$ and unitary flatness of $[D]|_Y$. The proofs use the flat extension and initial generator fixed in the paper. The support may be singular or reducible and the divisor may have multiplicities. Starting with the flat structure on the support alone, the [construction](Bridges/FlatExtensionV7.lean) takes a continuous neighborhood retraction as input. The corollary assumes infinite type for the chosen comparison and generator.
 
