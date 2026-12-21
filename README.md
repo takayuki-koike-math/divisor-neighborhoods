@@ -32,15 +32,13 @@ The [two neighborhood conclusions following Theorem 1.2](Bridges/Normalized/Afte
 
 [A further consequence of (3)](Bridges/Normalized/NoDivergentPSH.lean) holds on every open neighborhood $V$ of the same curve. No continuous plurisubharmonic function $\Phi:V\setminus C\to\mathbb R$ tends to $+\infty$ along $C$. Extending such a function by $+\infty$ on $C$ would contradict the bound in (3).
 
-**Theorem 1.3(1) and Corollary 4.3.** The hypotheses include a Kähler neighborhood of $Y$ and unitary flatness of $[D]|_Y$. The proofs use the flat extension and initial generator fixed in the paper. The support may be singular or reducible and the divisor may have multiplicities. Starting with the flat structure on the support alone, the [construction](Bridges/FlatExtensionV7.lean) takes a continuous neighborhood retraction as input. The corollary assumes infinite type for the chosen comparison and generator.
+**Theorem 1.3(1) and Corollary 4.3.** The hypotheses include a Kähler neighborhood of $Y$ and unitary flatness of $[D]|_Y$. The proofs use the flat extension and initial generator fixed in the paper. The support may be singular or reducible and the divisor may have multiplicities. The [construction from the compact support](Bridges/Compact/FlatCompact.lean) obtains the extension and generator from the given flat structure using ANNS IV.6.4–5. No neighborhood retraction is required as input. The corollary assumes infinite type for the chosen comparison and generator.
 
 **Theorem 1.3(2).** The [order comparison](Bridges/CurveIntrinsicV7.lean) identifies the first failed lift. The [final proof](Bridges/FiniteGrowth.lean) identifies this order with the ANNS type and applies ANNS V.4.6 to prove [existence](Bridges/FiniteUpper.lean) for every exponent above the finite type and [constancy](Bridges/FiniteLower.lean) for slower growth. Part (1) handles infinite type. Neither analytic result is an argument of the final theorem. See the [three formulations](Bridges/README.md#theorem-132).
 
-**Awaiting ANNS integration.** [PR #23](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) constructs the flat extension from the flat structure on the compact support. Its additional ANNS modules are pending, so this construction is outside the checks below.
-
 ## Reproducing the checks
 
-The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold theorems in the table** use a separate build with [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold theorems in the table** use a separate build with [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
 
 Use Linux or WSL, Git, Elan and Python 3.10 or later. From the repository root, replace `/sources/anns-lean` with the path to the ANNS checkout. Choose a new destination outside both source trees. [Preparation](Bridges/prepare.py) verifies the imported sources against [their hashes](Bridges/sources.json) before staging a copy. See the [dependency table and build instructions](Bridges/README.md#reproduce-the-optional-build).
 
@@ -54,16 +52,17 @@ lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
   Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit \
-  Bridges.Normalized.AfterTheorem12Audit
+  Bridges.Normalized.AfterTheorem12Audit Bridges.Compact.Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
+lake env lean Bridges/Compact/Audit.lean
 for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit AfterTheorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done
 ```
 
-The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean) and [eight audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
+The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean), [flat extension audit](Bridges/Compact/Audit.lean) and [eight audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
 
 ## About the formalization
 

@@ -11,7 +11,7 @@ Start with [`Trace.theorem_1_1_v7_complete`](TraceGTProofV7.lean) and its conclu
 [AfterTheorem11](AfterTheorem11.lean) contains the three applications in the paragraph after the theorem.
 
 * **Real first Chern class.** `Trace.q_zero_of_real_chern` proves $q_\omega(D)=0$ for every smooth reference metric when the real first Chern class of $[D]|_Y$ vanishes in constant-sheaf cohomology. [Compact restriction](TraceClassNear.lean) uses the comparison on neighborhoods in ANNS II.3.117. The [smooth change of frames](TraceFlatGauge.lean) comes from the flatness criterion and smooth classification in ANNS Chapter II. [Local primitives](TraceChernExact.lean) make the curvature exact near the support. [Ambient integration](TraceAmbientZero.lean) constructs the closed divisor current on an auxiliary relatively compact neighborhood and extends it to $X$. This argument uses no pseudoconvexity.
-* **Ordinary singular cohomology.** `Trace.q_zero_of_singular_chern` starts from the real Chern class in $H^2_{\mathrm{sing}}(Y,\mathbb R)$ as in the paper. It applies to singular and reducible support and allows multiplicities. [TraceSupportComparison](TraceSupportComparison.lean) proves the required injectivity from the [comparison theorem in ANNS II.3.81](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterII/SingularEdgeSheaf.lean#L63-L64). To check local contractibility, take the squared modulus of a local equation. The [gradient inequality in ANNS III.2.57](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterIII/GradientGraphTheorem.lean#L57-L60) bounds [the length of each step](SupportDescent.lean). The [continuous limit](SupportLimit.lean) retracts a sufficiently small ball into the zero set and fixes the points of the zero set in that ball. The [inclusion of smaller neighborhoods](SupportLocalTopology.lean) thus factors through a contractible ball. No triangulation, resolution or global retraction is assumed.
+* **Ordinary singular cohomology.** `Trace.q_zero_of_singular_chern` starts from the real Chern class in $H^2_{\mathrm{sing}}(Y,\mathbb R)$ as in the paper. It applies to singular and reducible support and allows multiplicities. [TraceSupportComparison](TraceSupportComparison.lean) proves the required injectivity from the [comparison theorem in ANNS II.3.81](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterII/SingularEdgeSheaf.lean#L63-L64). To check local contractibility, take the squared modulus of a local equation. The [gradient inequality in ANNS III.2.57](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterIII/GradientGraphTheorem.lean#L57-L60) bounds [the length of each step](SupportDescent.lean). The [continuous limit](SupportLimit.lean) retracts a sufficiently small ball into the zero set and fixes the points of the zero set in that ball. The [inclusion of smaller neighborhoods](SupportLocalTopology.lean) thus factors through a contractible ball. No triangulation, resolution or global retraction is assumed.
 * **Unitary flatness.** `Trace.unitary_and_levi_basis` starts with ANNS III.2.123 on the reduced support, including singular support. [Evaluation of frame changes](TraceUnitarySupport.lean) gives vanishing directly in sheaf cohomology. The conclusion gives unitary flatness on the original domain and a basis of neighborhoods with smooth Levi-flat boundary. Neither a comparison hypothesis nor a retraction is required.
 * **Class $(\beta)$.** `Trace.classBeta_iff` concerns a compact connected smooth reduced curve in a Kähler surface with topologically trivial normal bundle. [Normal coordinates](BetaNormal.lean) identify this assumption with topological triviality of the restricted divisor line. [Flat frames](BetaOrder.lean) give defining systems of every order. [Small sublevels](BetaNeighborhood.lean) give a relatively compact connected locally pseudoconvex open neighborhood with nonempty exterior. The reverse implication uses the equality case of Theorem 1.1.
 
@@ -80,11 +80,11 @@ relative to the Kähler volume. The corresponding operators are extended by zero
 
 [TraceFramesV7](TraceFramesV7.lean) constructs a fiberwise bijective real frame for the energy space. The initial axes are chosen separately at each point. Around a point, take compactly supported tests with prescribed differentials and orthogonalize their gradients. The coefficients against every test gradient are measurable because the inner products are continuous. A countable disjoint refinement gives the global choice. Thus `MetricFrame.exists_frame` supplies a frame in which all test gradients are measurable. The Poincaré bound can be stated using just the scalar energy integral.
 
-[TraceEllipticV7](TraceEllipticV7.lean) proves interior regularity in Lemma 2.1. Green's identity passes to the closure of the Dirichlet graph. For a complex test in real coordinates, its real and imaginary parts yield the dual equation with the volume density on both sides. The lower bound on the density gives local $L^2$ for Lebesgue measure. [ANNS I.8.40](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterI/EllipticForcedWindow.lean) then gives a smooth representative near the point. The hypotheses of `LocalEllipticCharts` involve only the metric and tests.
+[TraceEllipticV7](TraceEllipticV7.lean) proves interior regularity in Lemma 2.1. Green's identity passes to the closure of the Dirichlet graph. For a complex test in real coordinates, its real and imaginary parts yield the dual equation with the volume density on both sides. The lower bound on the density gives local $L^2$ for Lebesgue measure. [ANNS I.8.40](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterI/EllipticForcedWindow.lean) then gives a smooth representative near the point. The hypotheses of `LocalEllipticCharts` involve only the metric and tests.
 
 [TraceOperatorV7](TraceOperatorV7.lean) supplies `LocalEllipticCharts` from the real divergence formula. The differential expressions of ANNS Chapter I give the second-order coefficient array with principal symbol $\sum_{i,j}a^{ij}\xi_i\xi_j$. Positive definiteness at the center proves ellipticity there. Shrinking the chart gives the lower bound on the density. Real and imaginary parts of compactly supported complex tests extend by zero, so the operator identity is only needed for real ambient tests.
 
-[TracePotentialV7](TracePotentialV7.lean) proves the implication of Demailly I (6.18) used in Lemma 2.3. [Oka's embedding theorem](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/Oka/SteinManifolds.lean) gives a proper holomorphic embedding. Extend the Stein coordinate functions through this map and compose with the inverse chart to get a local left inverse. Its differential proves injectivity of the embedding differential. The squared Euclidean norm pulls back to a smooth exhaustion with positive Levi form by ANNS III.2.83 and III.2.85.
+[TracePotentialV7](TracePotentialV7.lean) proves the implication of Demailly I (6.18) used in Lemma 2.3. [Oka's embedding theorem](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/Oka/SteinManifolds.lean) gives a proper holomorphic embedding. Extend the Stein coordinate functions through this map and compose with the inverse chart to get a local left inverse. Its differential proves injectivity of the embedding differential. The squared Euclidean norm pulls back to a smooth exhaustion with positive Levi form by ANNS III.2.83 and III.2.85.
 
 [TraceVolumeV7](TraceVolumeV7.lean) proves the patch identities for (2.8). Polarization in the complex chart gives the Hermitian matrix $A$ of the metric. Evaluating the top power in an ordered real frame gives $2^n\det A$. The real volume formula and compactly supported tests identify the measure with this density in the complex chart. This constructs `PL.MetricChart` for each patch. The measurable inverses of the real charts for Lemma 2.1 give the Borel structure on the domain by `LocalOperatorCharts.borel`. This also proves measurability of the complex charts.
 
@@ -164,9 +164,9 @@ $$
 
 [Trace.theorem_1_1_direct_v7](TraceResolutionProofV7.lean) starts with the effective Weil divisor $D$ on $X$. The support is compact and connected, hence nonempty. The ANNS local equations give the divisor line bundle and its canonical section. The proof keeps the statement `Trace.ResolvedConclusion`, including uniqueness of the ambient current.
 
-On each trivializing open, [PL.LocalData.identify](TraceDivisorV7.lean) applies [ANNS III.2.99, `theorem_2_99_direct`](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterIII/DirectLelongPoincare.lean) to the actual equation. The Cartier condition ensures the equation is nonzero somewhere on each connected component. The smooth test data contain only the horizontal decomposition. The resulting local integration current gives the logarithmic term of (2.8). The smooth weight gives the curvature term.
+On each trivializing open, [PL.LocalData.identify](TraceDivisorV7.lean) applies [ANNS III.2.99, `theorem_2_99_direct`](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterIII/DirectLelongPoincare.lean) to the actual equation. The Cartier condition ensures the equation is nonzero somewhere on each connected component. The smooth test data contain only the horizontal decomposition. The resulting local integration current gives the logarithmic term of (2.8). The smooth weight gives the curvature term.
 
-[TraceResolvedIntegralV7](TraceResolvedIntegralV7.lean) uses [ANNS III.2.96](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterIII/AnalyticIntegral.lean) for the unique, absolutely convergent integral over the regular part of each component. For each ANNS test form $\eta$ on a patch, `PL.Frame.divisor_eq_regular_sum` uses [III.2.98](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterIII/DirectDivisorIntegration.lean) to obtain
+[TraceResolvedIntegralV7](TraceResolvedIntegralV7.lean) uses [ANNS III.2.96](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterIII/AnalyticIntegral.lean) for the unique, absolutely convergent integral over the regular part of each component. For each ANNS test form $\eta$ on a patch, `PL.Frame.divisor_eq_regular_sum` uses [III.2.98](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterIII/DirectDivisorIntegration.lean) to obtain
 
 $$
 T_D(\eta)=\sum_{P\,\cap\,\operatorname{supp}\eta\ne\varnothing}
@@ -207,7 +207,7 @@ q_\omega(D;h) = D\cdot D =
 \sum_{P\subset\operatorname{Supp}D} m_P\deg_{\widetilde P}(\nu_P^*[D]).
 $$
 
-The sum is over the prime components, with $\nu_P$ the normalization map followed by inclusion into $X$. The degree on each normalized curve already uses the full divisor line bundle. In particular, multiplicities enter both arguments of the pairing. The integer on the right is [ANNS III.2.144](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterIII/IntersectionPair.lean), with [normalization](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterIII/CurveNormalizedIntersection.lean) supplying the smooth models. The surface itself need not be compact.
+The sum is over the prime components, with $\nu_P$ the normalization map followed by inclusion into $X$. The degree on each normalized curve already uses the full divisor line bundle. In particular, multiplicities enter both arguments of the pairing. The integer on the right is [ANNS III.2.144](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterIII/IntersectionPair.lean), with [normalization](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterIII/CurveNormalizedIntersection.lean) supplying the smooth models. The surface itself need not be compact.
 
 [TraceSurfaceCycleV7](TraceSurfaceCycleV7.lean) evaluates the ANNS global integration current on any cutoff of the Chern form equal to that form near the support. In dimension two the divided power of $\omega$ in the introduction is one. The proof uses the ANNS geometric current and the integer pairing independently defined by degrees. This comparison needs neither a pseudoconvex neighborhood nor boundary regularity.
 
@@ -216,7 +216,7 @@ The sum is over the prime components, with $\nu_P$ the normalization map followe
 1. [TraceSurfaceMetricV7](TraceSurfaceMetricV7.lean) identifies the local metric weights using the Weil equations. [TraceSurfaceAdaptedV7](TraceSurfaceAdaptedV7.lean) chooses a metric on $X$ whose curvature is supported on a compact subset of $\Omega$.
 2. [TraceSurfaceSquareV7](TraceSurfaceSquareV7.lean) and [TraceSurfacePairingV7](TraceSurfacePairingV7.lean) test (2.8) on closed forms and use compact Stokes to change the first curvature factor. [TraceSurfaceTransferV7](TraceSurfaceTransferV7.lean) transfers the square integral to $X$.
 3. [TraceSurfaceChernV7](TraceSurfaceChernV7.lean) uses the local weight formula for the Chern form. [TraceSurfaceTopV7](TraceSurfaceTopV7.lean) and [TraceSurfaceDensityV7](TraceSurfaceDensityV7.lean) compare the top coefficients, including the real volume factor $2^2$.
-4. [TraceSurfaceChartV7](TraceSurfaceChartV7.lean), [TraceSurfaceIntegralV7](TraceSurfaceIntegralV7.lean) and [TraceSurfaceCompareV7](TraceSurfaceCompareV7.lean) identify the two integrals chart by chart. The [ANNS integral formula](https://github.com/takayuki-koike-math/anns-lean/blob/v0.73.0/ANNS/ChapterIII/SurfaceGeometricPair.lean) then yields the classical integer.
+4. [TraceSurfaceChartV7](TraceSurfaceChartV7.lean), [TraceSurfaceIntegralV7](TraceSurfaceIntegralV7.lean) and [TraceSurfaceCompareV7](TraceSurfaceCompareV7.lean) identify the two integrals chart by chart. The [ANNS integral formula](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNS/ChapterIII/SurfaceGeometricPair.lean) then yields the classical integer.
 
 The proof for general $n$ now retains the logarithmic current in (2.8) that it already constructs. The [surface specialization](TraceGTSurfaceV7.lean) combines this identification with the proof of boundary regularity to deduce $D^2\leq 0$ and the equality criterion.
 
@@ -283,9 +283,18 @@ For multipliers $1,\lambda$, `Gamma.torsionNormal_iff` tests a nowhere vanishing
 
 For any fixed unitary flat extension and initial generator as in the paper, see [ProofV7Statement](ProofV7Statement.lean) and [OpenCriterion](OpenCriterion.lean). The support may be singular or reducible and $D$ may have multiplicities.
 
-[FlatExtensionV7](FlatExtensionV7.lean) also constructs these data from the chosen unitary flat structure on $[D]|_Y$ in ANNS III.2.123 and a continuous neighborhood retraction $r:N\to Y$. This uses only the endpoint map of the deformation retraction cited in the paper. The [construction from compactness](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) awaits additional ANNS modules and is outside this build.
+### Starting from the flat structure on the compact support
 
-### The flat extension and the section on the reduced support
+[FlatCompact](Compact/FlatCompact.lean) proves `VersionSeven.flat_extension_of_compact`. Start with the given unitary flat structure on $[D]|_Y$ in ANNS III.2.123. The construction needs no neighborhood retraction as an input.
+
+1. For the reduced ideal of $Y$, [ANNS IV.6.4–5, `ComparisonLine.closed_extension`](https://github.com/takayuki-koike-math/anns-lean/blob/v0.75.0/ANNSUedaBridge/UedaComparisonGlobal.lean#L60-L67) supplies a unitary flat line on an open neighborhood and equality of the restricted Picard class with that of $[D]|_Y$.
+2. [CompactPatches](Compact/CompactPatches.lean) takes the local frames of that line and writes their circle transitions on open subsets of $X$. [CompactPull](Compact/CompactPull.lean) computes the coefficients of the pulled-back frames. [CompactTrace](Compact/CompactTrace.lean) compares the two sets of transitions as sections on reduced $Y$. The resulting identification takes the local frame vector $1$ to $1$. Compose it with a holomorphic isomorphism obtained from the equality of Picard classes.
+3. [CompactPhase](Compact/CompactPhase.lean) uses ANNS III.2.130 on the compact support to check that the restricted flat class agrees with the prescribed one. The calculation uses the frames chosen in step 2.
+4. The restriction isomorphism gives the generating section $\tau_0$ of the comparison line on $Y$. The results `VersionSeven.theorem_1_3_1_of_compact` and `VersionSeven.corollary_4_3_of_compact` use this same choice. The latter assumes infinite type for this comparison and generator. See the [audit](Compact/Audit.lean) for the exact statements.
+
+### Construction with a specified retraction
+
+[FlatExtensionV7](FlatExtensionV7.lean) also gives the construction when a continuous neighborhood retraction $r:N\to Y$ is supplied, using the endpoint of the deformation retraction cited in the paper.
 
 1. [FlatScalarsV7](FlatScalarsV7.lean) takes the single entry of each unitary transition matrix in the given frames. [FlatRetractionV7](FlatRetractionV7.lean) pulls back the locally constant circle-valued transitions by $r$. The inverse images cover all of $N$ and cut out the original opens on $Y$. This step only uses continuity and $r|_Y=\mathrm{id}$.
 2. [FlatAmbientV7](FlatAmbientV7.lean) descends the holomorphic transitions using ANNS II.3.103–104. [FlatRankV7](FlatRankV7.lean) writes the descended frames in rank one. [FlatOverlapV7](FlatOverlapV7.lean) and [FlatBundleV7](FlatBundleV7.lean) verify ANNS III.2.123 on $N$ for this same cocycle.
@@ -364,16 +373,16 @@ $$
 
 ## Reproduce the optional build
 
-Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. A single checkout of [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) supplies Oka, the [Ueda linearization project](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves) modules used here, the suspensions in IV.7 and the finite-type results of V.4.6. The verified tag points to [commit 8306448](https://github.com/takayuki-koike-math/anns-lean/commit/8306448e635ff99dd8763933bcd4803eb4a2ea5f).
+Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. A single checkout of [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0) supplies Oka, the [Ueda linearization project](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves) modules used here, the flat extension in IV.6, the suspensions in IV.7 and the finite-type results of V.4.6. The verified tag points to [commit 08e6aba](https://github.com/takayuki-koike-math/anns-lean/commit/08e6aba617661886c2bd8cd1a5ce10c18751e9c0).
 
 | Source group | Imported modules |
 | --- | ---: |
-| ANNS outside Chapter III | 1,754 |
+| ANNS outside Chapter III | 1,767 |
 | ANNS Chapter III | 3,374 |
 | Oka | 2,024 |
 | UedaTypeLinearization | 554 |
 | ANNSUeda | 127 |
-| ANNSUedaBridge | 65 |
+| ANNSUedaBridge | 82 |
 
 Run from the repository root. Replace `/sources/anns-lean` with the ANNS checkout path. Choose an unused destination outside both source trees.
 
@@ -387,9 +396,10 @@ lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
   Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit \
-  Bridges.Normalized.AfterTheorem12Audit
+  Bridges.Normalized.AfterTheorem12Audit Bridges.Compact.Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
+lake env lean Bridges/Compact/Audit.lean
 for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit AfterTheorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
@@ -398,4 +408,4 @@ done
 
 [prepare.py](prepare.py) follows imports from the Lean files under `Bridges/`, checks the six source groups against [sources.json](sources.json), then stages copies in the new workspace. It never runs Lake in an input tree. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
-Inspect the types as well as the axiom dependencies in the [core audit](../Audit.lean), [manifold audit](Audit.lean) and [audits for Lemma 3.1 and Theorem 1.2](Normalized/README.md#verification). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.
+Inspect the types as well as the axiom dependencies in the [core audit](../Audit.lean), [manifold audit](Audit.lean), [flat extension audit](Compact/Audit.lean) and [audits for Lemma 3.1 and Theorem 1.2](Normalized/README.md#verification). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.
