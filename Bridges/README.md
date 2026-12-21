@@ -243,6 +243,8 @@ The zero boundary value in Lemma 2.3 is a consequence. If a smooth extension wer
 2. [GammaExample](Normalized/GammaExample.lean) proves `lemma_3_1_and_density`. At a root of unity the [marked suspension](Normalized/MarkedModel.lean) gives finite type and [UedaPotential](Normalized/UedaPotential.lean) applies ANNS V.4.6. The [local expression](Normalized/Expression.lean), [tubular coordinates](Normalized/SuspensionTube.lean) and motion of the fibers give the open dense sets $G_j$. Infinite type and the absence of a flat neighborhood express class $(\gamma)$.
 3. [CycleChoice](Normalized/CycleChoice.lean) selects a parameter with small periodic orbits inside $\bigcap_j G_j$. [ForumFiniteness](Normalized/ForumFiniteness.lean) gives the finiteness on the curve used in (3). Continuity and compactness give a uniform upper bound on an open neighborhood. This proves the conclusion for the selected pair. The [separate conditional proof](Normalized/KOExample.lean) follows Koike–Ogawa for these two holonomy generators under an explicit Pérez-Marco hypothesis.
 
+[AfterTheorem12](Normalized/AfterTheorem12.lean) adds the two conclusions immediately following the theorem. The [construction of the Kähler form and application of Theorem 1.1](Normalized/README.md#the-two-consequences-following-theorem-12) give a neighborhood $W$ in which the curve has no relatively compact locally pseudoconvex neighborhood.
+
 ### Intermediate steps in Lemma 3.1
 
 The following calculations isolate the geometric and analytic steps used in the construction above. Their hypotheses are local to the intermediate statements.
@@ -382,10 +384,11 @@ lake exe cache get
 lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
-  Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit
+  Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit \
+  Bridges.Normalized.AfterTheorem12Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
-for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit
+for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit AfterTheorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done

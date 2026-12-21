@@ -330,12 +330,45 @@ This use of Remark 3.4 proves the needed estimate directly in degree
 two. It does not assume a general theorem on the number of nonrepelling
 cycles. The general Pérez-Marco results remain separate from this proof.
 
+## The two consequences following Theorem 1.2
+
+[AfterTheorem12](AfterTheorem12.lean) proves
+`Gamma.Family.Tubes.theorem_1_2_with_neighborhood` in the
+`DivisorNeighborhoods` namespace. It gives (1)–(3) and
+`NeighborhoodConclusion` for the same pair, with no hypotheses.
+
+* **The form at the end of §3.** [StripPotential](StripPotential.lean)
+  lifts the elliptic coordinate to $a$ and writes the squared transverse
+  radius $\rho$ in the local equation $w$. On overlaps the lifts differ
+  locally by a constant. [TubeLevi](TubeLevi.lean) uses the ANNS Levi
+  product formulas. At $w=0$ the transverse term is a positive multiple
+  of $|dw|^2$, and the base term supplies $|da|^2$.
+  [LocalKahler](LocalKahler.lean) glues the local forms on an open set
+  where they are positive. [TubeKahler](TubeKahler.lean) restores the
+  factor $2\pi$ in the project's normalization of $dd^c$. The resulting
+  form has local expression $i\partial\bar\partial(|a|^2+\rho)$.
+* **Theorem 1.1 on the smaller surface.** Choose a connected neighborhood
+  $W$ from (2) inside this open set. [RestrictSquare](RestrictSquare.lean)
+  and [RestrictGamma](RestrictGamma.lean) restrict the projection, the
+  section and the defining systems to $W$. A flat neighborhood there would
+  give one on the original surface. [NoPseudoconvex](NoPseudoconvex.lean)
+  constructs the reduced divisor and identifies its restricted line with
+  the unitary transitions of an order-one system. The equality case of
+  [Theorem 1.1](../AfterTheorem11.lean) would give exactly linear defining
+  equations, contradicting class $(\gamma)$.
+* **Scope.** For any open neighborhood $\Omega$ of the curve in $W$ with
+  compact closure in $W$, local pseudoconvexity fails.
+  [Component](Component.lean) passes the local Stein condition to the
+  component containing the curve. The nonempty boundary given by (2)
+  ensures that $W$ is noncompact, so the compact closure has nonempty
+  exterior in $W$.
+
 ## Verification
 
 Follow the [manifold build instructions](../README.md#reproduce-the-optional-build).
 The [preparation script](../prepare.py) verifies the ANNS v0.73.0 imports
 against [the same source hashes](../sources.json) as the other sections.
-In the prepared workspace, build and inspect the following seven audits.
+In the prepared workspace, build and inspect the following eight audits.
 
 | File | What to inspect |
 | --- | --- |
@@ -346,12 +379,14 @@ In the prepared workspace, build and inspect the following seven audits.
 | [KOAudit](KOAudit.lean) | The dynamical hypothesis in the conditional proof of (3) |
 | [CycleAudit](CycleAudit.lean) | Small cycles and the existence theorem for (1)–(3) |
 | [Theorem12Audit](Theorem12Audit.lean) | ANNS normal degree, class comparison and the combined theorem |
+| [AfterTheorem12Audit](AfterTheorem12Audit.lean) | Kähler form, restriction to an open surface and exclusion of locally pseudoconvex neighborhoods |
 
 ```sh
 lake build Bridges.Normalized.Audit Bridges.Normalized.MarkedAudit \
   Bridges.Normalized.FamilyAudit Bridges.Normalized.TubeAudit \
-  Bridges.Normalized.KOAudit Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit
-for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit
+  Bridges.Normalized.KOAudit Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit \
+  Bridges.Normalized.AfterTheorem12Audit
+for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit AfterTheorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done

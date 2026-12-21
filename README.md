@@ -28,6 +28,8 @@ The paper asks what the boundary geometry of neighborhoods and the growth of plu
 
 In (3), take a continuous function with values in $(-\infty,+\infty]$ on any open neighborhood of the curve. If it is plurisubharmonic off the curve, it has a uniform real upper bound on a smaller neighborhood of the entire curve. Where the paper invokes Koike–Ogawa, Theorem 1.5, the [Lean proof](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12) chooses a parameter with small cycles inside the same Baire intersection and proves the bound directly. The [alternative argument](Bridges/Normalized/KOExample.lean) assumes a dynamical result of Pérez-Marco.
 
+The [two consequences following Theorem 1.2](Bridges/Normalized/AfterTheorem12.lean) hold for the same curve. It has a Kähler neighborhood $W$ in which no open neighborhood of the curve with compact closure in $W$ is locally pseudoconvex.
+
 **Theorem 1.3(1) and Corollary 4.3.** The hypotheses include a Kähler neighborhood of $Y$ and unitary flatness of $[D]|_Y$. The proofs use the flat extension and initial generator fixed in the paper. The support may be singular or reducible and the divisor may have multiplicities. Starting with the flat structure on the support alone, the [construction](Bridges/FlatExtensionV7.lean) takes a continuous neighborhood retraction as input. The corollary assumes infinite type for the chosen comparison and generator.
 
 **Theorem 1.3(2).** The [order comparison](Bridges/CurveIntrinsicV7.lean) identifies the first failed lift. The [final proof](Bridges/FiniteGrowth.lean) identifies this order with the ANNS type and applies ANNS V.4.6 to prove [existence](Bridges/FiniteUpper.lean) for every exponent above the finite type and [constancy](Bridges/FiniteLower.lean) for slower growth. Part (1) handles infinite type. Neither analytic result is an argument of the final theorem. See the [three formulations](Bridges/README.md#theorem-132).
@@ -49,16 +51,17 @@ lake exe cache get
 lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
-  Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit
+  Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit \
+  Bridges.Normalized.AfterTheorem12Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
-for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit
+for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit AfterTheorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done
 ```
 
-The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean) and [seven audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
+The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean) and [eight audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
 
 ## About the formalization
 
