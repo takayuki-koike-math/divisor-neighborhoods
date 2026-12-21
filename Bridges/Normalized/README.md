@@ -1,13 +1,12 @@
 # Lemma 3.1 and Theorem 1.2 with the ANNS Chapter V potential
 
-This optional part uses the ANNS development snapshot `two-1`. The paper's
-ordinary build and [base verification](../README.md) are unchanged.
-The extension results of Section 4 are independent of this directory.
+These proofs use the smooth curve and potential definitions of [ANNS v0.72.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.72.0).
+[Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
 
 ## What is proved
 
 In [Expression](Expression.lean), `Gamma.expression_at_of_normalized`
-gives the local formula in lines 912–919 of v7 for the supplied function
+gives the local formula in lines 912–919 of the paper for the supplied function
 and exponent. The two inputs on the **same** real function are
 
 * `ANNS.ChapterV.NormalizedAt C ℓ Φ`, including the equation, a smooth
@@ -28,7 +27,7 @@ $\pi$ times the paper's `thetaEntry` on $v$. Thus the sign in the
 punctured neighborhood follows from `Strong`.
 
 [Application](Application.lean) uses the finite subcover and tubular
-normalization already proved for v7. The main declarations are in
+normalization already proved for the paper. The main declarations are in
 `DivisorNeighborhoods.Gamma`.
 
 * `NormalizedPotential.finiteTypeData` supplies the level set and boundary
@@ -84,32 +83,50 @@ case the ANNS construction still has to supply `Strong` and
 `NormalizedAt C m Φ` for the same function at the actual type $m$.
 The other geometric and Koike–Ogawa inputs listed above remain.
 
-## Reproducing the optional verification
+## Tubular coordinates in Lemma 3.1
 
-Use the [base checkouts](../README.md) of ANNS v0.64.0 and Ueda at
-`93f9337745c16a3e8a3b735a3163d0e5160443fc`. For `--growth`, supply the
-unpacked ANNS snapshot `anns-ueda-two-1.zip` containing
-`ANNSUeda/ChapterV/SurfaceGrowth.lean` (archive SHA-256
-`f211849545a7a27aca0303352be9ddb02940a8332d5b6c92ad14bb87d8630500`).
-This development input is maintained separately by ANNS and is not part
-of v0.64.0. Run from the repository root with Python 3.10+ and an unused
-destination outside all inputs.
+[SuspensionTube](SuspensionTube.lean) proves
+`theorem_1_2_with_tube`. For the given suspension and family it proves
+`∀ z, LocalLineTube (T.curve z)` **before** the finite type and potential
+hypotheses. The previous theorem took this as an input on finite-type
+fibers. In the separate `lemma_3_1_with_tube`, finite type $m$ already
+supplies order one, since $m ≥ 1$.
+
+The construction supplies the coordinates used in the passage from the
+normal quadratic term to the connected level set in the paper, lines 920–922.
+
+* [TubeBase](TubeBase.lean) uses the projection and section of the
+  suspension to give the curve its charts. [NormalBundle](NormalBundle.lean)
+  uses the unitary changes of the first-order system for the normal line.
+* [TubePartition](TubePartition.lean) takes a finite subcover by the sets
+  where the bump functions are one. [TubeAverage](TubeAverage.lean) averages
+  transverse equations after changing to a common frame over the projection.
+  The order-one identity gives $t_{jk}u_k-u_j=u_j^2 g$ locally. The averaged
+  coordinate is therefore $u_j$ times a smooth factor equal to one on the
+  curve. This preserves the transverse differential.
+* [TubePair](TubePair.lean) and [TubeDerivative](TubeDerivative.lean)
+  prove invertibility of the derivative of the projection paired with
+  that coordinate. [TubeMap](TubeMap.lean) applies the smooth
+  [local inverse](TubeLocal.lean). Compactness and injectivity on the
+  curve give a [single inverse](TubeInverse.lean) near the zero section
+  with [smooth local formulas](TubeShrink.lean).
+* [UnitAtlas](UnitAtlas.lean) and [TubeRay](TubeRay.lean) give joint
+  smoothness in signed radius and unit normal, including at radius zero.
+  [TubeChart](TubeChart.lean) assembles the data of `LineTube`.
+
+This step constructs the local chart on each surface. The family
+`FamilyTube` and its embedding `TubeMap` into the threefold are still
+inputs. The finite type criterion, the potential with both ANNS properties,
+and the two remaining Koike–Ogawa inputs also remain external.
+
+## Verification
+
+Follow the [manifold build instructions](../README.md#reproduce-the-optional-build).
+The same [preparation script](../prepare.py) and [source hashes](../sources.json)
+cover this directory. In the prepared workspace, the following commands build
+the proofs and display the types and axiom dependencies of the [62 audited declarations](Audit.lean).
 
 ```sh
-python3 -B Bridges/Normalized/stage.py \
-  --anns /sources/anns-lean \
-  --ueda /sources/ueda-type-linearization-for-singular-curves \
-  --growth /sources/two-1 \
-  --dest "$HOME/v7-normalized"
-cd "$HOME/v7-normalized"
-lake exe cache get
 lake build Bridges.Normalized.Audit
 lake env lean Bridges/Normalized/Audit.lean
 ```
-
-[stage.py](stage.py) checks [sources.json](sources.json) for the additional
-33 ANNS, 20 ANNSUeda and 377 Ueda modules, using the base hash convention.
-It delegates base verification and staging to [prepare.py](../prepare.py).
-[Audit](Audit.lean) displays the hypotheses and checks all 37 additional
-declarations. Their axiom dependencies are confined to `propext`,
-`Classical.choice` and `Quot.sound`.

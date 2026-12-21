@@ -1,4 +1,4 @@
-import Bridges.Normalized.SuspensionType
+import Bridges.Normalized.SuspensionTube
 
 open DivisorNeighborhoods.Gamma
 
@@ -22,6 +22,12 @@ open DivisorNeighborhoods.Gamma
 #check SquareRetraction.system_infinite_iff
 #check lemma_3_1_of_anns
 #check theorem_1_2_of_anns
+
+#check Tube.coordinates
+#check Tube.assemble
+#check Tube.localTube
+#check lemma_3_1_with_tube
+#check theorem_1_2_with_tube
 
 #print axioms SurfaceModel.e
 #print axioms SurfaceModel.coord
@@ -61,3 +67,29 @@ open DivisorNeighborhoods.Gamma
 #print axioms SquareRetraction.system_infinite_iff
 #print axioms lemma_3_1_of_anns
 #print axioms theorem_1_2_of_anns
+
+#print axioms Tube.unit_frame
+#print axioms Tube.unitModel
+#print axioms Tube.unitCoord
+#print axioms Tube.unitAtlas
+#print axioms Tube.smooth_ray
+#print axioms Tube.normalBundle
+#print axioms Tube.locally
+#print axioms Tube.normal_change
+#print axioms Tube.normalFrames
+#print axioms Tube.base
+#print axioms Tube.invertible
+#print axioms Tube.inverse_near
+#print axioms Tube.local_inverse
+#print axioms Tube.pair_derivative
+#print axioms Tube.inverse_in_charts
+#print axioms Tube.local_pair
+#print axioms Tube.frameChart
+#print axioms Tube.ray_chart
+#print axioms Tube.partition
+#print axioms Tube.Coordinates
+#print axioms Tube.coordinates
+#print axioms Tube.assemble
+#print axioms Tube.localTube
+#print axioms lemma_3_1_with_tube
+#print axioms theorem_1_2_with_tube
