@@ -1,26 +1,80 @@
 {
-  "ANNS": {
-    "modules": 1735,
-    "sha256": "abd572e40a5f41fea3a84923f5363b2bbc28be18996e37202f5553598171dbf5"
+  "base": {
+    "ANNS": {
+      "modules": 1735,
+      "sha256": "abd572e40a5f41fea3a84923f5363b2bbc28be18996e37202f5553598171dbf5"
+    },
+    "Oka": {
+      "modules": 2013,
+      "sha256": "b85c219d19c4ccf13ba766acd71e44874ff41b547b7dc1609fdfddf497ecb602"
+    },
+    "UedaTypeLinearization": {
+      "modules": 554,
+      "sha256": "813fe0f53d5d7e1e76fb23d32abb205d6fc3b079ce0b15b29a964db6a66304d5"
+    },
+    "ANNSUeda": {
+      "modules": 47,
+      "sha256": "ad8e7f39bdd567ddebc9b01614aa8d9f968bd19dbe169ba5e252451ae55c7d86"
+    },
+    "ANNSUedaBridge": {
+      "modules": 17,
+      "sha256": "b7735f2390628864622744a5d2c4307e4496f00c157b22c05f077fcfca7854a8"
+    },
+    "ANNS.ChapterIII": {
+      "modules": 3254,
+      "sha256": "594fa76464b211ceda88d84bfdfb0c8a734e96842e1cec1f3bca08264e10a3e7"
+    }
   },
-  "Oka": {
-    "modules": 2013,
-    "sha256": "b85c219d19c4ccf13ba766acd71e44874ff41b547b7dc1609fdfddf497ecb602"
+  "suspension": {
+    "ANNS": {
+      "modules": 1754,
+      "sha256": "54de6ff9d8899a0e2d6adddd932da23c4b61fbbb4dafe770691b8c60aae73cd9"
+    },
+    "Oka": {
+      "modules": 2024,
+      "sha256": "b9427f8c80a798bec016712e10acfd1a7f962ceea3553ce5fe3cdd621507a6b9"
+    },
+    "UedaTypeLinearization": {
+      "modules": 554,
+      "sha256": "813fe0f53d5d7e1e76fb23d32abb205d6fc3b079ce0b15b29a964db6a66304d5"
+    },
+    "ANNSUeda": {
+      "modules": 116,
+      "sha256": "146b8dca66ae0ec43f532d5b8e86f1b61c0189e57c53fabfb5e49c8401b9b729"
+    },
+    "ANNSUedaBridge": {
+      "modules": 17,
+      "sha256": "b7735f2390628864622744a5d2c4307e4496f00c157b22c05f077fcfca7854a8"
+    },
+    "ANNS.ChapterIII": {
+      "modules": 3374,
+      "sha256": "18d35fb78af72ca293362869a92bd0abed76ca1008a117045913232df5a685ab"
+    }
   },
-  "UedaTypeLinearization": {
-    "modules": 554,
-    "sha256": "813fe0f53d5d7e1e76fb23d32abb205d6fc3b079ce0b15b29a964db6a66304d5"
-  },
-  "ANNSUeda": {
-    "modules": 47,
-    "sha256": "ad8e7f39bdd567ddebc9b01614aa8d9f968bd19dbe169ba5e252451ae55c7d86"
-  },
-  "ANNSUedaBridge": {
-    "modules": 17,
-    "sha256": "b7735f2390628864622744a5d2c4307e4496f00c157b22c05f077fcfca7854a8"
-  },
-  "ANNS.ChapterIII": {
-    "modules": 3254,
-    "sha256": "594fa76464b211ceda88d84bfdfb0c8a734e96842e1cec1f3bca08264e10a3e7"
+  "tubes": {
+    "ANNS": {
+      "modules": 1754,
+      "sha256": "54de6ff9d8899a0e2d6adddd932da23c4b61fbbb4dafe770691b8c60aae73cd9"
+    },
+    "Oka": {
+      "modules": 2024,
+      "sha256": "b9427f8c80a798bec016712e10acfd1a7f962ceea3553ce5fe3cdd621507a6b9"
+    },
+    "UedaTypeLinearization": {
+      "modules": 554,
+      "sha256": "813fe0f53d5d7e1e76fb23d32abb205d6fc3b079ce0b15b29a964db6a66304d5"
+    },
+    "ANNSUeda": {
+      "modules": 118,
+      "sha256": "d394352e25a2641164c4e2889bee75d191fb410730383f60e64579f5355c030d"
+    },
+    "ANNSUedaBridge": {
+      "modules": 17,
+      "sha256": "b7735f2390628864622744a5d2c4307e4496f00c157b22c05f077fcfca7854a8"
+    },
+    "ANNS.ChapterIII": {
+      "modules": 3374,
+      "sha256": "18d35fb78af72ca293362869a92bd0abed76ca1008a117045913232df5a685ab"
+    }
   }
 }

@@ -47,13 +47,14 @@ def fingerprint(src):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--anns", required=True, type=Path, help="ANNS v0.72.0 source root")
+    parser.add_argument("--anns", required=True, type=Path, help="ANNS v0.73.0 source root")
     parser.add_argument("--dest", required=True, type=Path, help="new workspace outside the source trees")
     args = parser.parse_args()
     src = sources(args.anns)
     actual = fingerprint(src)
     print(json.dumps(actual, indent=2))
-    if actual != json.loads((ROOT / "Bridges/sources.json").read_text()):
+    snapshots = json.loads((ROOT / "Bridges/sources.json").read_text())
+    if actual not in snapshots.values():
         raise SystemExit("Dependency snapshot differs from the verified sources.")
     dest = args.dest.resolve()
     for path in (ROOT, args.anns):
@@ -75,7 +76,7 @@ def main():
     for name in ("lean-toolchain", "DivisorNeighborhoods.lean", "Audit.lean", "lake-manifest.json"):
         (dest / name).write_bytes((ROOT / name).read_bytes())
     config = (ROOT / "lakefile.toml").read_text()
-    # Preserve the library layout and per-library options of ANNS v0.72.0.
+    # Preserve the library layout and per-library options of ANNS v0.73.0.
     for name in (*LIBS, "Bridges"):
         config += f'\n[[lean_lib]]\nname = "{name}"\n'
         if name in ("UedaTypeLinearization", "ANNSUeda", "ANNSUedaBridge"):
