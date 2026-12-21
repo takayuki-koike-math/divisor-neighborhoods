@@ -53,8 +53,7 @@ def main():
     src = sources(args.anns)
     actual = fingerprint(src)
     print(json.dumps(actual, indent=2))
-    snapshots = json.loads((ROOT / "Bridges/sources.json").read_text())
-    if actual not in snapshots.values():
+    if actual != json.loads((ROOT / "Bridges/sources.json").read_text()):
         raise SystemExit("Dependency snapshot differs from the verified sources.")
     dest = args.dest.resolve()
     for path in (ROOT, args.anns):
@@ -85,7 +84,7 @@ def main():
             config += ('leanOptions = { autoImplicit = true, relaxedAutoImplicit = false, '
                        'maxSynthPendingDepth = 3, pp.unicode.fun = true }\n')
     (dest / "lakefile.toml").write_text(config, encoding="utf-8")
-    print(f"Prepared {dest}. Run lake build DivisorNeighborhoods Bridges.Audit there.")
+    print(f"Prepared {dest}. See Bridges/README.md for the build and audit commands.")
 
 
 if __name__ == "__main__":
