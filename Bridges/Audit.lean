@@ -2675,6 +2675,17 @@ end
 #check Trace.AmbientQZero
 #check Trace.ambient_q_zero
 #check Trace.q_zero_of_real_chern
+#check ANNS.ChapterIII.GradientGraph.formula_164
+#check ANNS.ChapterII.OrderedCech.TopologicalComparison.SingularEdge.sheafMap_bijective
+#check Trace.power_step_bound
+#check Trace.analytic_descent_step
+#check Trace.retract_of_descent
+#check Trace.lc_of_local_chart_retraction
+#check Trace.support_lc
+#check Trace.divisor_support_locally_contractible
+#check Trace.compares_of_divisor
+#check Trace.real_chern_zero_iff_singular
+#check Trace.q_zero_of_singular_chern_of_comparison
 #check Trace.q_zero_of_singular_chern
 #check Trace.q_zero_of_singular_chern_smooth
 #check Trace.q_zero_of_singular_chern_retraction
@@ -2709,6 +2720,17 @@ end
 #print axioms Trace.AmbientQZero
 #print axioms Trace.ambient_q_zero
 #print axioms Trace.q_zero_of_real_chern
+#print axioms ANNS.ChapterIII.GradientGraph.formula_164
+#print axioms ANNS.ChapterII.OrderedCech.TopologicalComparison.SingularEdge.sheafMap_bijective
+#print axioms Trace.power_step_bound
+#print axioms Trace.analytic_descent_step
+#print axioms Trace.retract_of_descent
+#print axioms Trace.lc_of_local_chart_retraction
+#print axioms Trace.support_lc
+#print axioms Trace.divisor_support_locally_contractible
+#print axioms Trace.compares_of_divisor
+#print axioms Trace.real_chern_zero_iff_singular
+#print axioms Trace.q_zero_of_singular_chern_of_comparison
 #print axioms Trace.q_zero_of_singular_chern
 #print axioms Trace.q_zero_of_singular_chern_smooth
 #print axioms Trace.q_zero_of_singular_chern_retraction

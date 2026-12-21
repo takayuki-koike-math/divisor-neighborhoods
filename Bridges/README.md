@@ -11,7 +11,7 @@ Start with [`Trace.theorem_1_1_v7_complete`](TraceGTProofV7.lean) and its conclu
 [AfterTheorem11](AfterTheorem11.lean) contains the three applications in the paragraph after the theorem.
 
 * **Real first Chern class.** `Trace.q_zero_of_real_chern` proves $q_\omega(D)=0$ for every smooth reference metric when the real first Chern class of $[D]|_Y$ vanishes in constant-sheaf cohomology. [Compact restriction](TraceClassNear.lean) uses the comparison on neighborhoods in ANNS II.3.117. The [smooth change of frames](TraceFlatGauge.lean) comes from the flatness criterion and smooth classification in ANNS Chapter II. [Local primitives](TraceChernExact.lean) make the curvature exact near the support. [Ambient integration](TraceAmbientZero.lean) constructs the closed divisor current on an auxiliary relatively compact neighborhood and extends it to $X$. This argument uses no pseudoconvexity.
-* **Ordinary singular cohomology.** `Trace.q_zero_of_singular_chern` uses injectivity of the comparison map in degree two. [TraceRealSupport](TraceRealSupport.lean) proves injectivity for smooth support and for a neighborhood retract. Deriving it solely from analyticity for every singular support remains open in this formalization.
+* **Ordinary singular cohomology.** `Trace.q_zero_of_singular_chern` starts from the real Chern class in $H^2_{\mathrm{sing}}(Y,\mathbb R)$ as in the paper. It applies to singular and reducible support and allows multiplicities. [TraceSupportComparison](TraceSupportComparison.lean) proves the required injectivity from the [comparison theorem in ANNS II.3.81](https://github.com/takayuki-koike-math/anns-lean/blob/v0.72.0/ANNS/ChapterII/SingularEdgeSheaf.lean#L63-L64). To check local contractibility, take the squared modulus of a local equation. The [gradient inequality in ANNS III.2.57](https://github.com/takayuki-koike-math/anns-lean/blob/v0.72.0/ANNS/ChapterIII/GradientGraphTheorem.lean#L57-L60) bounds [the length of each step](SupportDescent.lean). The [continuous limit](SupportLimit.lean) retracts a sufficiently small ball into the zero set and fixes the points of the zero set in that ball. The [inclusion of smaller neighborhoods](SupportLocalTopology.lean) thus factors through a contractible ball. No triangulation, resolution or global retraction is assumed.
 * **Unitary flatness.** `Trace.unitary_and_levi_basis` starts with ANNS III.2.123 on the reduced support, including singular support. [Evaluation of frame changes](TraceUnitarySupport.lean) gives vanishing directly in sheaf cohomology. The conclusion gives unitary flatness on the original domain and a basis of neighborhoods with smooth Levi-flat boundary. Neither a comparison hypothesis nor a retraction is required.
 * **Class $(\beta)$.** `Trace.classBeta_iff` concerns a compact connected smooth reduced curve in a Kähler surface with topologically trivial normal bundle. [Normal coordinates](BetaNormal.lean) identify this assumption with topological triviality of the restricted divisor line. [Flat frames](BetaOrder.lean) give defining systems of every order. [Small sublevels](BetaNeighborhood.lean) give a relatively compact connected locally pseudoconvex open neighborhood with nonempty exterior. The reverse implication uses the equality case of Theorem 1.1.
 
@@ -357,8 +357,8 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Use one [ANNS v0.
 | Source group | Imported modules |
 | --- | ---: |
 | ANNS outside Chapter III | 1,735 |
-| ANNS Chapter III | 3,225 |
-| Oka | 2,002 |
+| ANNS Chapter III | 3,254 |
+| Oka | 2,013 |
 | UedaTypeLinearization | 554 |
 | ANNSUeda | 47 |
 | ANNSUedaBridge | 17 |

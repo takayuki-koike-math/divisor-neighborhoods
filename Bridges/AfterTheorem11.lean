@@ -1,6 +1,6 @@
 module
 
-public import Bridges.TraceRealSupport
+public import Bridges.TraceSupportComparison
 public import Bridges.TraceAmbientZero
 public import Bridges.BetaApplication
 public import Bridges.BetaNormal
@@ -57,7 +57,7 @@ theorem q_zero_of_real_chern (hn : 2 ≤ n) (h : RealChernZero p D hd hk) :
 include hy in
 /-- Ordinary singular cohomology version, with the precise condition
 on the comparison map. -/
-theorem q_zero_of_singular_chern (hn : 2 ≤ n)
+theorem q_zero_of_singular_chern_of_comparison (hn : 2 ≤ n)
     (hi : ComparesInDegreeTwo (supportOf A D) hk) (h : SingularRealChernZero p D hd hk) :
     letI := p.charted
     letI := p.complex ∞
@@ -65,12 +65,22 @@ theorem q_zero_of_singular_chern (hn : 2 ≤ n)
   q_zero_of_real_chern p D hd hk hy hn (real_of_singular p D hd hk hi h)
 
 include hy in
+/-- The statement after Theorem 1.1, with ordinary singular cohomology.
+Local contractibility and the comparison in degree two are proved from
+the local equations, including at singular points of the support. -/
+theorem q_zero_of_singular_chern (hn : 2 ≤ n) (h : SingularRealChernZero p D hd hk) :
+    letI := p.charted
+    letI := p.complex ∞
+    ∀ {kX : Kahler.Background (H n) X} (hkX : kX.IsKahler), AmbientQZero p D hn hd hkX :=
+  q_zero_of_real_chern p D hd hk hy hn ((real_chern_zero_iff_singular p D hd hk).mpr h)
+
+include hy in
 theorem q_zero_of_singular_chern_smooth (hn : 2 ≤ n)
     (hs : IsSubmanifold A (supportOf A D)) (h : SingularRealChernZero p D hd hk) :
     letI := p.charted
     letI := p.complex ∞
     ∀ {kX : Kahler.Background (H n) X} (hkX : kX.IsKahler), AmbientQZero p D hn hd hkX :=
-  q_zero_of_singular_chern p D hd hk hy hn (compares_of_smooth D hk hs) h
+  q_zero_of_singular_chern_of_comparison p D hd hk hy hn (compares_of_smooth D hk hs) h
 
 include hy in
 theorem q_zero_of_singular_chern_retraction (hn : 2 ≤ n)
@@ -78,7 +88,7 @@ theorem q_zero_of_singular_chern_retraction (hn : 2 ≤ n)
     letI := p.charted
     letI := p.complex ∞
     ∀ {kX : Kahler.Background (H n) X} (hkX : kX.IsKahler), AmbientQZero p D hn hd hkX :=
-  q_zero_of_singular_chern p D hd hk hy hn (compares_of_retraction D hk r) h
+  q_zero_of_singular_chern_of_comparison p D hd hk hy hn (compares_of_retraction D hk r) h
 
 end Degree
 
