@@ -1,13 +1,12 @@
 # Lemma 3.1 and Theorem 1.2 with the ANNS Chapter V potential
 
-This optional part uses the ANNS development snapshot `two-1`. The paper's
-ordinary build and [base verification](../README.md) are unchanged.
-The extension results of Section 4 are independent of this directory.
+These proofs use the smooth curve and potential definitions of [ANNS v0.72.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.72.0).
+[Theorem 1.3(2)](../FiniteGrowth.lean) shares the coordinate changes and transverse equation lemmas.
 
 ## What is proved
 
 In [Expression](Expression.lean), `Gamma.expression_at_of_normalized`
-gives the local formula in lines 912–919 of v7 for the supplied function
+gives the local formula in lines 912–919 of the paper for the supplied function
 and exponent. The two inputs on the **same** real function are
 
 * `ANNS.ChapterV.NormalizedAt C ℓ Φ`, including the equation, a smooth
@@ -28,7 +27,7 @@ $\pi$ times the paper's `thetaEntry` on $v$. Thus the sign in the
 punctured neighborhood follows from `Strong`.
 
 [Application](Application.lean) uses the finite subcover and tubular
-normalization already proved for v7. The main declarations are in
+normalization already proved for the paper. The main declarations are in
 `DivisorNeighborhoods.Gamma`.
 
 * `NormalizedPotential.finiteTypeData` supplies the level set and boundary
@@ -94,7 +93,7 @@ fibers. In the separate `lemma_3_1_with_tube`, finite type $m$ already
 supplies order one, since $m ≥ 1$.
 
 The construction supplies the coordinates used in the passage from the
-normal quadratic term to the connected level set in v7, lines 920–922.
+normal quadratic term to the connected level set in the paper, lines 920–922.
 
 * [TubeBase](TubeBase.lean) uses the projection and section of the
   suspension to give the curve its charts. [NormalBundle](NormalBundle.lean)
@@ -120,32 +119,14 @@ This step constructs the local chart on each surface. The family
 inputs. The finite type criterion, the potential with both ANNS properties,
 and the two remaining Koike–Ogawa inputs also remain external.
 
-## Reproducing the optional verification
+## Verification
 
-Use the [base checkouts](../README.md) of ANNS v0.64.0 and Ueda at
-`93f9337745c16a3e8a3b735a3163d0e5160443fc`. For `--growth`, supply the
-unpacked ANNS snapshot `anns-ueda-two-1.zip` containing
-`ANNSUeda/ChapterV/SurfaceGrowth.lean` (archive SHA-256
-`f211849545a7a27aca0303352be9ddb02940a8332d5b6c92ad14bb87d8630500`).
-This development input is maintained separately by ANNS and is not part
-of v0.64.0. Run from the repository root with Python 3.10+ and an unused
-destination outside all inputs.
+Follow the [manifold build instructions](../README.md#reproduce-the-optional-build).
+The same [preparation script](../prepare.py) and [source hashes](../sources.json)
+cover this directory. In the prepared workspace, the following commands build
+the proofs and display the types and axiom dependencies of the [62 audited declarations](Audit.lean).
 
 ```sh
-python3 -B Bridges/Normalized/stage.py \
-  --anns /sources/anns-lean \
-  --ueda /sources/ueda-type-linearization-for-singular-curves \
-  --growth /sources/two-1 \
-  --dest "$HOME/v7-normalized"
-cd "$HOME/v7-normalized"
-lake exe cache get
 lake build Bridges.Normalized.Audit
 lake env lean Bridges/Normalized/Audit.lean
 ```
-
-[stage.py](stage.py) checks [sources.json](sources.json) for the additional
-33 ANNS, 20 ANNSUeda and 377 Ueda modules, using the base hash convention.
-It delegates base verification and staging to [prepare.py](../prepare.py).
-[Audit](Audit.lean) displays the hypotheses and checks all 62 additional
-declarations. Their axiom dependencies are confined to `propext`,
-`Classical.choice` and `Quot.sound`.
