@@ -1,36 +1,37 @@
 # 因子の近傍と上田理論の Lean 形式化
 
-Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*, preprint.
+Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*, [arXiv:2612.26812](https://arxiv.org/abs/2612.26812).
 
 このリポジトリは上記論文の Lean 4 による補助資料です。数学的な主張と証明は論文を参照してください。
 
 [English](README.md) · [節ごとの証明案内](Bridges/README.md) · [検査手順](README.md#reproducing-the-checks)
 
-## 原稿の定理と Lean の対応
+## 論文の定理と Lean の対応
 
-以下はこのブランチの内容です。Lean の定理名には共通の名前空間 `DivisorNeighborhoods` を補ってください。
+定理1.1 と1.3 では、連結な $n$ 次元複素多様体 $X$（$n\geq 2$）上の零でない有効因子 $D$ を考え、被約台 $Y$ はコンパクトかつ連結とします。
 
 ### 定理1.1　局所擬凸な近傍と交点数
 
-[定理1.1 の証明](Bridges/TraceGTProofV7.lean) は、原稿の幾何学的仮定から $q_\omega(D)\leq 0$ と等号成立条件を示します。等号の場合には、平坦計量に関する標準切断の対数のカレント等式と、滑らかな Levi 平坦境界をもつ近傍基も得ます。
+[定理1.1 の証明](Bridges/TraceGTProofV7.lean) は、論文の幾何学的仮定から $q_\omega(D)\leq 0$ と等号成立条件を示します。等号の場合には、平坦計量に関する標準切断の対数のカレント等式と、滑らかな Levi 平坦境界をもつ近傍基も得ます。
 
 - [次数の同定](Bridges/TraceDegreeIdentificationV7.lean) と [計量独立性](Bridges/TraceDegreeAmbientV7.lean) により、序論の定義と式 (2.9) がつながります。[曲面の場合](Bridges/TraceGTSurfaceV7.lean) は整数の自己交点数についても結論を得ます。
 - [式 (2.8)](Bridges/README.md#integration-over-singular-components-in-28) では ANNS III.2.99 の直接版 Poincaré–Lelong 公式を使い、特異点解消を仮定せずに特異な既約成分を扱います。
-- [補題2.3 の境界正則性](Bridges/README.md#boundary-regularity-in-lemma-23) は、原稿で引用した Gilbarg–Trudinger 8.13 のうち、この証明で必要な場合を示しています。
+- [補題2.3 の境界正則性](Bridges/README.md#boundary-regularity-in-lemma-23) は、論文で引用した Gilbarg–Trudinger 8.13 のうち、この証明で必要な場合を示しています。
+- [定理1.1 直後の帰結](Bridges/AfterTheorem11.lean) には、特異コホモロジーでの実第一 Chern 類の消滅から $q_\omega(D)=0$ を導く証明、台上でユニタリ平坦な場合の帰結、Kähler 曲面で法束が位相的に自明な滑らかなコンパクト曲線についてのクラス $(\beta)$ の判定があります。
 
 ### 定理1.2　クラス $(\gamma)$ の例
 
-[`Gamma.theorem_1_2_with_tube`](Bridges/Normalized/SuspensionTube.lean) は、与えられた懸垂の族について、各曲面上で滑らかな管状座標を構成します。[補題3.1 の証明](Bridges/Normalized/README.md) には、ANNS の正規化されたポテンシャルから論文の局所表示を得る計算と、懸垂上で上田型の二つの定義を同定する議論も含まれます。
+[定理1.2 の存在証明](Bridges/Normalized/CycleExample.lean) は、連結な非コンパクト複素曲面と滑らかな楕円曲線の一組を構成し、三項を同時に証明します。[補題3.1 と例の構成](Bridges/Normalized/README.md) では、懸垂の族を貼り合わせ、単位円上で一様な管状近傍を取り、ANNS IV.7 と V.4.6 を使います。
 
-定理1.2 の証明には、位相的な貼り合わせ、パラメータについて一様な管状近傍の族、指定したループのホロノミー、1の冪根での有限型判定とポテンシャル、線形化できないことの判定、曲線上で関数値が有限であることが入力として残ります。
-
-保留中の [PR #27](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/27) から [#31](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/31) までを重ねた [存在定理](https://github.com/takayuki-koike-math/divisor-neighborhoods/blob/140051db70332b90cdef101ce01ac6f9d575a23f/Bridges/Normalized/CycleExample.lean) は、一つの曲面と楕円曲線に対して三項を同時に示します。法束の次数ゼロは整数係数の第一 Chern 類の消滅で表します。(3) では片方のホロノミーが自明な懸垂で、原点に集積する周期軌道をもつパラメータを選びます。小池・小川の定理1.5 の一般形の証明はこの結論に必要ありません。
+1. [横断座標で表した法束](Bridges/Normalized/TubeNormal.lean) の整数係数の第一 Chern 類が消滅するので、次数は零です。クラス $(\gamma)$ は、無限型であり、局所定義関数を局所定数のユニタリ遷移で貼れる近傍が存在しないという形で表します。
+2. 曲線の任意の開近傍の中に、曲線を含む相対コンパクト領域を取ります。その境界は滑らかで連結であり、全点で強擬凹です。
+3. 曲線上では $+\infty$ を許す連続関数が曲線の外で多重劣調和なら、曲線全体を含むある近傍で一様な実数上界を得ます。論文で小池・小川の定理1.5 を引用する箇所では、Baire の定理を適用する際に、論文と同じ開稠密集合の共通部分から[小周期をもつパラメータを選んで直接証明](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12)します。Pérez-Marco の結果を仮定する[別の証明](Bridges/Normalized/KOExample.lean)も収録しています。
 
 ### 定理1.3 (1) と系4.3　延長の障害と Levi 平坦なレベル集合
 
-原稿どおりユニタリ平坦延長と初期生成切断を固定する場合、[定理1.3 (1)](Bridges/ProofV7Statement.lean) と [系4.3](Bridges/OpenCriterion.lean) に追加の入力はありません。定理では有限の次数で延長が不可能になることを示します。系では、同じ比較層と生成切断について無限型と仮定し、台の近くでの階数評価と十分高い正則レベルの Levi 平坦性を示します。
+$Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。論文どおりユニタリ平坦延長と初期生成切断を固定する場合、[定理1.3 (1)](Bridges/ProofV7Statement.lean) と [系4.3](Bridges/OpenCriterion.lean) に追加の入力はありません。定理では、台に沿って発散する滑らかな多重劣調和関数が増大度の上界と Levi 階数 $\geq 2$ を満たすとき、ある正の次数で生成切断の延長が不可能になることを示します。系では同じ比較層と生成切断について無限型と仮定し、発散と増大度の条件の下で、台の近くでの Levi 階数 $\leq 1$ と、十分大きいすべての正則値に対応するレベル集合のコンパクト性と Levi 平坦性を示します。
 
-台上の平坦構造だけから出発する [構成](Bridges/FlatExtensionV7.lean) では、近傍から台への連続レトラクションを与えます。[PR #23](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) では ANNS II.3.117 に基づき、コンパクト性から直接延長を構成します。レトラクションの存在自体を証明する必要はなくなります。
+台上の平坦構造から始める[構成](Bridges/FlatExtensionV7.lean) は、近傍から台への連続レトラクションを入力に取ります。[PR #23](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/23) では ANNS II.3.117 に基づいてコンパクト性から直接延長を構成します。この部分は ANNS 側の関連モジュールの収録を待っています。
 
 ### 定理1.3 (2)　上田型と増大度の下限
 
@@ -45,6 +46,6 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。上記の多様体上の定理には [外部ライブラリを含む検査手順](Bridges/README.md#reproduce-the-optional-build) を使います。[ANNS v0.72.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.72.0) に同梱された上田理論と Oka のライブラリを使います。[補題3.1 の検査](Bridges/Normalized/Audit.lean) も同じ手順で実行できます。PR #23 の平坦延長と #31 の存在定理は検査対象外です。
+[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.73.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.73.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の六つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明までを扱います。台上からの平坦延長に関する PR #23 は今回の検査対象外です。
 
-[多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。原稿と Lean の定式化が一致するかどうかは数学的な確認を要します。
+[多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。論文と Lean の定式化が一致するかどうかは数学的な確認を要します。
