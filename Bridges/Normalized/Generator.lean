@@ -4,7 +4,7 @@ public import Bridges.Normalized.SmoothCurve
 public import ANNSUeda.Order
 
 /-!
-# A transverse equation in v7 generates the full ideal of the curve
+# A transverse equation in the paper generates the full ideal of the curve
 
 Use the principal stalk theorem for a hypersurface on a complex surface.
 Transversality makes the quotient by a local generator a unit, so the

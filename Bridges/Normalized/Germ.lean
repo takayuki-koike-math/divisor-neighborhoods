@@ -26,7 +26,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace (H 2) X]
     [IsManifold 𝓘(ℂ,H 2) ∞ X] {C Ω : Set X} {J : Type}
 
 /-- The pointwise condition in ANNS (311) is the local equation of
-order n in v7, with exactly the same multiplier at the chosen point. -/
+order n in the paper, with exactly the same multiplier at the chosen point. -/
 theorem order_iff (A : Cover C J Ω) (j k : J) (x : X)
     (h : x ∈ C ∩ (A.domain j ∩ A.domain k)) (c : ℂ) (n : ℕ) :
     scalar x c * germ A k x h.2.2 - germ A j x h.2.1 ∈ ideal C x ^ (n+1) ↔

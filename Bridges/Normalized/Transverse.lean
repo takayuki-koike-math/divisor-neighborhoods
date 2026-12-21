@@ -58,7 +58,7 @@ theorem coord_regular (hs : Smooth C) (A : Cover C J Ω) (j : J)
   exact zero_ne_one (congrArg (fun T : ℂ × ℂ →L[ℂ] ℂ => T (0,1)) h)
 
 /-- Keep the same domains and equations when passing from an ANNS system
-to the local data defining the order in v7. -/
+to the local data defining the order in the paper. -/
 def transverse (hs : Smooth C) (A : System C J Ω) (j : J) :
     VersionSeven.CurveEquations.Transverse C where
   V := A.domain j
