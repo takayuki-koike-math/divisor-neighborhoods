@@ -8,7 +8,7 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 ## 原稿の定理と Lean の対応
 
-以下は `main` の内容です。Lean の定理名には共通の名前空間 `DivisorNeighborhoods` を補ってください。
+以下はこのブランチの内容です。Lean の定理名には共通の名前空間 `DivisorNeighborhoods` を補ってください。
 
 ### 定理1.1　局所擬凸な近傍と交点数
 
@@ -22,7 +22,7 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 [`Gamma.theorem_1_2_of_orders`](Bridges/GammaOrdersV7.lean) は懸垂の族を用います。無限位数のパラメータで任意の有限次数まで横断方程式を補正する部分、補題3.1、Baire の議論などが含まれます。
 
-`main` には、位相的な貼り合わせ、管状近傍の族、指定したループのホロノミー、1の冪根での有限型判定とポテンシャル、線形化できないことの判定、曲線上で関数値が有限であることが入力として残ります。
+定理1.2 の証明には、位相的な貼り合わせ、管状近傍の族、指定したループのホロノミー、1の冪根での有限型判定とポテンシャル、線形化できないことの判定、曲線上で関数値が有限であることが入力として残ります。
 
 [PR #24](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/24) から [#31](https://github.com/takayuki-koike-math/divisor-neighborhoods/pull/31) までを重ねた [存在定理](https://github.com/takayuki-koike-math/divisor-neighborhoods/blob/140051db70332b90cdef101ce01ac6f9d575a23f/Bridges/Normalized/CycleExample.lean) は、一つの曲面と楕円曲線に対して三項を同時に示します。法束の次数ゼロは整数係数の第一 Chern 類の消滅で表します。(3) では片方のホロノミーが自明な懸垂で、原点に集積する周期軌道をもつパラメータを選びます。小池・小川の定理1.5 の一般形の証明はこの結論に必要ありません。
 
@@ -34,15 +34,17 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 ### 定理1.3 (2)　上田型と増大度の下限
 
-[上田型と最初の延長障害の同定](Bridges/CurveIntrinsicV7.lean)、横断座標と $r_Y$ の比較、無限型で下限を取る集合が空になることは証明に含まれます。一般の滑らかな曲線の正の有限型 $\ell$ に対し、[`UedaGrowthAtType`](Bridges/CurveIntrinsicV7.lean#L320) の二つの入力が残ります。
+[最終定理](Bridges/FiniteGrowth.lean) では、滑らかな被約曲線について、上田型が許される増大指数の下限に一致することを示します。曲線上の制限束にユニタリ平坦構造を与えた形、延長と生成切断を固定した形、法束から出発する形があります。
 
-1. 各 $a>\ell$ に対して、曲線全体の穴あき近傍で滑らかかつ強多重劣調和で、局所的に $|w|^{-a}$ と同程度に増大する関数が存在すること。
-2. $0<c<\ell$ で $o(|w|^{-c})$ の滑らかな多重劣調和関数は、少なくとも一点の穴あき近傍で定数になること。
+[横断方程式の比較](Bridges/FiniteOrder.lean) と [逆向きの比較](Bridges/FiniteCurve.lean) により、論文で使う上田型と ANNS の有限型の次数が一致します。正の有限型 $\ell$ の場合に必要な次の二つは、ANNS V.4.6 から導きます。
 
-ANNS V.4.6 の有限型の結果をこの形で使うには、一般の曲線について上田型、局所座標、増大度、多重劣調和性の定義を対応づける必要があります。
+1. [存在](Bridges/FiniteUpper.lean)　各 $a>\ell$ に対して、曲線全体の穴あき近傍で滑らかかつ強多重劣調和で、局所的に $|w|^{-a}$ と同程度に増大する関数が存在します。
+2. [定数性](Bridges/FiniteLower.lean)　$0<c<\ell$ で $o(|w|^{-c})$ の滑らかな多重劣調和関数について、上田の定数性定理を適用します。候補の増大指数 $b<\ell$ に対して $b<c<\ell$ を選ぶと、曲線に沿った発散に矛盾します。
+
+無限型の場合は定理1.3 (1) を使い、下限を取る集合が空であることを示します。
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。上記の多様体上の定理には [外部ライブラリを含む検査手順](Bridges/README.md#reproduce-the-optional-build) を使います。PR #23〜#31 は ANNS 側の収録を待っているため、この手順の対象外です。
+[基本部分](CORE.md) は mathlib のみで検査できます。上記の多様体上の定理には [外部ライブラリを含む検査手順](Bridges/README.md#reproduce-the-optional-build) を使います。ANNS v0.72.0 に同梱された上田理論と Oka のライブラリを使います。保留中の PR と共有する座標計算を含みます。PR #23 の平坦延長と #31 の存在定理は検査対象外です。
 
 [多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。原稿と Lean の定式化が一致するかどうかは数学的な確認を要します。

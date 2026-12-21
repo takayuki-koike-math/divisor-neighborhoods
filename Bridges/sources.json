@@ -1,22 +1,26 @@
 {
   "ANNS": {
-    "modules": 1664,
-    "sha256": "187087c16430f1c045ff15fa910c35324436a634ea4e14e61d0ec60927eb3955"
+    "modules": 1729,
+    "sha256": "292cc72892687a2cf99ac60bee36239c18193cc9daf4daf6393257f2e7dc1482"
   },
   "Oka": {
     "modules": 2002,
     "sha256": "261209d2069060a8a74d3cef9dd4d50844e70c1e1903046a17b28138bed58f82"
   },
   "UedaTypeLinearization": {
-    "modules": 177,
-    "sha256": "748fb156fd9042f0699ef28de8c5770d5315ca3e8f0b30896f1044d4213a77e5"
+    "modules": 554,
+    "sha256": "813fe0f53d5d7e1e76fb23d32abb205d6fc3b079ce0b15b29a964db6a66304d5"
   },
-  "SiegelMajorant": {
-    "modules": 31,
-    "sha256": "95b6772d590127d12212f38630240ffa5eca04dc4f439fe52f4bc50f73ca37ad"
+  "ANNSUeda": {
+    "modules": 47,
+    "sha256": "ad8e7f39bdd567ddebc9b01614aa8d9f968bd19dbe169ba5e252451ae55c7d86"
+  },
+  "ANNSUedaBridge": {
+    "modules": 17,
+    "sha256": "b7735f2390628864622744a5d2c4307e4496f00c157b22c05f077fcfca7854a8"
   },
   "ANNS.ChapterIII": {
-    "modules": 3140,
-    "sha256": "14e5aaacf8b96039fe18da5a2cf1306f1eb29151115a031fe23f4143e238051f"
+    "modules": 3225,
+    "sha256": "1529ce16fdb9b44b883c5c62be4244b7513bc1e46504919292d7dacefedb9b91"
   }
 }

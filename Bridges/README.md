@@ -284,6 +284,15 @@ The conclusion is that for some $m\ge 1$ no generating section on $Y_m$ restrict
 
 ## Theorem 1.3(2)
 
+Start with [FiniteGrowth](FiniteGrowth.lean). The declaration `VersionSeven.theorem_1_3_2` uses the unitary flat structure on the restricted divisor line. The variants `theorem_1_3_2_fixed` and `theorem_1_3_2_normal` start with a fixed comparison and generator or with the normal line. All three use the same proof of `UedaGrowthAtType`.
+
+1. [FiniteCurve](FiniteCurve.lean) uses the adapted coordinates for the distance comparison to identify the smooth support with an ANNS smooth curve. A finite subcover restricts an ANNS system to transverse equations of the same order.
+2. [FiniteOrder](FiniteOrder.lean) recovers the locally constant multipliers on the curve by uniqueness of the normal derivative ratio. The [neighborhood retraction](CurveTypeV7.lean) for a smooth compact submanifold extends them to smaller ambient overlaps. Thus for every positive integer $m$, the ANNS finite type is $m$ precisely when the supremum of the intrinsic orders is $m$.
+3. [FiniteUpper](FiniteUpper.lean) applies `ANNS.ChapterV.theorem_4_6_factor` to produce a single strict potential on a punctured neighborhood of the entire curve, with local two-sided estimates in transverse coordinates. [FiniteLower](FiniteLower.lean) supplies the local little-o tests to `ANNS.ChapterV.theorem_4_6_local`. This yields the constant germ that contradicts blow-up.
+4. The earlier lemmas below expose the intermediate arguments. The final proof supplies both finite-type results and retains the infinite-type argument from part (1). The [audit](Audit.lean) checks all three final types and their axiom dependencies.
+
+### Intermediate statements
+
 [GrowthV7](GrowthV7.lean) defines `comparisonType` by the first failed lift of the prescribed generator, using the restriction maps from part (1). Each potential in `curveExponents` lives on its own punctured open neighborhood. In the infinite case `curveExponents_empty` applies part (1) directly. It needs neither distance comparison nor Ueda's finite type estimates.
 
 [DistanceV7](DistanceV7.lean) compares $r_Y$ with the actual distance to $Y$ by coordinate projection, nearest points and compactness. It assumes adapted charts with the local equation as the second coordinate and local bi-Lipschitz bounds for the ambient distance. `VersionSeven.theorem_1_3_2_v7` combines this comparison with the intermediate exponent argument of [Order](../DivisorNeighborhoods/Order.lean). Its conclusion is the infimum formula for `comparisonType`. It retains the Kähler neighborhood, flat extension and generator from part (1), along with Ueda's existence and constancy results in the finite case. The comparison in the paper, lines 319–324, is treated below using defining equations.
@@ -330,20 +339,22 @@ $$
 
 ## Reproduce the optional build
 
-Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. The ANNS v0.69.0 release includes `ANNS/ChapterIII/DirectLelongPoincare.lean`. The same checkout supplies the Oka sources. [sources.json](sources.json) pins the imported files by content. The input trees are read only. This repository contains no copies of the external sources.
+Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Use one [ANNS](https://github.com/takayuki-koike-math/anns-lean) v0.72.0 checkout. It includes Oka, the [Ueda linearization project](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves) modules used here and the proof of V.4.6. The separate `--ueda` checkout used by earlier versions is no longer needed.
 
-| Flag | Input | Imported modules |
-| --- | --- | ---: |
-| `--anns` | [ANNS v0.69.0](https://github.com/takayuki-koike-math/anns-lean/tree/9147a582240eb48faed7cfb335d9bfc80b8b978f) including OrderedEigenvalues, I.8.40, III.2.72, III.2.96–99, III.2.144–146 and curve normalization | 1,664 + 3,140 from Chapter III |
-| `--oka` (defaults to `--anns`) | [Oka in ANNS v0.69.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.69.0/Oka) | 2,002 |
-| `--ueda` | [Ueda at 93f9337](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc), containing `LeanProjects` | 177 + 31 from SiegelMajorant |
+| Source group | Imported modules |
+| --- | ---: |
+| ANNS outside Chapter III | 1,729 |
+| ANNS Chapter III | 3,225 |
+| Oka | 2,002 |
+| UedaTypeLinearization | 554 |
+| ANNSUeda | 47 |
+| ANNSUedaBridge | 17 |
 
-Run from the repository root with the two checkouts above. Choose an unused destination outside every input tree.
+Run from the repository root. Choose an unused destination outside both source trees.
 
 ```sh
 python3 Bridges/prepare.py \
   --anns /sources/anns-lean \
-  --ueda /sources/ueda-type-linearization-for-singular-curves \
   --dest "$HOME/divisor-verification"
 cd "$HOME/divisor-verification"
 lake exe cache get
@@ -352,6 +363,6 @@ lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
 ```
 
-[prepare.py](prepare.py) follows imports, checks the five groups against [sources.json](sources.json) and stages copies in the new workspace. It never runs Lake in an input tree. The optional flags `--third` and `--oka` select separate roots for Chapter III and Oka, respectively. The imported modules must still match the verified sources. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
+[prepare.py](prepare.py) follows imports from the Lean files under `Bridges/`, checks the six source groups against [sources.json](sources.json), then stages copies in the new workspace. It never runs Lake in an input tree. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
 Inspect the types as well as the dependencies reported by the [core audit](../Audit.lean) and the [manifold audit](Audit.lean). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.

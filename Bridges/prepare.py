@@ -1,7 +1,6 @@
-"""Stage the v7 cross-library proofs in a new, independent Lake workspace.
+"""Stage the manifold proofs in an independent Lake workspace.
 
-Inputs are source-only. This script never invokes Lake in an input tree.
-Run with Python 3.10+ on Linux or WSL. See README.md for exact editions.
+Use Python 3.10+ on Linux or WSL. The ANNS checkout is read only.
 """
 import argparse
 import hashlib
@@ -10,58 +9,22 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-LIBS = ("ANNS", "Oka", "UedaTypeLinearization", "SiegelMajorant")
+LIBS = ("ANNS", "Oka", "UedaTypeLinearization", "ANNSUeda", "ANNSUedaBridge")
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+([\w.]+)", re.M)
 REV = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
-UEDA_LIBS = ("UedaTypeLinearization", "SiegelMajorant")
 
 
-def stage_ueda(dest, manifest):
-    """Preserve the original Lake package names and Lean options at round 84."""
-    for lib in UEDA_LIBS:
-        pkg = dest / "LeanProjects" / lib
-        pkg.mkdir(parents=True)
-        req = ('name = "SiegelMajorant"\npath = "../SiegelMajorant"'
-               if lib == "UedaTypeLinearization" else
-               'name = "mathlib"\nscope = "leanprover-community"\nrev = "v4.37.0-rc1"')
-        config = f"""name = "{lib}"
-version = "0.1.0"
-defaultTargets = ["{lib}"]
-
-[leanOptions]
-pp.unicode.fun = true
-relaxedAutoImplicit = false
-weak.linter.mathlibStandardSet = true
-maxSynthPendingDepth = 3
-
-[[require]]
-{req}
-
-[[lean_lib]]
-name = "{lib}"
-"""
-        (pkg / "lakefile.toml").write_text(config, encoding="utf-8")
-        manifest["packages"].insert(0, {
-            "type": "path", "scope": "", "name": lib, "manifestFile": "lake-manifest.json",
-            "inherited": lib == "SiegelMajorant", "dir": f"LeanProjects/{lib}",
-            "copy": False, "configFile": "lakefile.toml",
-        })
-
-
-def sources(anns, third, oka, ueda):
-    roots = {"ANNS": anns, "Oka": oka,
-             "SiegelMajorant": ueda / "LeanProjects/SiegelMajorant",
-             "UedaTypeLinearization": ueda / "LeanProjects/UedaTypeLinearization"}
+def sources(anns):
+    """Follow the imports of the local proofs, including the ANNS curve libraries."""
     result = {}
-    queue = [p.read_text(encoding="utf-8") for p in (ROOT / "Bridges").glob("*.lean")]
+    queue = [p.read_text(encoding="utf-8") for p in (ROOT / "Bridges").rglob("*.lean")]
     while queue:
         for module in IMPORT.findall(queue.pop()):
             top = module.split(".")[0]
-            if top not in roots or module in result:
+            if top not in LIBS or module in result:
                 continue
-            folder = third if module.startswith("ANNS.ChapterIII.") else roots[top]
-            path = folder.joinpath(*module.split(".")).with_suffix(".lean")
-            if not path.resolve().is_relative_to(folder.resolve()):
+            path = anns.joinpath(*module.split(".")).with_suffix(".lean")
+            if not path.resolve().is_relative_to(anns.resolve()):
                 raise ValueError(f"outside source root: {path}")
             s = path.read_text(encoding="utf-8-sig")
             result[module] = s
@@ -84,48 +47,44 @@ def fingerprint(src):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("anns", "ueda", "dest"):
-        parser.add_argument("--" + name, required=True, type=Path)
-    parser.add_argument("--third", type=Path, help="Chapter III source root (defaults to --anns)")
-    parser.add_argument("--oka", type=Path, help="Oka source root (defaults to --anns)")
+    parser.add_argument("--anns", required=True, type=Path, help="ANNS v0.72.0 source root")
+    parser.add_argument("--dest", required=True, type=Path, help="new workspace outside the source trees")
     args = parser.parse_args()
-    if args.third is None:
-        args.third = args.anns
-    if args.oka is None:
-        args.oka = args.anns
-    src = sources(args.anns, args.third, args.oka, args.ueda)
+    src = sources(args.anns)
     actual = fingerprint(src)
     print(json.dumps(actual, indent=2))
     if actual != json.loads((ROOT / "Bridges/sources.json").read_text()):
         raise SystemExit("Dependency snapshot differs from the verified sources.")
     dest = args.dest.resolve()
-    for path in (ROOT, args.anns, args.third, args.oka, args.ueda):
+    for path in (ROOT, args.anns):
         if dest.is_relative_to(path.resolve()):
             raise SystemExit("Choose an empty location outside every input tree.")
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
     if not any(p["name"] == "mathlib" and p["rev"] == REV for p in manifest["packages"]):
         raise SystemExit("Unexpected mathlib revision.")
     dest.mkdir(parents=True, exist_ok=False)
-    stage_ueda(dest, manifest)
     for name, value in src.items():
-        lib = name.split(".")[0]
-        root = dest / "LeanProjects" / lib if lib in UEDA_LIBS else dest
-        path = root.joinpath(*name.split(".")).with_suffix(".lean")
+        path = dest.joinpath(*name.split(".")).with_suffix(".lean")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(value, encoding="utf-8")
     for name in ("DivisorNeighborhoods", "Bridges"):
-        (dest / name).mkdir()
-        for path in (ROOT / name).glob("*.lean"):
-            (dest / name / path.name).write_bytes(path.read_bytes())
-    for name in ("lean-toolchain", "DivisorNeighborhoods.lean", "Audit.lean"):
+        for path in (ROOT / name).rglob("*.lean"):
+            out = dest / path.relative_to(ROOT)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(path.read_bytes())
+    for name in ("lean-toolchain", "DivisorNeighborhoods.lean", "Audit.lean", "lake-manifest.json"):
         (dest / name).write_bytes((ROOT / name).read_bytes())
-    (dest / "lake-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     config = (ROOT / "lakefile.toml").read_text()
-    config += '\n[[require]]\nname = "UedaTypeLinearization"\npath = "LeanProjects/UedaTypeLinearization"\n'
-    for name in ("ANNS", "Oka", "Bridges"):
+    # Preserve the library layout and per-library options of ANNS v0.72.0.
+    for name in (*LIBS, "Bridges"):
         config += f'\n[[lean_lib]]\nname = "{name}"\n'
+        if name in ("UedaTypeLinearization", "ANNSUeda", "ANNSUedaBridge"):
+            config += f'globs = ["{name}.+"]\n'
+        if name == "UedaTypeLinearization":
+            config += ('leanOptions = { autoImplicit = true, relaxedAutoImplicit = false, '
+                       'maxSynthPendingDepth = 3, pp.unicode.fun = true }\n')
     (dest / "lakefile.toml").write_text(config, encoding="utf-8")
-    print(f"Prepared {dest}. Run lake build Bridges.Audit there.")
+    print(f"Prepared {dest}. Run lake build DivisorNeighborhoods Bridges.Audit there.")
 
 
 if __name__ == "__main__":

@@ -37,6 +37,7 @@ import Bridges.TraceFramesV7
 import Bridges.TracePotentialV7
 import Bridges.GammaOrdersV7
 import Bridges.CurveNormalV7
+import Bridges.FiniteGrowth
 import Bridges.TraceEllipticV7
 import Bridges.TraceVolumeV7
 import Bridges.GammaFlatV7
@@ -2625,3 +2626,28 @@ end
 #print axioms Weights.potential_factor_near
 #print axioms powerBoundAt_iff
 #print axioms uniform_power_iff
+
+-- The two finite-type results from ANNS V.4.6 and the three formulations.
+#check VersionSeven.intrinsic_of_hasOrder
+#check VersionSeven.hasOrder_of_intrinsic
+#check VersionSeven.smooth_curve_anns
+#check VersionSeven.intrinsicType_le_iff
+#check VersionSeven.finiteType_iff_intrinsic
+#check VersionSeven.upper_of_anns
+#check VersionSeven.lower_of_anns
+#check VersionSeven.uedaGrowthAtType_of_anns
+#check VersionSeven.theorem_1_3_2
+#check VersionSeven.theorem_1_3_2_fixed
+#check VersionSeven.theorem_1_3_2_normal
+
+#print axioms VersionSeven.intrinsic_of_hasOrder
+#print axioms VersionSeven.hasOrder_of_intrinsic
+#print axioms VersionSeven.smooth_curve_anns
+#print axioms VersionSeven.intrinsicType_le_iff
+#print axioms VersionSeven.finiteType_iff_intrinsic
+#print axioms VersionSeven.upper_of_anns
+#print axioms VersionSeven.lower_of_anns
+#print axioms VersionSeven.uedaGrowthAtType_of_anns
+#print axioms VersionSeven.theorem_1_3_2
+#print axioms VersionSeven.theorem_1_3_2_fixed
+#print axioms VersionSeven.theorem_1_3_2_normal
