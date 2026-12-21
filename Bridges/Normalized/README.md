@@ -6,7 +6,8 @@ The smaller build uses the ANNS development snapshot `two-1`. The
 ordinary build and [base verification](../README.md) are unchanged.
 The extension results of Section 4 are independent of this directory.
 
-For the final statement, see [all three assertions of Theorem 1.2](#all-three-assertions-of-theorem-12).
+For the final statements, see [the selected example](#uniform-closed-tubes-and-the-selected-example)
+and [finiteness in (3)](#finiteness-on-the-curve-in-theorem-123).
 The earlier steps below list their own intermediate hypotheses.
 
 ## What is proved
@@ -271,10 +272,10 @@ archive, `NormalGauge` and `NormalChern`.
 
 ## Finiteness on the curve in Theorem 1.2(3)
 
-The conditional proof in [KOExample](KOExample.lean) gives `Tubes.theorem_1_2_from_dynamics`.
+[KOExample](KOExample.lean) gives `Tubes.theorem_1_2_from_dynamics`.
 It uses the **same** parameter, surface, curve and tube as (1) and (2).
 For the non-linearizable germ with irrational multiplier chosen in §3,
-this proof of (3) uses [`PerezMarco`](Recurrence.lean). This
+the remaining input to (3) is [`PerezMarco`](Recurrence.lean). This
 one-variable statement contains no hypothesis on a function on the surface.
 
 In every disk about zero there is a nontrivial compact set $K$ invariant
@@ -306,55 +307,6 @@ has identity holonomy.
   [CurveFiniteness](CurveFiniteness.lean) proves
   `koike_ogawa_finite` for the marked pair. Compactness gives the
   bound on a neighborhood. Only this consequence of Theorem 1.5 is used.
-
-## All three assertions of Theorem 1.2
-
-The entry point is [CycleExample](CycleExample.lean),
-`DivisorNeighborhoods.Gamma.Family.Tubes.theorem_1_2_v7`. It gives one
-connected noncompact surface and one smooth elliptic curve satisfying
-(1), (2) and (3) without additional hypotheses. The imports of this
-statement do not include `KOExample`, `Recurrence` or `HedgehogOrbit`.
-
-The proof makes a more specific choice inside the Baire intersection
-of §3. The statement is existential. We do not assert the small-cycle
-condition for every parameter in that intersection.
-
-1. [CycleChoice](CycleChoice.lean) and [SmallCycles](SmallCycles.lean)
-   keep all the open conditions $G_j$ in the paper. Following
-   [Ueda, §5, no. 4](https://doi.org/10.1215/kjm/1250521670), for each
-   $e=1/(j+1)$ also require some $m>0$ with
-   $|\lambda^m-1|<(e/2^m)^{2^m-1}$. Each condition is open and contains
-   every root of unity. The product of the roots of
-   $(f_\lambda^m(w)-w)/w$ gives a nonzero periodic orbit inside the
-   disk of radius $e$ for a non-root parameter.
-2. In the same choice, omit the countably many algebraic parameters.
-   [TranscendentalCycle](TranscendentalCycle.lean) checks that the
-   multiplier $d$ at a nonzero periodic point cannot have modulus one.
-   A field embedding sends $\lambda$ to $100\lambda$ and therefore
-   $\overline{\lambda}=1/\lambda$ to $1/(100\lambda)$. The two
-   transported nonzero cycles are expanding by direct estimates.
-   This contradicts the transported equality $d\overline d=1$.
-   Only polynomial identities are transported.
-3. Use the compact leaf argument of
-   [Koike, Forum Math., Remark 3.4](https://doi.org/10.1515/forum-2018-0228)
-   in the actual suspension of §3. The first generator is the identity.
-   [CyclePair](CyclePair.lean) uses the analytic inverse from ANNS to
-   reverse the second generator in the attracting case.
-   [CycleTrap](CycleTrap.lean) keeps one half-orbit in a compact annulus.
-   In the expanding direction, [CycleExit](CycleExit.lean) uses Cauchy's
-   estimate to obtain nearby points leaving a fixed disk.
-4. [CycleSegments](CycleSegments.lean) keeps the evaluation point fixed
-   while extending the cylinder in the contracting direction.
-   [AffineCylinder](AffineCylinder.lean) and [AffineLeaf](AffineLeaf.lean)
-   compare the two boundary bounds by a harmonic affine function of the
-   height. In [CycleBound](CycleBound.lean) the contribution of the
-   cycle-dependent bound tends to zero. The fixed outer bound contradicts
-   blow-up over the origin in [ForumFiniteness](ForumFiniteness.lean).
-   The transverse disc and compactness arguments above finish (3).
-
-This use of Remark 3.4 proves the needed estimate directly in degree
-two. It does not assume a general theorem on the number of nonrepelling
-cycles. The general Pérez-Marco results remain separate from this proof.
 
 ## Reproducing the marked verification
 
@@ -389,8 +341,6 @@ lake build Bridges.Normalized.TubeAudit
 lake env lean Bridges/Normalized/TubeAudit.lean
 lake build Bridges.Normalized.KOAudit
 lake env lean Bridges/Normalized/KOAudit.lean
-lake build Bridges.Normalized.CycleAudit
-lake env lean Bridges/Normalized/CycleAudit.lean
 ```
 
 [MarkedAudit](MarkedAudit.lean) displays the ANNS inputs, the period
@@ -400,8 +350,7 @@ public declarations of the family construction and the three existing
 coordinate lemmas now shared with [LiftChart](LiftChart.lean).
 [TubeAudit](TubeAudit.lean) checks the 100 declarations for the closed
 tubes, Chern class and selected example. [KOAudit](KOAudit.lean) checks the
-28 declarations of the conditional proof. [CycleAudit](CycleAudit.lean)
-checks 27 declarations including the unconditional Theorem 1.2.
+28 declarations above, including the final implication for (3).
 
 ## Reproducing the smaller verification
 
