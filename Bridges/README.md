@@ -6,6 +6,17 @@ All names below are relative to `DivisorNeighborhoods`. [Audit.lean](Audit.lean)
 
 Start with [`Trace.theorem_1_1_v7_complete`](TraceGTProofV7.lean) and its conclusion `Trace.DegreeAndNeighborhoods`. The [boundary regularity argument](#boundary-regularity-in-lemma-23) closes the last implication in the earlier direct formulation.
 
+### Consequences of Theorem 1.1
+
+[AfterTheorem11](AfterTheorem11.lean) contains the three applications in the paragraph after the theorem.
+
+* **Real first Chern class.** `Trace.q_zero_of_real_chern` proves $q_\omega(D)=0$ for every smooth reference metric when the real first Chern class of $[D]|_Y$ vanishes in constant-sheaf cohomology. [Compact restriction](TraceClassNear.lean) uses the comparison on neighborhoods in ANNS II.3.117. The [smooth change of frames](TraceFlatGauge.lean) comes from the flatness criterion and smooth classification in ANNS Chapter II. [Local primitives](TraceChernExact.lean) make the curvature exact near the support. [Ambient integration](TraceAmbientZero.lean) constructs the closed divisor current on an auxiliary relatively compact neighborhood and extends it to $X$. This argument uses no pseudoconvexity.
+* **Ordinary singular cohomology.** `Trace.q_zero_of_singular_chern` uses injectivity of the comparison map in degree two. [TraceRealSupport](TraceRealSupport.lean) proves injectivity for smooth support and for a neighborhood retract. Deriving it solely from analyticity for every singular support remains open in this formalization.
+* **Unitary flatness.** `Trace.unitary_and_levi_basis` starts with ANNS III.2.123 on the reduced support, including singular support. [Evaluation of frame changes](TraceUnitarySupport.lean) gives vanishing directly in sheaf cohomology. The conclusion gives unitary flatness on the original domain and a basis of neighborhoods with smooth Levi-flat boundary. Neither a comparison hypothesis nor a retraction is required.
+* **Class $(\beta)$.** `Trace.classBeta_iff` concerns a compact connected smooth reduced curve in a Kähler surface with topologically trivial normal bundle. [Normal coordinates](BetaNormal.lean) identify this assumption with topological triviality of the restricted divisor line. [Flat frames](BetaOrder.lean) give defining systems of every order. [Small sublevels](BetaNeighborhood.lean) give a relatively compact connected locally pseudoconvex open neighborhood with nonempty exterior. The reverse implication uses the equality case of Theorem 1.1.
+
+### Proof of Theorem 1.1
+
 [Trace](../DivisorNeighborhoods/Trace.lean) models the local equations of Lemmas 2.2 and 2.3 on nested zero extensions. `Trace.DirichletExhaustion.toSmooth` uses Riesz representation, proves strong convergence in the Dirichlet space and of the traces in $L^2$, and extracts a weakly convergent subsequence of Hessians. It uses test pairings to identify the weighted limit. Only the right hand side needs to be approximable by the local trace spaces.
 
 [TraceMetricV7](TraceMetricV7.lean) constructs $h=e^f h_0$ and proves (2.10) on the whole domain, including the divisor. In the normalization $i\Theta/(2\pi)$ the correction subtracts $dd^c f$. `Trace.basis_of_dirichlet_exhaustions` proves $q\leq 0$, with equality exactly when this corrected metric has zero curvature. In that case [TraceV7](TraceV7.lean) uses regular sublevels of the squared length of the canonical section. It identifies the frontier of the chosen connected component locally with the level and proves smoothness and Levi flatness.
@@ -345,7 +356,7 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. Use one [ANNS v0.
 
 | Source group | Imported modules |
 | --- | ---: |
-| ANNS outside Chapter III | 1,729 |
+| ANNS outside Chapter III | 1,735 |
 | ANNS Chapter III | 3,225 |
 | Oka | 2,002 |
 | UedaTypeLinearization | 554 |
