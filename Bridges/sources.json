@@ -12,12 +12,12 @@
     "sha256": "813fe0f53d5d7e1e76fb23d32abb205d6fc3b079ce0b15b29a964db6a66304d5"
   },
   "ANNSUeda": {
-    "modules": 118,
-    "sha256": "d394352e25a2641164c4e2889bee75d191fb410730383f60e64579f5355c030d"
+    "modules": 127,
+    "sha256": "0d95770aa53e44ecdc982e2cac9b11ef24b0d6e9e8cce283832c7af23cea7a00"
   },
   "ANNSUedaBridge": {
-    "modules": 17,
-    "sha256": "b7735f2390628864622744a5d2c4307e4496f00c157b22c05f077fcfca7854a8"
+    "modules": 65,
+    "sha256": "56af67a81875a658d10cf77d7eddc225434792d61ce5d1f9cf95a0dafe4eacbe"
   },
   "ANNS.ChapterIII": {
     "modules": 3374,

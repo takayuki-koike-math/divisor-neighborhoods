@@ -237,9 +237,9 @@ The zero boundary value in Lemma 2.3 is a consequence. If a smooth extension wer
 
 ## Theorem 1.2
 
-[CycleExample](Normalized/CycleExample.lean) proves `Gamma.Family.Tubes.theorem_1_2_v7`. It gives a single connected noncompact surface and a smooth elliptic curve satisfying (1), (2) and (3), with no hypotheses. The [detailed proof guide](Normalized/README.md) explains the construction and the two arguments for (3).
+[Theorem12](Normalized/Theorem12.lean) proves `Gamma.Family.Tubes.theorem_1_2_anns`. It gives a single connected noncompact surface and a smooth elliptic curve satisfying (1), (2) and (3), with no hypotheses. The [detailed proof guide](Normalized/README.md) explains the construction and the two arguments for (3).
 
-1. [FamilyCharts](Normalized/FamilyCharts.lean) and [FamilyFiber](Normalized/FamilyFiber.lean) construct the family for $f_\lambda(w)=\lambda w+w^2$ and identify each fiber with the ANNS IV.7 suspension. [ClosedFamily](Normalized/ClosedFamily.lean) and [DiskInteriors](Normalized/DiskInteriors.lean) construct a family of closed tubes and their common open restriction. [TubeNormal](Normalized/TubeNormal.lean) proves that the integral first Chern class of the normal line vanishes.
+1. [FamilyCharts](Normalized/FamilyCharts.lean) and [FamilyFiber](Normalized/FamilyFiber.lean) construct the family for $f_\lambda(w)=\lambda w+w^2$ and identify each fiber with the ANNS IV.7 suspension. [ClosedFamily](Normalized/ClosedFamily.lean) and [DiskInteriors](Normalized/DiskInteriors.lean) construct a family of closed tubes and their common open restriction. [TubeNormal](Normalized/TubeNormal.lean) proves that the integral first Chern class of the normal line vanishes. [NormalDegree](Normalized/NormalDegree.lean) computes its degree on the induced complex curve. [GammaClass](Normalized/GammaClass.lean) identifies the condition in the paper with ANNS IV.8.5 on that curve.
 2. [GammaExample](Normalized/GammaExample.lean) proves `lemma_3_1_and_density`. At a root of unity the [marked suspension](Normalized/MarkedModel.lean) gives finite type and [UedaPotential](Normalized/UedaPotential.lean) applies ANNS V.4.6. The [local expression](Normalized/Expression.lean), [tubular coordinates](Normalized/SuspensionTube.lean) and motion of the fibers give the open dense sets $G_j$. Infinite type and the absence of a flat neighborhood express class $(\gamma)$.
 3. [CycleChoice](Normalized/CycleChoice.lean) selects a parameter with small periodic orbits inside $\bigcap_j G_j$. [ForumFiniteness](Normalized/ForumFiniteness.lean) gives the finiteness on the curve used in (3). Continuity and compactness give a uniform upper bound on an open neighborhood. This proves the conclusion for the selected pair. The [separate conditional proof](Normalized/KOExample.lean) follows Koike–Ogawa for these two holonomy generators under an explicit Pérez-Marco hypothesis.
 
@@ -368,8 +368,8 @@ Use Lean `v4.37.0-rc1`, Python 3.10 or newer and Linux or WSL. A single checkout
 | ANNS Chapter III | 3,374 |
 | Oka | 2,024 |
 | UedaTypeLinearization | 554 |
-| ANNSUeda | 118 |
-| ANNSUedaBridge | 17 |
+| ANNSUeda | 127 |
+| ANNSUedaBridge | 65 |
 
 Run from the repository root. Replace `/sources/anns-lean` with the ANNS checkout path. Choose an unused destination outside both source trees.
 
@@ -382,10 +382,10 @@ lake exe cache get
 lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
-  Bridges.Normalized.CycleAudit
+  Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
-for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit
+for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done
