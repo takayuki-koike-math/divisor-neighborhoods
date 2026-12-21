@@ -19,9 +19,6 @@ MARKED = {
     "JointQuadratic", "PeriodChange", "FamilyGerm", "FamilyLift", "FamilyWindow",
     "FamilyQuotient", "FamilyCoordinates", "FamilySlice", "FamilyCharts",
     "FamilyFiber", "FamilyProjection", "FamilyApplication", "FamilyAudit",
-    "DiskAtlas", "DiskBlend", "DiskRoot", "DiskSmooth", "DiskRadius", "DiskSeam",
-    "DiskCoordinates", "ClosedFamily", "DiskInteriors", "TubeNormal", "GammaExample",
-    "TubeAudit",
 }
 
 
@@ -103,7 +100,7 @@ def main():
         f.write('\n[[lean_lib]]\nname = "ANNSUeda"\n')
         if marked:
             f.write('\n[[lean_lib]]\nname = "ANNSUedaBridge"\n')
-    targets = ["MarkedAudit", "FamilyAudit", "TubeAudit"] if marked else ["Audit"]
+    targets = ["MarkedAudit", "FamilyAudit"] if marked else ["Audit"]
     for target in targets:
         print(f"Also run lake build Bridges.Normalized.{target} in the new workspace.")
 
