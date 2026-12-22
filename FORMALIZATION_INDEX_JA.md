@@ -16,6 +16,7 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 - [次数の同定](Bridges/TraceDegreeIdentificationV7.lean) と [計量独立性](Bridges/TraceDegreeAmbientV7.lean) により、序論の定義と式 (2.9) がつながります。[曲面の場合](Bridges/TraceGTSurfaceV7.lean) は整数の自己交点数についても結論を得ます。
 - [式 (2.8)](Bridges/README.md#integration-over-singular-components-in-28) では ANNS III.2.99 の直接版 Poincaré–Lelong 公式を使い、特異点解消を仮定せずに特異な既約成分を扱います。
+- [補題2.3 と補題2.2](Bridges/Dirichlet/Lemmas.lean) は、$f\in W^{1,2}_0(\Omega,\mathbb R)\cap C^\infty(\Omega,\mathbb R)$ と $\Delta_\omega f\in L^2$ から直接使えます。補題2.3 は $V$ 上の任意の非負の滑らかなコンパクト台関数を受け取り、$\Omega\cap V$ 上で重み付き $L^2$ 評価と誤差項を含む不等式を示します。補題2.2 は分割の和で誤差項を消し、$\Omega$ 上で $dd^cf\in L^2$ と $\int_\Omega (dd^cf)^2\wedge B_\omega\geq0$ を示します。[結論の定義](Bridges/Dirichlet/Results.lean) と [検査](Bridges/Dirichlet/Audit.lean) も参照できます。
 - [補題2.3 の境界正則性](Bridges/README.md#boundary-regularity-in-lemma-23) は、論文で引用した Gilbarg–Trudinger 8.13 のうち、この証明で必要な場合を示しています。
 - [定理1.1 直後の帰結](Bridges/AfterTheorem11.lean) には、特異コホモロジーでの実第一 Chern 類の消滅から $q_\omega(D)=0$ を導く証明、台上でユニタリ平坦な場合の帰結、Kähler 曲面で法束が位相的に自明な滑らかなコンパクト曲線についてのクラス $(\beta)$ の判定があります。
 

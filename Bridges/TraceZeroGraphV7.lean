@@ -42,7 +42,7 @@ variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2S
 open CutoffField
 
 omit [IsManifold 𝓘(ℂ,H n) ∞ X] in
-private theorem cut_in_graph (g : smoothTests (H n) X)
+theorem cut_in_graph (g : smoothTests (H n) X)
     {b : Lp ℝ 2 μ} {v : Lp Z 2 μ}
     (h : (b,v) ∈ dirichletGraph μ F.grad S) :
     ((CutoffField.scalar μ ℝ g.val.contMDiff.continuous g.property).mul b,
