@@ -22,6 +22,8 @@ The paper asks what the boundary geometry of neighborhoods and the growth of plu
 
 **Theorem 1.1.** The proof starts from the geometric hypotheses of the paper. It identifies the [metric-independent degree](Bridges/TraceDegreeIdentificationV7.lean) with the pairing in (2.9) and proves the current identity for the logarithm of the canonical section in the flat case. The [direct Poincaré–Lelong formula](Bridges/README.md#integration-over-singular-components-in-28) from ANNS III.2.99 handles singular components without a resolution hypothesis. The [boundary regularity argument](Bridges/README.md#boundary-regularity-in-lemma-23) proves the case of Gilbarg–Trudinger 8.13 used in Lemma 2.3. On surfaces the [intersection calculation](Bridges/TraceSurfaceProofV7.lean) identifies the degree with the integer $D\cdot D$.
 
+[Lemmas 2.3 and 2.2](Bridges/Dirichlet/Lemmas.lean) can also be used independently for any smooth $f\in W^{1,2}_0(\Omega,\mathbb R)$ with $\Delta_\omega f\in L^2$. The local result takes a nonnegative smooth test of compact support in $V$. The global result gives $dd^c f\in L^2$ and $\int_\Omega (dd^c f)^2\wedge B_\omega\geq 0$.
+
 [Consequences of Theorem 1.1](Bridges/AfterTheorem11.lean) include $q_\omega(D)=0$ when the real first Chern class of $[D]|_Y$ vanishes in singular cohomology, the neighborhood conclusion when $[D]|_Y$ is unitary flat, and the characterization of class $(\beta)$ for a smooth compact curve with topologically trivial normal bundle on a Kähler surface.
 
 **Theorem 1.2.** The [existence theorem](Bridges/Normalized/Theorem12.lean) constructs a single pair satisfying (1)–(3). The [proof of Lemma 3.1](Bridges/Normalized/README.md) constructs the suspension family and its tubes and uses ANNS IV.7 and V.4.6. In (1) the [normal line](Bridges/Normalized/NormalDegree.lean) is glued by the transverse derivatives on the selected elliptic curve. Its degree is zero in the ANNS Picard group. The [class comparison](Bridges/Normalized/GammaClass.lean) identifies ANNS class $(\gamma)$ with infinite type and the absence of a flat neighborhood.
@@ -52,17 +54,18 @@ lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
   Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit \
-  Bridges.Normalized.AfterTheorem12Audit Bridges.Compact.Audit
+  Bridges.Normalized.AfterTheorem12Audit Bridges.Compact.Audit Bridges.Dirichlet.Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
 lake env lean Bridges/Compact/Audit.lean
+lake env lean Bridges/Dirichlet/Audit.lean
 for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit AfterTheorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
 done
 ```
 
-The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean), [flat extension audit](Bridges/Compact/Audit.lean) and [eight audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
+The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean), [audit of Lemmas 2.3 and 2.2](Bridges/Dirichlet/Audit.lean), [flat extension audit](Bridges/Compact/Audit.lean) and [eight audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
 
 ## About the formalization
 
