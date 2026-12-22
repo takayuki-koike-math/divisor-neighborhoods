@@ -1,48 +1,68 @@
-# Divisor neighborhoods and Ueda theory
+# Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory
 
-Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*, [arXiv:2612.26812](https://arxiv.org/abs/2612.26812).
+This repository contains supplementary Lean 4 code for Takayuki Koike and Masakazu Takakura’s preprint *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory* ([arXiv:2612.26812](https://arxiv.org/abs/2612.26812)). The paper is the primary reference for the mathematical statements and proofs.
 
-This repository contains supplementary Lean 4 code for the paper. The paper is the primary reference for the mathematical statements and proofs.
+The Lean formalization follows the main proof strategy of the paper. Takayuki Koike discussed the argument and the background results it uses with ChatGPT and Codex. OpenAI Codex generated the Lean code from the completed manuscript and Koike’s guidance. ChatGPT helped prepare the documentation. When this supplement was prepared, Koike could not yet read Lean code independently and relied on reports from ChatGPT and Codex about their checks of the formal statements and proofs.
 
-[日本語の案内](FORMALIZATION_INDEX_JA.md) · [Proofs by section](Bridges/README.md) · [Mathematical inputs](#mathematical-inputs) · [Reproducing the checks](#reproducing-the-checks)
+## From the manuscript to the code
 
-## From the paper to the code
+**Theorem 1.1** concerns a nonzero effective divisor $D$ with compact connected reduced support $Y$ in a connected Kähler manifold $(X,\omega)$ of dimension $n\geq 2$. Suppose that $Y$ lies in a relatively compact locally pseudoconvex domain $\Omega$ with $X\setminus\overline{\Omega}\neq\emptyset$. Then $q_\omega(D)\leq 0$, with equality exactly when $[D]$ is unitary flat on $\Omega$. In the equality case, $Y$ has a basis of neighborhoods with smooth Levi-flat boundary.
 
-The paper asks what the boundary geometry of neighborhoods and the growth of plurisubharmonic functions tell us about a compact divisor. In Theorems 1.1 and 1.3, $D$ is a nonzero effective divisor with compact connected reduced support $Y$ on a connected complex manifold of dimension $n\geq 2$. The links lead to the manifold statements and their proofs.
+The Lean statements of Theorems 1.1–1.3 and Corollary 4.3 take the geometric data of the paper as inputs. **They require no additional background theorem as an argument.** For example, the proof of Theorem 1.1 establishes the boundary regularity used in Lemma 2.3, and the proof of Theorem 1.3 (2) uses Ueda’s growth theorems from ANNS.
 
-| Paper | Statement | Lean proof |
+[All six lemmas](#lemmas) · [Proofs and hypotheses](Bridges/README.md) · [Reproducing the checks](#reproducing-the-checks) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
+
+| Paper | Conclusion or construction | Lean declaration |
 | --- | --- | --- |
-| Theorem 1.1 | For a Kähler manifold $X$, a relatively compact locally pseudoconvex domain $\Omega$ containing $Y$ with $X\setminus\overline{\Omega}\neq\emptyset$ gives $q_\omega(D)\leq 0$. Equality characterizes unitary flatness on the domain and yields a basis of neighborhoods with smooth Levi-flat boundary. | [Degree and neighborhoods](Bridges/TraceGTProofV7.lean) · [surface case](Bridges/TraceGTSurfaceV7.lean) |
-| Theorem 1.2 | One smooth elliptic curve of class $(\gamma)$ on a connected noncompact complex surface has normal degree zero, a basis of neighborhoods with smooth connected strongly pseudoconcave boundaries and the upper bound in (3). | [All three assertions](Bridges/Normalized/Theorem12.lean) · [Lemma 3.1](Bridges/Normalized/GammaExample.lean) |
-| Theorem 1.3(1) | A smooth plurisubharmonic function blowing up along the divisor, with Levi rank at least two and the stated growth bound, forces a failure to lift the generator at some finite order. | [Finite type](Bridges/ProofV7Statement.lean) |
-| Theorem 1.3(2) | For a smooth reduced curve on a surface, the Ueda type equals the infimum of the admissible growth exponents, with empty infimum $+\infty$. | [Growth exponents](Bridges/FiniteGrowth.lean) |
-| Corollary 4.3 | If the comparison has infinite type, a smooth plurisubharmonic function with the stated blow-up and growth conditions has Levi rank at most one near $Y$. Sufficiently high regular levels are nonempty, compact, smooth and Levi-flat. | [Regular levels](Bridges/OpenCriterion.lean) |
+| Theorem 1.1 | Nonpositivity of $q_\omega(D)$, the unitary flatness criterion and the Levi-flat neighborhood basis. | [`DegreeAndNeighborhoods`](Bridges/TraceGTProofV7.lean#L34) · [proof](Bridges/TraceGTProofV7.lean#L106) |
+| Theorem 1.2 | A single elliptic curve of class $(\gamma)$ with normal degree zero, strongly pseudoconcave neighborhoods and the upper bound in (3). | [`theorem_1_2_anns`](Bridges/Normalized/Theorem12.lean#L28) |
+| Theorem 1.3 (1) | Under the growth and Levi rank hypotheses, the initial generator fails to extend at some finite order. | [`theorem_1_3_1_of_compact`](Bridges/Compact/FlatCompact.lean#L74) |
+| Theorem 1.3 (2) | For a smooth reduced curve on a surface, the Ueda type equals the infimum of the admissible growth exponents. | [`theorem_1_3_2`](Bridges/FiniteGrowth.lean#L105) |
+| Corollary 4.3 | For a comparison line of infinite type and a function satisfying the growth hypotheses, the Levi rank is at most one near $Y$ and sufficiently high regular levels are compact and Levi-flat. | [`corollary_4_3_of_compact`](Bridges/Compact/FlatCompact.lean#L101) |
 
-## Mathematical inputs
+For **Theorem 1.2 (3)**, let $V$ be any open neighborhood of the curve $C$. Every continuous $\Phi:V\to(-\infty,+\infty]$ that is plurisubharmonic on $V\setminus C$ is bounded above on a smaller neighborhood of $C$. The paper invokes Koike–Ogawa, Theorem 1.5. The [Lean proof](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12) chooses a parameter with small cycles in the same Baire intersection and proves the bound directly for that example. The [alternative argument](Bridges/Normalized/KOExample.lean) assumes a dynamical result of Pérez-Marco.
 
-**Theorem 1.1.** The proof starts from the geometric hypotheses of the paper. It identifies the [metric-independent degree](Bridges/TraceDegreeIdentificationV7.lean) with the pairing in (2.9) and proves the current identity for the logarithm of the canonical section in the flat case. The [direct Poincaré–Lelong formula](Bridges/README.md#integration-over-singular-components-in-28) from ANNS III.2.99 handles singular components without a resolution hypothesis. The [boundary regularity argument](Bridges/README.md#boundary-regularity-in-lemma-23) proves the case of Gilbarg–Trudinger 8.13 used in Lemma 2.3. On surfaces the [intersection calculation](Bridges/TraceSurfaceProofV7.lean) identifies the degree with the integer $D\cdot D$.
+## Lemmas
 
-[Lemmas 2.3 and 2.2](Bridges/Dirichlet/Lemmas.lean) can also be used independently for any smooth $f\in W^{1,2}_0(\Omega,\mathbb R)$ with $\Delta_\omega f\in L^2$. The local result takes a nonnegative smooth test of compact support in $V$. The global result gives $dd^c f\in L^2$ and $\int_\Omega (dd^c f)^2\wedge B_\omega\geq 0$.
+| Paper | Conclusion or construction | Lean declaration |
+| --- | --- | --- |
+| Lemma 2.1 | Existence and uniqueness for the weak Dirichlet problem, with interior smoothness for smooth data. | [`lemma_2_1_of_kahler_form`](Bridges/TraceDirichletLemmaV7.lean#L35) |
+| Lemma 2.2 | The complex Hessian belongs to $L^2$ and its square has nonnegative integral against $B_\omega$. | [`lemma_2_2_of_kahler_form`](Bridges/Dirichlet/Lemmas.lean#L101) |
+| Lemma 2.3 | The local weighted $L^2$ estimate and the integral inequality with its error term on $\Omega\cap V$. | [`lemma_2_3_of_kahler_form`](Bridges/Dirichlet/Lemmas.lean#L42) |
+| Lemma 3.1 | Each parameter set $G_j$ is open and dense in the unit circle and contains every root of unity. | [`lemma_3_1_and_density`](Bridges/Normalized/GammaExample.lean#L27) |
+| Lemma 4.1 | Infinite type gives a smooth Hermitian metric satisfying the estimates in (4.5) for each integer $\mu\geq 1$. | [`lemma_4_1_ANNS`](Bridges/LectureMass.lean#L71) · [metric construction](Bridges/OpenCriterion.lean#L53) |
+| Lemma 4.2 | The metric estimates for $\mu>b+1$ imply $\int_{U\setminus Y}(dd^c u)^2\wedge\omega^{n-2}=0$. | [`lemma_4_2`](Bridges/Lemma42.lean#L78) |
+
+After building the manifold proofs, you can inspect the hypotheses and axiom dependencies of a statement in Lean. For example, [the Dirichlet audit](Bridges/Dirichlet/Audit.lean) uses these commands for Lemma 2.3. The `#print Tensor.LocalResult` line expands the weighted conclusion.
+
+```lean
+import Bridges.Dirichlet.Lemmas
+
+open DivisorNeighborhoods.Trace
+
+#check lemma_2_3_of_kahler_form
+#print Tensor.LocalResult
+#print axioms lemma_2_3_of_kahler_form
+```
+
+## How the proof is organized
+
+1. **Theorem 1.1.** The [Dirichlet estimates](Bridges/Dirichlet/Lemmas.lean) apply to any smooth $f\in W^{1,2}_0(\Omega,\mathbb R)$ with $\Delta_\omega f\in L^2$. The [boundary regularity argument](Bridges/README.md#boundary-regularity-in-lemma-23) proves the case of Gilbarg–Trudinger 8.13 needed here. The [direct Poincaré–Lelong formula](Bridges/README.md#integration-over-singular-components-in-28) from ANNS III.2.99 handles singular components. The proof identifies the [metric-independent degree](Bridges/TraceDegreeIdentificationV7.lean) with the pairing in (2.9). In the equality case, the logarithm of the squared norm of the canonical section in a flat metric is plurisubharmonic and satisfies $dd^c\log\lVert s_D\rVert_h^2=T_D$. On a [surface](Bridges/TraceGTSurfaceV7.lean#L31), $q_\omega(D)$ is the [self-intersection number](Bridges/TraceSurfaceProofV7.lean) $D\cdot D$.
+2. **Theorem 1.2.** A [family of suspensions](Bridges/Normalized/README.md) yields a smooth elliptic curve $C$ in a connected noncompact complex surface. The proof shows that [the normal line has degree zero](Bridges/Normalized/NormalDegree.lean) and identifies [class $(\gamma)$](Bridges/Normalized/GammaClass.lean) with infinite type and the absence of a flat neighborhood. The curve has a basis of relatively compact neighborhoods with smooth, connected, strongly pseudoconcave boundaries.
+3. **Theorem 1.3 (1) and Corollary 4.3.** The support $Y$ has a Kähler neighborhood and $[D]|_Y$ is unitary flat. The [construction from the compact support](Bridges/Compact/FlatCompact.lean) uses ANNS IV.6.4–5 to obtain a flat extension and an initial generator, even for singular or reducible support. No retraction is required as input. For the fixed comparison and generator of the paper, see [Theorem 1.3 (1)](Bridges/ProofV7Statement.lean#L52) and [Corollary 4.3](Bridges/OpenCriterion.lean#L134). The function $\Phi$ is smooth and plurisubharmonic off $Y$, tends to $+\infty$ along $Y$ and satisfies $\Phi=O(r_D^{-b})$ for some $b>0$. If its Levi rank is at least two, the comparison line has finite type.
+4. **Theorem 1.3 (2).** The [order comparison](Bridges/CurveIntrinsicV7.lean) identifies the Ueda type with the first failed lift. Here the admissible exponents $b>0$ refer to strictly plurisubharmonic functions with the blow-up and growth conditions above. For finite type, ANNS V.4.6 gives [existence](Bridges/FiniteUpper.lean) for every larger growth exponent and [constancy](Bridges/FiniteLower.lean) for slower growth. Part (1) handles infinite type, where the infimum of the empty set is $+\infty$. See the [three formulations](Bridges/README.md#theorem-132).
+
+### Consequences for neighborhoods
 
 [Consequences of Theorem 1.1](Bridges/AfterTheorem11.lean) include $q_\omega(D)=0$ when the real first Chern class of $[D]|_Y$ vanishes in singular cohomology, the neighborhood conclusion when $[D]|_Y$ is unitary flat, and the characterization of class $(\beta)$ for a smooth compact curve with topologically trivial normal bundle on a Kähler surface.
 
-**Theorem 1.2.** The [existence theorem](Bridges/Normalized/Theorem12.lean) constructs a single pair satisfying (1)–(3). The [proof of Lemma 3.1](Bridges/Normalized/README.md) constructs the suspension family and its tubes and uses ANNS IV.7 and V.4.6. In (1) the [normal line](Bridges/Normalized/NormalDegree.lean) is glued by the transverse derivatives on the selected elliptic curve. Its degree is zero in the ANNS Picard group. The [class comparison](Bridges/Normalized/GammaClass.lean) identifies ANNS class $(\gamma)$ with infinite type and the absence of a flat neighborhood.
-
-In (3), take a continuous function with values in $(-\infty,+\infty]$ on any open neighborhood of the curve. If it is plurisubharmonic off the curve, it has a uniform real upper bound on a smaller neighborhood of the entire curve. Where the paper invokes Koike–Ogawa, Theorem 1.5, the [Lean proof](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12) chooses a parameter with small cycles inside the same Baire intersection and proves the bound directly. The [alternative argument](Bridges/Normalized/KOExample.lean) assumes a dynamical result of Pérez-Marco.
-
-The [two neighborhood conclusions following Theorem 1.2](Bridges/Normalized/AfterTheorem12.lean) hold for the same curve. It has a Kähler neighborhood $W$ in which no open neighborhood of the curve with compact closure in $W$ is locally pseudoconvex.
-
-[A further consequence of (3)](Bridges/Normalized/NoDivergentPSH.lean) holds on every open neighborhood $V$ of the same curve. No continuous plurisubharmonic function $\Phi:V\setminus C\to\mathbb R$ tends to $+\infty$ along $C$. Extending such a function by $+\infty$ on $C$ would contradict the bound in (3).
-
-**Theorem 1.3(1) and Corollary 4.3.** The hypotheses include a Kähler neighborhood of $Y$ and unitary flatness of $[D]|_Y$. The proofs use the flat extension and initial generator fixed in the paper. The support may be singular or reducible and the divisor may have multiplicities. The [construction from the compact support](Bridges/Compact/FlatCompact.lean) obtains the extension and generator from the given flat structure using ANNS IV.6.4–5. No neighborhood retraction is required as input. The corollary assumes infinite type for the chosen comparison and generator.
-
-**Theorem 1.3(2).** The [order comparison](Bridges/CurveIntrinsicV7.lean) identifies the first failed lift. The [final proof](Bridges/FiniteGrowth.lean) identifies this order with the ANNS type and applies ANNS V.4.6 to prove [existence](Bridges/FiniteUpper.lean) for every exponent above the finite type and [constancy](Bridges/FiniteLower.lean) for slower growth. Part (1) handles infinite type. Neither analytic result is an argument of the final theorem. See the [three formulations](Bridges/README.md#theorem-132).
+The bound in Theorem 1.2 (3) [rules out](Bridges/Normalized/NoDivergentPSH.lean) a continuous plurisubharmonic function on a punctured neighborhood of $C$ tending to $+\infty$ along $C$. The [same curve](Bridges/Normalized/AfterTheorem12.lean) has a Kähler neighborhood $W$ in which no relatively compact neighborhood of $C$ is locally pseudoconvex.
 
 ## Reproducing the checks
 
-The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold theorems in the table** use a separate build with [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold statements in both tables** use a separate build with [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
 
-Use Linux or WSL, Git, Elan and Python 3.10 or later. From the repository root, replace `/sources/anns-lean` with the path to the ANNS checkout. Choose a new destination outside both source trees. [Preparation](Bridges/prepare.py) verifies the imported sources against [their hashes](Bridges/sources.json) before staging a copy. See the [dependency table and build instructions](Bridges/README.md#reproduce-the-optional-build).
+Use Linux or WSL with Git, Python 3.10 or later and [Elan](https://github.com/leanprover/elan). From the repository root, replace `/sources/anns-lean` with the path to the ANNS checkout. Choose a new destination outside both source trees. [Preparation](Bridges/prepare.py) verifies the imported sources against [their hashes](Bridges/sources.json) before staging a copy. See the [dependency table and build instructions](Bridges/README.md#reproduce-the-optional-build).
 
 ```sh
 python3 Bridges/prepare.py \
@@ -67,15 +87,13 @@ done
 
 The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean), [audit of Lemmas 2.3 and 2.2](Bridges/Dirichlet/Audit.lean), [flat extension audit](Bridges/Compact/Audit.lean) and [eight audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
 
-## About the formalization
-
-OpenAI Codex generated Lean code and documentation from the manuscript with guidance from Takayuki Koike. Lean checks the formal statements. Their correspondence with the paper remains a matter for mathematical review.
+Lean checks the formal proofs. Comparing the formal statements with the paper requires mathematical judgment.
 
 ## Funding
 
 The manuscript acknowledges support for Takayuki Koike from JSPS KAKENHI Grant Number JP23K03119 and for Masakazu Takakura from JST SPRING, Japan Grant Number JPMJSP2156.
 
-The Lean formalization was also supported by MEXT Supporting Pioneering Research through AI for 1,000 Discovery challenges Program (SPReAD) Japan Grant Number JPMXP1726263378.
+The Lean formalization also acknowledges support from MEXT Supporting Pioneering Research through AI for 1,000 Discovery challenges Program (SPReAD) Japan Grant Number JPMXP1726263378.
 
 ## License
 
