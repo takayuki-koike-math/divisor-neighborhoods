@@ -47,7 +47,7 @@ def interiorLaplace (κ : Kahler.Form (H n) Ω) (f : Ω → ℝ) :=
 
 include m in
 omit [IsManifold 𝓘(ℂ,H n) ∞ X] in
-private theorem test_laplace (hn : 1 ≤ n) (hr : Restriction kX κ)
+theorem test_laplace (hn : 1 ≤ n) (hr : Restriction kX κ)
     (t : smoothTests (H n) X) {S : Set X} (hs : tsupport (t.val : X → ℝ) ⊆ S) (hi : S ⊆ Ω)
     {b : Lp ℝ 2 μ} {f : Ω → ℝ} (hf : ContMDiff 𝓘(ℝ,H n) 𝓘(ℝ) ∞ f)
     (hrep : ∀ᵐ y : Ω ∂μ.comap (Subtype.val : Ω → X), y.val ∈ S → b y.val = f y) :

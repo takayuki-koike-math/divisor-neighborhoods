@@ -15,6 +15,15 @@ Start with [`Trace.theorem_1_1_v7_complete`](TraceGTProofV7.lean) and its conclu
 * **Unitary flatness.** `Trace.unitary_and_levi_basis` starts with ANNS III.2.123 on the reduced support, including singular support. [Evaluation of frame changes](TraceUnitarySupport.lean) gives vanishing directly in sheaf cohomology. The conclusion gives unitary flatness on the original domain and a basis of neighborhoods with smooth Levi-flat boundary. Neither a comparison hypothesis nor a retraction is required.
 * **Class $(\beta)$.** `Trace.classBeta_iff` concerns a compact connected smooth reduced curve in a Kähler surface with topologically trivial normal bundle. [Normal coordinates](BetaNormal.lean) identify this assumption with topological triviality of the restricted divisor line. [Flat frames](BetaOrder.lean) give defining systems of every order. [Small sublevels](BetaNeighborhood.lean) give a relatively compact connected locally pseudoconvex open neighborhood with nonempty exterior. The reverse implication uses the equality case of Theorem 1.1.
 
+### Lemmas 2.3 and 2.2
+
+[Dirichlet/Lemmas.lean](Dirichlet/Lemmas.lean) gives two entry points under the geometric assumptions of §2. The function is smooth on $\Omega$, belongs to $W^{1,2}_0$ and has $\Delta_\omega f\in L^2$. The [weak equation](Dirichlet/PoissonInput.lean) and the [boundary problems](Dirichlet/LocalProblems.lean) are derived. The proofs use only the domain and metric data, independently of the divisor.
+
+* `Trace.lemma_2_3_of_kahler_form` takes $\varphi\in C_c^\infty(V,\mathbb R)$, $\varphi\geq0$. [Zero extension](Dirichlet/LocalTest.lean) and a [refinement of the weights](Dirichlet/WeightsInput.lean) allow the existing Stein sublevel argument to apply. For a constant $c>0$ with $c\varphi\leq 1$, each weight $\psi_j$ is split into $c\varphi\psi_j$ and $(1-c\varphi)\psi_j$. Summing the first group and dividing by $c$ recovers the test and its Levi form. The statement retains relative compactness of $V$ and the Stein condition on $\Omega\cap V$. The refinement supplies all the coordinate patches used in the proof.
+* `Trace.lemma_2_2_of_kahler_form` sums the [local estimates](Dirichlet/RawLocal.lean) for the full partition. The error vanishes because $\sum_j dd^c\psi_j=0$ on $\Omega$.
+
+[Results.lean](Dirichlet/Results.lean) spells out the two conclusions, including integrability of the densities. [Intrinsic.lean](Dirichlet/Intrinsic.lean) uses (2.2) to identify the exterior square. [FromWeak.lean](Dirichlet/FromWeak.lean) identifies the error with the integral of $df\wedge d^cf\wedge dd^c\varphi\wedge B_\omega$ by the [interior gradient identity](Dirichlet/SmoothGradient.lean).
+
 ### Proof of Theorem 1.1
 
 [Trace](../DivisorNeighborhoods/Trace.lean) models the local equations of Lemmas 2.2 and 2.3 on nested zero extensions. `Trace.DirichletExhaustion.toSmooth` uses Riesz representation, proves strong convergence in the Dirichlet space and of the traces in $L^2$, and extracts a weakly convergent subsequence of Hessians. It uses test pairings to identify the weighted limit. Only the right hand side needs to be approximable by the local trace spaces.
@@ -396,10 +405,11 @@ lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
   Bridges.Normalized.TubeAudit Bridges.Normalized.KOAudit \
   Bridges.Normalized.CycleAudit Bridges.Normalized.Theorem12Audit \
-  Bridges.Normalized.AfterTheorem12Audit Bridges.Compact.Audit
+  Bridges.Normalized.AfterTheorem12Audit Bridges.Compact.Audit Bridges.Dirichlet.Audit
 lake env lean Audit.lean
 lake env lean Bridges/Audit.lean
 lake env lean Bridges/Compact/Audit.lean
+lake env lean Bridges/Dirichlet/Audit.lean
 for name in Audit MarkedAudit FamilyAudit TubeAudit KOAudit CycleAudit Theorem12Audit AfterTheorem12Audit
 do
   lake env lean "Bridges/Normalized/$name.lean" || exit 1
@@ -408,4 +418,4 @@ done
 
 [prepare.py](prepare.py) follows imports from the Lean files under `Bridges/`, checks the six source groups against [sources.json](sources.json), then stages copies in the new workspace. It never runs Lake in an input tree. Each group hash covers sorted module names and UTF-8 source, with NUL separators, universal newlines, any initial BOM removed and trailing whitespace stripped. A mismatched snapshot stops preparation before the destination is created.
 
-Inspect the types as well as the axiom dependencies in the [core audit](../Audit.lean), [manifold audit](Audit.lean), [flat extension audit](Compact/Audit.lean) and [audits for Lemma 3.1 and Theorem 1.2](Normalized/README.md#verification). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.
+Inspect the types as well as the axiom dependencies in the [core audit](../Audit.lean), [manifold audit](Audit.lean), [audit of Lemmas 2.3 and 2.2](Dirichlet/Audit.lean), [flat extension audit](Compact/Audit.lean) and [audits for Lemma 3.1 and Theorem 1.2](Normalized/README.md#verification). The expected axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. Lake may replay linter warnings from upstream dependencies.
