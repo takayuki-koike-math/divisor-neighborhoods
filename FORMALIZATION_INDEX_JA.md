@@ -1,18 +1,45 @@
-# 因子の近傍と上田理論の Lean 形式化
+# Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory
 
-Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*, [arXiv:2612.26812](https://arxiv.org/abs/2612.26812).
+このリポジトリは、Takayuki Koike と Masakazu Takakura のプレプリント *Pseudoconvexity and Pseudoconcavity of Divisor Neighborhoods and Ueda Theory*（[arXiv:2612.26812](https://arxiv.org/abs/2612.26812)）の Lean 4 による補足資料です。数学的な主張と証明については、まず論文をご参照ください。
 
-このリポジトリは上記論文の Lean 4 による補助資料です。数学的な主張と証明は論文を参照してください。
+Lean による形式化は、論文の主要な証明方針に沿っています。小池は ChatGPT および Codex と、論文の証明の進め方や、そこで使う既知の結果について議論しました。OpenAI Codex が完成した原稿と小池の指示に基づいて Lean コードを生成し、ChatGPT が解説資料の作成を補助しました。
 
-[English](README.md) · [節ごとの証明案内](Bridges/README.md) · [検査手順](README.md#reproducing-the-checks)
+この補足資料を作成した時点で、小池はまだ Lean のコードを自力で読むことができませんでした。そのため、Lean で定式化された命題とその証明の確認にあたっては、ChatGPT と Codex による検査結果の報告に依拠しました。
 
 ## 論文の定理と Lean の対応
 
-定理1.1 と1.3 では、連結な $n$ 次元複素多様体 $X$（$n\geq 2$）上の零でない有効因子 $D$ を考え、被約台 $Y$ はコンパクトかつ連結とします。
+**定理1.1** では、連結な $n$ 次元 Kähler 多様体 $(X,\omega)$（$n\geq 2$）上の零でない有効因子 $D$ を考え、その被約台 $Y$ はコンパクトかつ連結とします。$Y$ を含む相対コンパクトな局所擬凸領域 $\Omega$ が $X\setminus\overline{\Omega}\neq\emptyset$ を満たすとき、$q_\omega(D)\leq 0$ です。等号成立は $[D]|_\Omega$ がユニタリ平坦であることと同値です。この場合、$Y$ は滑らかな Levi 平坦境界をもつ近傍基をもちます。
+
+定理1.1〜1.3 と系4.3 の Lean での定式化では、論文にある幾何学的なデータを与えます。**証明に使う既知の定理を、追加の仮定として与える必要はありません。** 例えば、定理1.1 の証明では補題2.3 に必要な境界正則性を示し、定理1.3 (2) の証明では ANNS で形式化された上田の増大度定理を使います。
+
+[全6補題](#補題) · [節ごとの証明と仮定](Bridges/README.md) · [検査結果の読み方](#検査結果の読み方) · [検査手順](README.md#reproducing-the-checks) · [English](README.md)
+
+| 論文 | 結論・構成 | Lean の宣言 |
+| --- | --- | --- |
+| 定理1.1 | $q_\omega(D)$ の非正性、等号成立とユニタリ平坦性の同値、Levi 平坦な境界をもつ近傍基。 | [`DegreeAndNeighborhoods`](Bridges/TraceGTProofV7.lean#L34) · [証明](Bridges/TraceGTProofV7.lean#L106) |
+| 定理1.2 | 法束の次数が零で、クラス $(\gamma)$ に属する楕円曲線を構成し、強擬凹な近傍の存在と (3) の有界性を同じ曲線で示す。 | [`theorem_1_2_anns`](Bridges/Normalized/Theorem12.lean#L28) |
+| 定理1.3 (1) | 増大度と Levi 階数の仮定の下で、初期生成切断の延長がある有限の次数で不可能になる。 | [`theorem_1_3_1_of_compact`](Bridges/Compact/FlatCompact.lean#L74) |
+| 定理1.3 (2) | 複素曲面上の滑らかな被約曲線の上田型は、許される増大指数の下限に等しい。 | [`theorem_1_3_2`](Bridges/FiniteGrowth.lean#L105) |
+| 系4.3 | 無限型の場合、増大条件を満たす関数の Levi 階数は台の近くで高々 1 であり、十分大きな正則値のレベル集合はコンパクトかつ Levi 平坦となる。 | [`corollary_4_3_of_compact`](Bridges/Compact/FlatCompact.lean#L101) |
+
+**定理1.2 (3) の証明について**　論文では小池・小川の定理1.5 を引用します。[Lean での存在証明](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12)では、Baire の定理を使う段階で、論文と同じ開稠密集合の共通部分から小周期をもつパラメータを選び、その例について直接有界性を示します。Pérez-Marco の結果を仮定する[別の証明](Bridges/Normalized/KOExample.lean)も収録しています。
+
+## 補題
+
+| 論文 | 結論・構成 | Lean の宣言 |
+| --- | --- | --- |
+| 補題2.1 | Dirichlet 問題の弱解の存在と一意性、および右辺が滑らかな場合の内部正則性。 | [`lemma_2_1_of_kahler_form`](Bridges/TraceDirichletLemmaV7.lean#L35) |
+| 補題2.2 | $dd^cf$ の二乗可積分性と $\int_\Omega (dd^cf)^2\wedge B_\omega\geq 0$。 | [`lemma_2_2_of_kahler_form`](Bridges/Dirichlet/Lemmas.lean#L101) |
+| 補題2.3 | $\Omega\cap V$ 上の重み付き $L^2$ 評価と誤差項を含む積分不等式。 | [`lemma_2_3_of_kahler_form`](Bridges/Dirichlet/Lemmas.lean#L42) |
+| 補題3.1 | 各 $G_j$ は単位円の開稠密部分集合であり、1 の冪根をすべて含む。 | [`lemma_3_1_and_density`](Bridges/Normalized/GammaExample.lean#L27) |
+| 補題4.1 | 無限型の仮定から、整数 $\mu\geq 1$ ごとに式 (4.5) の評価を満たす滑らかな Hermitian 計量を構成する。 | [`lemma_4_1_ANNS`](Bridges/LectureMass.lean#L71) · [計量の構成](Bridges/OpenCriterion.lean#L53) |
+| 補題4.2 | $\mu>b+1$ での計量の評価から $\int_{U\setminus Y}(dd^c u)^2\wedge\omega^{n-2}=0$ を得る。 | [`lemma_4_2`](Bridges/Lemma42.lean#L78) |
+
+## 証明の構成と論文からの帰結
 
 ### 定理1.1　局所擬凸な近傍と交点数
 
-[定理1.1 の証明](Bridges/TraceGTProofV7.lean) は、論文の幾何学的仮定から $q_\omega(D)\leq 0$ と等号成立条件を示します。等号の場合には、平坦計量に関する標準切断の対数のカレント等式と、滑らかな Levi 平坦境界をもつ近傍基も得ます。
+[定理1.1 の証明](Bridges/TraceGTProofV7.lean) は、論文の幾何学的仮定から $q_\omega(D)\leq 0$ と等号成立条件を示します。等号の場合には、平坦計量 $h$ に関するカレント等式 $dd^c\log\lVert s_D\rVert_h^2=T_D$ と、滑らかな Levi 平坦境界をもつ近傍基も得ます。
 
 - [次数の同定](Bridges/TraceDegreeIdentificationV7.lean) と [計量独立性](Bridges/TraceDegreeAmbientV7.lean) により、序論の定義と式 (2.9) がつながります。[曲面の場合](Bridges/TraceGTSurfaceV7.lean) は整数の自己交点数についても結論を得ます。
 - [式 (2.8)](Bridges/README.md#integration-over-singular-components-in-28) では ANNS III.2.99 の直接版 Poincaré–Lelong 公式を使い、特異点解消を仮定せずに特異な既約成分を扱います。
@@ -26,7 +53,7 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 1. [法束の次数](Bridges/Normalized/NormalDegree.lean) では、選んだ楕円曲線上で横断座標変換の微分を遷移関数として正則直線束を貼り、ANNS の次数が零であることを示します。[クラスの比較](Bridges/Normalized/GammaClass.lean) では、無限型であり、局所定義関数を局所定数のユニタリ遷移で貼れる近傍が存在しないことと、ANNS のクラス $(\gamma)$ の定義が同値であることを示します。
 2. 曲線の任意の開近傍の中に、曲線を含む相対コンパクト領域を取ります。その境界は滑らかで連結であり、全点で強擬凹です。
-3. 曲線上では $+\infty$ を許す連続関数が曲線の外で多重劣調和なら、曲線全体を含むある近傍で一様な実数上界を得ます。論文で小池・小川の定理1.5 を引用する箇所では、Baire の定理を適用する際に、論文と同じ開稠密集合の共通部分から[小周期をもつパラメータを選んで直接証明](Bridges/Normalized/README.md#all-three-assertions-of-theorem-12)します。Pérez-Marco の結果を仮定する[別の証明](Bridges/Normalized/KOExample.lean)も収録しています。
+3. 曲線 $C$ の任意の開近傍 $V$ 上の連続関数 $\Phi:V\to(-\infty,+\infty]$ が $V\setminus C$ で多重劣調和なら、曲線全体を含むある近傍で $\Phi$ は上に有界です。
 
 [定理1.2 直後の近傍に関する二つの帰結](Bridges/Normalized/AfterTheorem12.lean) も同じ曲線について示します。§3 末尾のとおり、楕円曲線の局所座標 $a$ と横方向の二乗半径 $\rho$ から $i\partial\bar\partial(|a|^2+\rho)$ を作り、曲線の Kähler 近傍 $W$ を得ます。$W$ の中で曲線を含み、$W$ での閉包がコンパクトな開集合が局所擬凸なら、定理1.1 によって平坦な近傍が得られ、クラス $(\gamma)$ に矛盾します。開集合が連結でない場合は曲線を含む連結成分に適用します。
 
@@ -34,11 +61,11 @@ Takayuki Koike and Masakazu Takakura, *Pseudoconvexity and Pseudoconcavity of Di
 
 ### 定理1.3 (1) と系4.3　延長の障害と Levi 平坦なレベル集合
 
-$Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。論文どおりユニタリ平坦延長と初期生成切断を固定する場合、[定理1.3 (1)](Bridges/ProofV7Statement.lean) と [系4.3](Bridges/OpenCriterion.lean) に追加の入力はありません。定理では、台に沿って発散する滑らかな多重劣調和関数が増大度の上界と Levi 階数 $\geq 2$ を満たすとき、ある正の次数で生成切断の延長が不可能になることを示します。系では同じ比較層と生成切断について無限型と仮定し、発散と増大度の条件の下で、台の近くでの Levi 階数 $\leq 1$ と、十分大きいすべての正則値に対応するレベル集合のコンパクト性と Levi 平坦性を示します。
+定理1.1 と同じく、零でない有効因子 $D$ の被約台 $Y$ はコンパクトかつ連結とします。さらに、$Y$ が Kähler 近傍をもち、$[D]|_Y$ がユニタリ平坦であると仮定します。論文どおりユニタリ平坦延長と初期生成切断を固定する場合、[定理1.3 (1)](Bridges/ProofV7Statement.lean) と [系4.3](Bridges/OpenCriterion.lean) に追加の入力はありません。定理では、台に沿って $+\infty$ に発散する滑らかな多重劣調和関数 $\Phi$ が、ある $b>0$ について $\Phi=O(r_D^{-b})$ を満たし、Levi 階数が 2 以上のとき、ある正の次数で生成切断の延長が不可能になることを示します。系では同じ比較層と生成切断について無限型と仮定し、発散と増大度の条件の下で、台の近くでの Levi 階数 $\leq 1$ と、十分大きいすべての正則値に対応するレベル集合のコンパクト性と Levi 平坦性を示します。
 
 [コンパクトな台からの構成](Bridges/Compact/FlatCompact.lean) では、近傍レトラクションを仮定せず、ANNS IV.6.4–5 の `ComparisonLine.closed_extension` を用います。近傍上の平坦束の局所枠を $Y$ に引き戻し、比較層に使う遷移係数との一致を被約な $Y$ 上の切断として示します。さらに ANNS III.2.130 により、制限したユニタリ平坦構造の類が最初に指定した類に一致します。制限同型から得た生成切断 $\tau_0$ を使い、`theorem_1_3_1_of_compact` と `corollary_4_3_of_compact` を導きます。
 
-### 定理1.3 (2)　上田型と増大度の下限
+### 定理1.3 (2)　上田型と増大指数の下限
 
 [最終定理](Bridges/FiniteGrowth.lean) では、滑らかな被約曲線について、上田型が許される増大指数の下限に一致することを示します。曲線上の制限束にユニタリ平坦構造を与えた形、延長と生成切断を固定した形、法束から出発する形があります。
 
@@ -53,4 +80,30 @@ $Y$ は Kähler 近傍をもち、$[D]|_Y$ はユニタリ平坦とします。�
 
 [基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の帰結までを扱います。[平坦延長の検査](Bridges/Compact/Audit.lean) では延長の構成、局所枠の同定、定理1.3 (1) と系4.3 を確認できます。
 
-[多様体上の検査ファイル](Bridges/Audit.lean) で、`#check` は定理の型を、`#print axioms` は証明が依存する公理を表示します。引数として置いた仮定は定理の型に現れます。論文と Lean の定式化が一致するかどうかは数学的な確認を要します。
+[検査手順](README.md#reproducing-the-checks)に従って多様体上の証明をビルドすると、[補題2.3 の検査ファイル](Bridges/Dirichlet/Audit.lean)にある次のコマンドで、定理の仮定と結論、証明が依存する公理を確認できます。
+
+```lean
+import Bridges.Dirichlet.Lemmas
+
+open DivisorNeighborhoods.Trace
+
+#check lemma_2_3_of_kahler_form
+#print Tensor.LocalResult
+#print axioms lemma_2_3_of_kahler_form
+```
+
+- `#check` は仮定と結論を含む定理の型を表示します。
+- `#print Tensor.LocalResult` は補題2.3 の結論の定義を表示します。積分領域や誤差項の符号もここで確認できます。
+- `#print axioms` は証明が依存する公理を表示します。このリポジトリの検査で想定する公理は `propext`、`Classical.choice`、`Quot.sound` の範囲です。
+
+[多様体上の定理の検査](Bridges/Audit.lean)でも、定理の引数として与えた仮定は型に現れます。公理の一覧だけでは、その仮定が論文と一致するかどうかは分かりません。論文の主張と Lean の定式化との対応には、数学的な判断が必要です。
+
+## 研究助成
+
+論文では、小池に対する JSPS 科研費（JP23K03119）と高倉に対する JST SPRING（JPMJSP2156）の支援に謝意を表しています。
+
+Lean による形式化については、さらに文部科学省の SPReAD（JPMXP1726263378）の支援に謝意を表します。[英語版の助成情報](README.md#funding)もご参照ください。
+
+## ライセンス
+
+このリポジトリ独自の Lean および Python のソースファイルには [Apache License 2.0](LICENSE) が適用されます。外部ライブラリには、それぞれのライセンスが適用されます。
