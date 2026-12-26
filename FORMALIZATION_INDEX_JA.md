@@ -78,7 +78,13 @@ Lean による形式化は、論文の主要な証明方針に沿っています
 
 ## 検査結果の読み方
 
-[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理は [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0) に同梱の上田理論と Oka のライブラリを含めて[検査します](Bridges/README.md#reproduce-the-optional-build)。[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の帰結までを扱います。[平坦延長の検査](Bridges/Compact/Audit.lean) では延長の構成、局所枠の同定、定理1.3 (1) と系4.3 を確認できます。
+[基本部分](CORE.md) は mathlib のみで検査できます。多様体上の定理には [ANNS v0.89.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.89.0)（[固定コミット 113fc6c](https://github.com/takayuki-koike-math/anns-lean/commit/113fc6c5c06e11cce6272a2432dfe3c3284423e9)）に同梱の上田理論と Oka のライブラリも使います。[準備スクリプト](Bridges/prepare.py) は ANNS の [7,928 モジュール](Bridges/README.md#reproduce-the-optional-build) を[照合表](Bridges/sources.json)と照らし合わせ、明示された import に循環や ANNS 側から論文側への依存がないことを確認します。
+
+たとえば本論文の[定理1.3 (2)](Bridges/FiniteGrowth.lean#L91-L155) は ANNS V.4.6 を使います。ANNS の資料にある[増大指数の用例](https://github.com/takayuki-koike-math/anns-lean/blob/v0.89.0/docs/papers/divisor/FiniteGrowthExample.lean)は、この定理1.3 (2) を適用するコードです。ANNS 本体も本論文の証明も、この用例を読み込みません。
+
+[定理1.2 の八つの検査ファイル](Bridges/Normalized/README.md#verification) は補題3.1 から三項の同時証明とその直後の帰結までを扱います。[平坦延長の検査](Bridges/Compact/Audit.lean) では延長の構成、局所枠の同定、定理1.3 (1) と系4.3 を確認できます。
+
+ANNS v0.89.0 への移行時には、検証済みの依存先を使って論文の証明592モジュールを再コンパイルし、検査用ファイル12本を実行しました。公理検査2,474件はすべて Lean の標準3公理の範囲内で、公開宣言の型は移行前と一致しました。上記の増大指数の用例も論文側の検証後に別途コンパイルしました。
 
 [検査手順](README.md#reproducing-the-checks)に従って多様体上の証明をビルドすると、[補題2.3 の検査ファイル](Bridges/Dirichlet/Audit.lean)にある次のコマンドで、定理の仮定と結論、証明が依存する公理を確認できます。
 

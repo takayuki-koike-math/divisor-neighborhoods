@@ -60,15 +60,19 @@ The bound in Theorem 1.2 (3) [rules out](Bridges/Normalized/NoDivergentPSH.lean)
 
 ## Reproducing the checks
 
-The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold statements in both tables** use a separate build with [ANNS v0.75.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.75.0), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+The [root project](lakefile.toml) builds the [mathlib-only core](CORE.md). The **manifold statements in both tables** use a separate build with [ANNS v0.89.0](https://github.com/takayuki-koike-math/anns-lean/tree/v0.89.0) ([commit 113fc6c](https://github.com/takayuki-koike-math/anns-lean/commit/113fc6c5c06e11cce6272a2432dfe3c3284423e9)), including its Oka and Ueda libraries. The project pins Lean `v4.37.0-rc1` and [mathlib](lake-manifest.json) at `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
 
-Use Linux or WSL with Git, Python 3.10 or later and [Elan](https://github.com/leanprover/elan). From the repository root, replace `/sources/anns-lean` with the path to the ANNS checkout. Choose a new destination outside both source trees. [Preparation](Bridges/prepare.py) verifies the imported sources against [their hashes](Bridges/sources.json) before staging a copy. See the [dependency table and build instructions](Bridges/README.md#reproduce-the-optional-build).
+**Dependency order.** ANNS V.4.6 supplies the estimates used in [Theorem 1.3 (2)](Bridges/FiniteGrowth.lean#L91-L155). The [finite growth example](https://github.com/takayuki-koike-math/anns-lean/blob/v0.89.0/docs/papers/divisor/FiniteGrowthExample.lean) in the ANNS documentation then applies Theorem 1.3 (2). Neither the ANNS library nor this supplement imports that example.
+
+Use Linux or WSL with Git, Python 3.10 or later and [Elan](https://github.com/leanprover/elan). Run the following in a fresh shell from this repository’s root. [Preparation](Bridges/prepare.py) checks the [source hashes](Bridges/sources.json) and [import graph](Bridges/README.md#reproduce-the-optional-build) before copying the required files to a separate workspace.
 
 ```sh
-python3 Bridges/prepare.py \
-  --anns /sources/anns-lean \
-  --dest "$HOME/divisor-verification"
-cd "$HOME/divisor-verification"
+set -eu
+work=$(mktemp -d "$HOME/divisor-build.XXXXXXXX")
+git clone --depth 1 --branch v0.89.0 https://github.com/takayuki-koike-math/anns-lean.git "$work/anns"
+test "$(git -C "$work/anns" rev-parse HEAD)" = 113fc6c5c06e11cce6272a2432dfe3c3284423e9
+python3 Bridges/prepare.py --anns "$work/anns" --dest "$work/build"
+cd "$work/build"
 lake exe cache get
 lake build DivisorNeighborhoods Bridges.Audit Bridges.Normalized.Audit \
   Bridges.Normalized.MarkedAudit Bridges.Normalized.FamilyAudit \
@@ -86,6 +90,8 @@ done
 ```
 
 The [core audit](Audit.lean), [manifold audit](Bridges/Audit.lean), [audit of Lemmas 2.3 and 2.2](Bridges/Dirichlet/Audit.lean), [flat extension audit](Bridges/Compact/Audit.lean) and [eight audits for Theorem 1.2](Bridges/Normalized/README.md#verification) report theorem types and axiom dependencies. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`. A hypothesis passed as a theorem argument appears in the type even when the axiom check passes.
+
+**Checks with ANNS v0.89.0.** Using the compiled dependencies, we rebuilt all 592 proof modules and ran the 12 audit files with Lean. All 2,474 axiom reports used only the three axioms listed above or none. The types of the public declarations matched those in the previous build. We also compiled the [growth threshold example](https://github.com/takayuki-koike-math/anns-lean/blob/v0.89.0/docs/papers/divisor/FiniteGrowthExample.lean) separately against these proofs.
 
 Lean checks the formal proofs. Comparing the formal statements with the paper requires mathematical judgment.
 
